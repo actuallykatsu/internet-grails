@@ -33,9 +33,9 @@ const shareAlt = `${title ?? SITE.name}, shown as a window on the ${SITE.name} d
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Tell other sites nothing about where visitors came from. X's video server
-         (video.twimg.com) refuses requests that name another site as the referrer, so
-         drop videos only play without one (D28). -->
+    <!-- X's video server (video.twimg.com) refuses a foreign referrer, so the document
+         policy is same-origin and drop videos send none (D28). YouTube iframes set
+         their own referrerpolicy and still receive this site's origin. -->
     <meta name="referrer" content="same-origin" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

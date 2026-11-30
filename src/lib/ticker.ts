@@ -11,8 +11,9 @@ export interface TickerItem {
 }
 
 /**
- * The ticker's headlines: the newest breaking posts, then the newest drops from the
- * latest day that has any (D32), `max` in all.
+ * The ticker's headlines: every breaking post, then the newest drops from the latest
+ * day that has any (D32), up to `max` drops. Headlines are added in front and do not
+ * push a drop off the bar.
  */
 export function tickerItems(posts: PostSummary[], drops: Drop[] = [], max = 5): TickerItem[] {
   const breaking: TickerItem[] = posts
@@ -23,5 +24,5 @@ export function tickerItems(posts: PostSummary[], drops: Drop[] = [], max = 5): 
   const fresh: TickerItem[] = newest
     .filter((d) => d.day === latestDay)
     .map((d) => ({ title: `New drop: ${dropHeadline(d, 70)}`, href: dropHref(d), kind: 'drop' }));
-  return [...breaking, ...fresh].slice(0, max);
+  return [...breaking, ...fresh.slice(0, max)];
 }

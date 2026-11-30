@@ -94,6 +94,10 @@ function Media({
             loop={gif}
             autoPlay={gif && !reduce}
             aria-label={gif ? `GIF from ${label}` : `Video from ${label}`}
+            ref={(node) => {
+              // This React version's video props omit referrerPolicy. X rejects a foreign referrer.
+              if (node) node.setAttribute('referrerpolicy', 'no-referrer');
+            }}
             onError={onError}
           />
         );

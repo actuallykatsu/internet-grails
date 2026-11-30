@@ -37,7 +37,16 @@ Demo tip: the boot screen plays once per tab and never with reduced motion on. O
 - `src/pages/rss.xml.ts`: the RSS feed of articles at `/rss.xml`. `src/pages/drops.xml.ts`: the drops feed at `/drops.xml` (D32), the newest 60 drops with their pictures, each linking to the drop's own page. `src/pages/drops/[id].astro`: a page per drop at `/drops/<id>/` (D34), the link to share; every drop card has a Share button (the share sheet on phones, copy link elsewhere) and its title bar's time links there.
 - `src/layouts/WindowPage.astro`: real-URL pages (articles, Contact, About) shown as a maximized window.
 - `src/styles/tokens.css`: design tokens.
-- `src/components/player/GrailPlayer.tsx`: the background player, kept alive across pages from `Base.astro`. Playlist in `src/lib/tracks.ts` (the Modal Soul track list; add `src` to a track for real audio). It stays silent until then. Shared open/minimize/mute state in `src/lib/player.ts`.
+- `src/components/player/GrailPlayer.tsx`: the background player, kept alive across pages from `Base.astro`. Playlist in `src/lib/tracks.ts`. Shared open/minimize/mute state in `src/lib/player.ts`.
+
+## Grail Player music
+
+The player plays two public-domain tracks in `public/audio/` (recompressed to 96 kbps, about 3.9 MB together). The Modal Soul article is a separate post and is not what the player plays. Tapping play starts the sound; the player is not muted.
+
+| Track | Artist | License | Source |
+| --- | --- | --- | --- |
+| Everything Is Okay | OE Beats | CC0 1.0 | https://archive.org/details/oe-beats-everything-is-okay |
+| Cyber Haze (from Faded Memory) | Joseph Sacco | CC0 1.0 | https://archive.org/details/faded-memory-joseph-sacco |
 - `src/components/icons/pixelIcons.ts`: the pixel icons, one text grid per icon (D16).
 - `src/components/Logo.astro`: the logo (`full` wordmark or compact `mark`). Its paths come from `nostalgia_logo_v1.png`; after changing the artwork, run `node scripts/trace-logo.mjs` (and update `SPARKLE_HINTS` / `FOREGROUND_HINTS` there if sparkles or the pieces in front of the globe move). The spinning globe lives in `src/components/logo/globe.ts`; set `LOGO_VARIANT = 'classic'` in `src/lib/site.ts` to go back to the flat logo.
 

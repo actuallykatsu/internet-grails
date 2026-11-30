@@ -52,18 +52,50 @@ export default function GrailPlayer({ tracks }: { tracks: Track[] }) {
 
   const go = (next: number) =>
     setNow({ index: ((next % tracks.length) + tracks.length) % tracks.length, pos: 0 });
-  const next = () => go(pickNext(index, tracks.length, shuffle));
+
+  /**
+   * Start a file inside the tap that asked for it. iOS only allows play() in that
+   * gesture, and the element must not be muted or the phone stays silent.
+   */
+  const playFile = (chosen: Track) => {
+    const el = audio.current;
+    setPlaying(true);
+    if (!el || !chosen.src) return;
+    el.muted = false;
+    el.volume = ui.muted ? 0 : volume / 100;
+    const absolute = new URL(chosen.src, location.origin).href;
+    if (el.src !== absolute) {
+      el.src = chosen.src;
+      el.currentTime = 0;
+    }
+    void el.play().catch((err: unknown) => {
+      // A page change can abort the play() that already started. Don't flip back to paused.
+      if (!el.isConnected) return;
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      if (el.paused) setPlaying(false);
+    });
+  };
+  const playCurrent = () => playFile(track);
+  const playAt = (nextIndex: number) => {
+    const count = tracks.length;
+    const i = ((nextIndex % count) + count) % count;
+    setNow({ index: i, pos: 0 });
+    playFile(tracks[i]);
+  };
+  const next = () =>
+    playing
+      ? playAt(pickNext(index, tracks.length, shuffle))
+      : go(pickNext(index, tracks.length, shuffle));
   const seek = (p: number) => {
     if (track.src && audio.current) audio.current.currentTime = p;
     setNow((n) => ({ ...n, pos: p }));
   };
 
-  // Real audio: follow the play state, track and volume.
+  // Pause when the visitor hits pause. Starting playback stays in the tap handler.
   useEffect(() => {
     const el = audio.current;
-    if (!el || !track.src) return;
-    if (playing) el.play().catch(() => setPlaying(false));
-    else el.pause();
+    if (!el || !track.src || playing) return;
+    el.pause();
   }, [playing, track.src, index]);
 
   useEffect(() => {
@@ -120,7 +152,14 @@ export default function GrailPlayer({ tracks }: { tracks: Track[] }) {
       type="button"
       className="ig-player__btn ig-player__btn--play"
       aria-pressed={playing}
-      onClick={() => setPlaying((p) => !p)}
+      onClick={() => {
+        if (playing) {
+          audio.current?.pause();
+          setPlaying(false);
+          return;
+        }
+        playCurrent();
+      }}
     >
       <span aria-hidden="true">{playing ? '⏸' : '▶'}</span>
       <span className="sr-only">{playing ? 'Pause' : 'Play'}</span>
@@ -138,13 +177,18 @@ export default function GrailPlayer({ tracks }: { tracks: Track[] }) {
       <audio
         ref={audio}
         src={track.src}
-        preload="none"
-        onTimeUpdate={(e) => setNow((n) => ({ ...n, pos: e.currentTarget.currentTime }))}
+        preload="metadata"
+        onTimeUpdate={(e) => {
+          const t = e.currentTarget.currentTime;
+          // The clock only shows whole seconds. Updating more often recreates the buttons
+          // mid-click once the file is actually playing.
+          setNow((n) => (Math.floor(n.pos) === Math.floor(t) ? n : { ...n, pos: t }));
+        }}
         onLoadedMetadata={(e) => {
           const d = e.currentTarget.duration;
           if (Number.isFinite(d)) setLengths((l) => ({ ...l, [index]: d }));
         }}
-        onEnded={next}
+        onEnded={() => playAt(pickNext(index, tracks.length, shuffle))}
       />
 
       {ui.open && (
@@ -218,7 +262,11 @@ export default function GrailPlayer({ tracks }: { tracks: Track[] }) {
           </label>
 
           <div className="ig-player__controls">
-            <button type="button" className="ig-player__btn" onClick={() => go(index - 1)}>
+            <button
+              type="button"
+              className="ig-player__btn"
+              onClick={() => (playing ? playAt(index - 1) : go(index - 1))}
+            >
               <span aria-hidden="true">⏮</span>
               <span className="sr-only">Previous track</span>
             </button>
@@ -250,10 +298,7 @@ export default function GrailPlayer({ tracks }: { tracks: Track[] }) {
                 <button
                   type="button"
                   aria-current={i === index ? 'true' : undefined}
-                  onClick={() => {
-                    go(i);
-                    setPlaying(true);
-                  }}
+                  onClick={() => playAt(i)}
                 >
                   <span>
                     {i + 1}. {t.artist} – {t.title}
@@ -263,11 +308,15 @@ export default function GrailPlayer({ tracks }: { tracks: Track[] }) {
               </li>
             ))}
           </ol>
-          {tracks.every((t) => !t.src) && (
-            <p className="ig-player__note">
-              No sound in this window. The songs are real. The speakers are still on dial-up.
-            </p>
-          )}
+          <p className="ig-player__note">
+            {track.artist}. {track.credit ?? 'Public domain'}
+            {track.source && (
+              <>
+                {' · '}
+                <a href={track.source}>Source</a>
+              </>
+            )}
+          </p>
         </section>
       )}
 
