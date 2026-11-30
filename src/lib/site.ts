@@ -1,6 +1,6 @@
 /**
  * Single source of truth for the business identity.
- * Keep "Internet Grails" spelled identically everywhere (site, X, TikTok, email signature).
+ * Keep "Internet Grails" spelled identically everywhere (site, X, email signature).
  */
 export const SITE = {
   name: 'Internet Grails',
@@ -8,8 +8,6 @@ export const SITE = {
   tagline: 'Your daily hub for internet culture: memes, music, trends and news.',
   email: 'marketing@internetgrails.com',
   x: { handle: '@internetgrails', url: 'https://x.com/internetgrails' },
-  // TODO: confirm the TikTok handle before the badge applications.
-  tiktok: null as null | { handle: string; url: string },
   founded: '2026',
 } as const;
 
@@ -44,7 +42,7 @@ export const SECTIONS = [
 export type SectionId = (typeof SECTIONS)[number]['id'];
 
 export function organizationJsonLd() {
-  const sameAs = [SITE.x.url, SITE.tiktok?.url].filter(Boolean);
+  const sameAs = [SITE.x.url];
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
