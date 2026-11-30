@@ -4,9 +4,8 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // The address the site is built for. The preview deploy sets SITE_URL to
-  // https://preview.internetgrails.com (D30); any address other than the real one marks
-  // every page noindex (see Base.astro).
+  // The address the site is built for. The deploy sets SITE_URL to
+  // https://internetgrails.com. Any other address marks every page noindex (see Base.astro).
   site: process.env.SITE_URL || 'https://internetgrails.com',
   // The moderation page (D37) stays out of the sitemap.
   integrations: [

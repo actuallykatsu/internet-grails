@@ -273,6 +273,23 @@ test('policy pages are linked from About and link to each other', async ({ page 
   );
 });
 
+test('the live site is indexable at internetgrails.com', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://internetgrails.com/',
+  );
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    'content',
+    'https://internetgrails.com/',
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    /^https:\/\/internetgrails\.com\/og\//,
+  );
+});
+
 test('every page carries Organization structured data', async ({ page }) => {
   await page.goto('/about/');
   const json = await page.locator('script[type="application/ld+json"]').first().textContent();

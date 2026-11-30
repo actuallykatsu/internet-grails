@@ -58,28 +58,26 @@ The "Grail it" button on every drop (D36) and the comments under each drop's pag
 - `src/lib/supabase.ts`: the one shared connection, loaded only when needed.
 - `src/lib/grails.ts`: totals (one request per page, for every button on it), the visitor's own grails, and the toggle. `src/components/GrailButton.tsx`: the button.
 - `src/components/Comments.tsx`: the chat-style comments window on each drop page, with email sign-in, screen names, replies, Report and Delete. `src/components/ModQueue.tsx` and `/mod/`: the moderation page (Hide, Ban). To make someone a moderator, once they've signed in and picked a screen name, run the `update public.profiles set moderator = true ...` line at the end of `supabase/migrations/20261124010000_comments.sql` with their name.
-- The build needs `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_KEY` (the publishable key, `sb_publishable_...`). Both are public. Locally they go in `.env` (see `.env.example`); the preview deploy reads them from the repository's Actions **variables**. Without them, the buttons are hidden. Never put the secret key (`sb_secret_...` or `service_role`) in the site, `.env` or chat.
+- The build needs `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_KEY` (the publishable key, `sb_publishable_...`). Both are public. Locally they go in `.env` (see `.env.example`); the deploy reads them from the repository's Actions **variables**. Without them, the buttons are hidden. Never put the secret key (`sb_secret_...` or `service_role`) in the site, `.env` or chat.
 - In the dashboard, **Authentication → Sign In / Providers → Allow anonymous sign-ins** must be on: a visitor's first grail (or report) signs them in anonymously.
-- Comment sign-in is an emailed link. **Authentication → URL Configuration** needs the Site URL `https://preview.internetgrails.com` and the Redirect URLs `https://preview.internetgrails.com/**` and `http://localhost:4321/**`, so links lead back to the drop the visitor was on. Supabase's built-in email sender allows only a few emails an hour; connect a sending service (Resend, say) under **Authentication → Emails → SMTP Settings** before launch.
+- Comment sign-in is an emailed link. **Authentication → URL Configuration** needs the Site URL `https://internetgrails.com` and the Redirect URLs `https://internetgrails.com/**` and `http://localhost:4321/**`, so links lead back to the drop the visitor was on. Supabase's built-in email sender allows only a few emails an hour; connect a sending service (Resend, say) under **Authentication → Emails → SMTP Settings** before launch.
 - Free Supabase projects pause after a week without activity. The "Keep Supabase awake" Action (`.github/workflows/keepalive.yml`) asks the database for a grail total once a day so that never happens. If it fails, check the project in the Supabase dashboard (restore it if it's paused).
 - Tests and CI use a fake project (`https://grails.example.test`) whose requests the tests answer, so they never touch the real one.
 
-## Preview deploy
+## Deploy
 
-Every push to `main` (and every finished "Sync drops" run, so new drops show up) builds the site and publishes it to GitHub Pages at https://preview.internetgrails.com (`.github/workflows/deploy.yml`, D30). The preview is built with `SITE_URL` set to that address, so its links and share images point at the preview, and every page says `noindex` so search engines leave it alone. internetgrails.com keeps its coming-soon page until launch (D22).
+Every push to `main` (and every finished "Sync drops" run, so new drops show up) builds the site and publishes it to GitHub Pages at https://internetgrails.com (`.github/workflows/deploy.yml`). The build sets `SITE_URL` to that address, so canonical links and share images point at the live site. Pages are indexable. A build for any other address stays `noindex`.
 
-Work happens on branches (D31): `main` is what's on the preview, so each feature gets its own branch and is merged into `main` when it's finished. CI checks every branch push; only `main` deploys. A push that only adds drops doesn't deploy by itself: the deploy runs once "Sync drops" has filled the drop in.
+Work happens on branches: `main` is what's live, so each feature gets its own branch and is merged into `main` when it's finished. CI checks every branch push; only `main` deploys. A push that only adds drops doesn't deploy by itself: the deploy runs once "Sync drops" has filled the drop in.
 
-To build the preview locally: `SITE_URL=https://preview.internetgrails.com npm run build`.
+To build the live site locally: `SITE_URL=https://internetgrails.com npm run build`. Omitting `SITE_URL` uses the same address.
 
-One-time setup (already done once it's live):
+DNS at Network Solutions:
 
-1. GitHub repo → Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-2. Same page → Custom domain: `preview.internetgrails.com` → Save.
-3. At Network Solutions, add a DNS record: type **CNAME**, host `preview`, value `actuallykatsu.github.io`. Leave the other records alone, so the coming-soon page stays.
-4. Once GitHub has issued the certificate (minutes to an hour), tick **Enforce HTTPS**.
-5. Optional: in GitHub's account settings → Pages, verify `internetgrails.com` so no other GitHub account can claim its subdomains.
-6. For the contact form, set `PUBLIC_CONTACT_ENDPOINT` and `PUBLIC_CONTACT_ACCESS_KEY` under Settings → Secrets and variables → Actions → **Variables**.
+1. Apex **A** records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+2. **CNAME** for `www` pointing at `actuallykatsu.github.io`.
+
+`public/CNAME` is `internetgrails.com`, which is the hostname GitHub Pages serves. After the certificate is issued, enforce HTTPS on the Pages settings page. Verifying `internetgrails.com` in the GitHub account's Pages settings stops another account from claiming it. For the contact form, set `PUBLIC_CONTACT_ENDPOINT` and `PUBLIC_CONTACT_ACCESS_KEY` under Settings → Secrets and variables → Actions → **Variables**.
 
 ## Placeholders to replace
 

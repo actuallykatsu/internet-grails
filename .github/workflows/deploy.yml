@@ -1,12 +1,12 @@
-name: Deploy preview
+name: Deploy
 
-# D30: builds the site and publishes it to GitHub Pages at the preview address
-# (preview.internetgrails.com), kept out of search results. internetgrails.com itself
-# keeps its coming-soon page until development is done (D22).
+# Builds the site and publishes it to GitHub Pages at https://internetgrails.com.
+# SITE_URL is that address, so canonical links and share images point at the live site
+# and pages are indexable (see Base.astro). public/CNAME names the domain.
 #
-# Needs, once: Settings -> Pages -> Source "GitHub Actions", the custom domain set to
-# preview.internetgrails.com, and a CNAME record for "preview" pointing at
-# actuallykatsu.github.io. See "Preview deploy" in the README.
+# DNS at Network Solutions: apex A records 185.199.108.153, 185.199.109.153,
+# 185.199.110.153, and 185.199.111.153; www CNAME to actuallykatsu.github.io.
+# See "Deploy" in the README.
 
 on:
   push:
@@ -57,7 +57,7 @@ jobs:
       - run: node scripts/sync-drops.mjs --repair
       - run: npm run build
         env:
-          SITE_URL: https://preview.internetgrails.com
+          SITE_URL: https://internetgrails.com
           PUBLIC_CONTACT_ENDPOINT: ${{ vars.PUBLIC_CONTACT_ENDPOINT }}
           PUBLIC_CONTACT_ACCESS_KEY: ${{ vars.PUBLIC_CONTACT_ACCESS_KEY }}
           # Supabase for "Grail it" (D36): public values, kept as repository variables.
