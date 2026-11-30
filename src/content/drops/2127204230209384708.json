@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2127204230209384708"}
+{
+  "url": "https://x.com/i/status/2127204230209384708",
+  "addedAt": "2026-11-30T22:51:56.571Z",
+  "post": {
+    "text": "Where’s my marine corps fans at?",
+    "createdAt": "2026-11-30T00:53:04.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 9,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2127204136068268032/vid/avc1/1480x1080/cCZlMjcuB5UJRheh.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2127204136068268032/img/7XvzoFgMMVMzclvP.jpg",
+        "w": 1480,
+        "h": 1080
+      }
+    ]
+  }
+}

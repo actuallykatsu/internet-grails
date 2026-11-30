@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2126419204240806238"}
+{
+  "url": "https://x.com/i/status/2126419204240806238",
+  "addedAt": "2026-11-30T22:51:52.866Z",
+  "post": {
+    "text": "doing everything but listening 🫩",
+    "createdAt": "2026-11-27T20:53:39.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 740,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2126419136544739328/vid/avc1/720x720/An-RfpbO6cMKUoBq.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2126419136544739328/img/GcAAZVWhgk9rk-IW.jpg",
+        "w": 720,
+        "h": 720
+      }
+    ]
+  }
+}

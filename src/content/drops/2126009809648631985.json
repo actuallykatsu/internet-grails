@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2126009809648631985"}
+{
+  "url": "https://x.com/i/status/2126009809648631985",
+  "addedAt": "2026-11-30T22:51:50.565Z",
+  "post": {
+    "text": "Happy Thanksgiving everyone! 😭✌️",
+    "createdAt": "2026-11-26T17:46:52.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 2648,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2126009789503172608/vid/avc1/810x896/YuzB8Y3IVeEeLA07.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2126009789503172608/img/0__Ev6s9WavArgGt.jpg",
+        "w": 810,
+        "h": 896
+      }
+    ]
+  }
+}
