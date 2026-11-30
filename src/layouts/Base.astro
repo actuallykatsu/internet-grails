@@ -20,8 +20,7 @@ interface Props {
 const { title, description = SITE.tagline, index = true } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// A build for any other address (the preview, D30) keeps out of search results, so it
-// never competes with the real site.
+// A build for any address other than https://internetgrails.com stays out of search results.
 const preview = Astro.site?.origin !== new URL(SITE.url).origin;
 // Every page's share image is drawn as a retro window (D29).
 const shareImage = new URL(await shareImageFor(Astro.url.pathname), Astro.site);
