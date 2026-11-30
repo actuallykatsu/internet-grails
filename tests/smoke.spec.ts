@@ -15,8 +15,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('desktop loads with icons and taskbar', async ({ page, isMobile }) => {
-  // Phones otherwise leave / for the newest story. ?home=1 keeps the desktop.
-  await page.goto(isMobile ? '/?home=1' : '/');
+  await page.goto('/');
   await expect(
     page.getByRole('link', { name: 'Follow @internetgrails on X' }).first(),
   ).toBeVisible();
@@ -82,7 +81,7 @@ test('grail player audio file is hosted and not muted', async ({ page, request }
 
 test('pages share one branded card', async ({ page, request }) => {
   const card = 'https://internetgrails.com/og.png';
-  for (const url of ['/?home=1', '/about/', '/today/', '/posts/trend-check-november-30/']) {
+  for (const url of ['/', '/about/', '/today/', '/posts/trend-check-november-30/']) {
     await page.goto(url);
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
       'content',
@@ -117,16 +116,25 @@ test('phone layout: apps fill the screen and back goes home', async ({ page, isM
   await expect(page).not.toHaveURL(/\?w=/);
 });
 
-test('phones open the newest story or drop first', async ({ page, isMobile }) => {
+test('phones open on the desktop, and back from a drop returns there', async ({
+  page,
+  isMobile,
+}) => {
   test.skip(!isMobile, 'phone layout only');
   await page.goto('/');
-  await expect(page).toHaveURL(/\/(posts|drops)\//);
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Follow @internetgrails on X' })).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('button', { name: 'Memes' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Follow @internetgrails on X' }).first()).toBeVisible();
+  await page.goto('/drops/sample-meme-1/');
+  await expect(page.getByRole('link', { name: 'Back', exact: true })).toHaveAttribute('href', '/');
+  await page.getByRole('link', { name: 'Back', exact: true }).tap();
+  await expect(page).toHaveURL(/\/$/);
+  await hydrated(page);
+  await expect(page.getByRole('button', { name: 'Memes' })).toBeVisible();
 });
 
 test('opening a section window updates the URL', async ({ page, isMobile }) => {
-  await page.goto(isMobile ? '/?home=1' : '/');
+  await page.goto('/');
   await hydrated(page);
   const icon = page.getByRole('button', { name: 'News' });
   if (isMobile) await icon.tap();
@@ -284,7 +292,7 @@ test('policy pages are linked from About and link to each other', async ({ page 
 });
 
 test('the live site is indexable at internetgrails.com', async ({ page }) => {
-  await page.goto('/?home=1');
+  await page.goto('/');
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',

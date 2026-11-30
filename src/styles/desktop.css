@@ -496,8 +496,9 @@
     border-radius: 0;
   }
   .ig-titlebar {
-    height: 36px;
+    height: 44px;
     cursor: default !important;
+    touch-action: manipulation;
   }
   .ig-titlebar__btn {
     display: none;
@@ -509,8 +510,10 @@
   .ig-titlebar__back {
     display: grid;
     place-items: center;
-    width: 30px;
-    height: 28px;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    margin-left: -6px;
     padding: 0;
     border: 0;
     background: none;
@@ -520,6 +523,7 @@
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
+    touch-action: manipulation;
   }
 
   /* Article and info pages: see WindowPage.astro. */
@@ -527,6 +531,13 @@
   /* Leave room for the mini player when it's showing. */
   body:has(.ig-player-mini) .ig-window__body {
     padding-bottom: 64px;
+  }
+}
+
+/* Drag a window by its title bar on a wide screen. Phones use the back arrow instead. */
+@media (min-width: 701px) {
+  .ig-desk-window .ig-titlebar {
+    touch-action: none;
   }
 }
 

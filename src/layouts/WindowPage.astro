@@ -47,7 +47,7 @@ const ticker = tickerItems((await getPublishedPosts()).map(toSummary), await get
   <div class="ig-page">
     <article class="ig-window ig-page__window" data-active="true">
       <div class="ig-titlebar">
-        <a class="ig-titlebar__back" href={backHref} aria-label="Back">
+        <a class="ig-titlebar__back" href={backHref} aria-label="Back" data-astro-reload>
           ‹
         </a>
         <span class="ig-titlebar__title">{windowTitle}</span>

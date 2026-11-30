@@ -5,7 +5,6 @@ import Logo from '../components/Logo.astro';
 import Desktop from '../components/desktop/Desktop';
 import { getPublishedPosts, toSummary } from '../lib/posts';
 import { getDrops } from '../lib/drops';
-import { dropHref } from '../lib/drop';
 import { POLICIES, SITE } from '../lib/site';
 
 const posts = (await getPublishedPosts()).map(toSummary);
@@ -16,28 +15,10 @@ const drops = [
   ...allDrops.filter((d) => d.kind === 'meme').slice(0, LATEST),
   ...allDrops.filter((d) => d.kind === 'video').slice(0, LATEST),
 ];
-// Phones open the newer of the latest drop and the latest news or trend post.
-const STORIES = new Set(['news', 'trend-roundup', 'daily-roundup', 'interview']);
-const newestDrop = allDrops[0];
-const newestStory = posts.find((p) => STORIES.has(p.type));
-const dropAt = newestDrop ? Date.parse(newestDrop.date) : 0;
-const storyAt = newestStory ? Date.parse(`${newestStory.date}T12:00:00Z`) : 0;
-const freshHref =
-  newestDrop && dropAt >= storyAt
-    ? dropHref(newestDrop)
-    : newestStory
-      ? `/posts/${newestStory.slug}/`
-      : '/';
 ---
 
 <Base>
   <h1 class="sr-only">{SITE.name}</h1>
-  <script is:inline define:vars={{ freshHref }}>
-    // A query string (a window link, the boot demo) stays on the desktop.
-    if (matchMedia('(max-width: 700px)').matches && location.search === '' && freshHref !== '/') {
-      location.replace(freshHref);
-    }
-  </script>
   <BootScreen />
   <Desktop client:load posts={posts} drops={drops}>
     <Logo size="full" />

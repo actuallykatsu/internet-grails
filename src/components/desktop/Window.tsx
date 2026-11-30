@@ -69,7 +69,7 @@ export default function Window({
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onDoubleClick={onToggleMax}
-        style={{ cursor: win.maximized ? 'default' : 'move', touchAction: 'none' }}
+        style={{ cursor: win.maximized ? 'default' : 'move' }}
       >
         {/* Phone layout only (D20): windows are full-screen apps with a back arrow. */}
         <button
