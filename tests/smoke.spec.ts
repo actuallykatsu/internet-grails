@@ -15,7 +15,11 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('desktop loads with icons and taskbar', async ({ page, isMobile }) => {
-  await page.goto('/');
+  // Phones otherwise leave / for the newest story. ?home=1 keeps the desktop.
+  await page.goto(isMobile ? '/?home=1' : '/');
+  await expect(
+    page.getByRole('link', { name: 'Follow @internetgrails on X' }).first(),
+  ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Memes' })).toBeVisible();
   // Phones swap the Start button for a status bar (D20).
   await expect(page.getByRole('button', { name: 'Start' })).toBeVisible({ visible: !isMobile });
@@ -76,27 +80,22 @@ test('grail player audio file is hosted and not muted', async ({ page, request }
   expect(await audio.evaluate((el: HTMLAudioElement) => el.muted)).toBe(false);
 });
 
-// Share images (D29): each page points at its own 1200×630 PNG, and it exists.
-test('pages have their own share image', async ({ page, request }) => {
-  const pages = {
-    '/': '/og/index.png',
-    '/about/': '/og/about.png',
-    '/today/': '/og/today.png',
-    '/posts/trend-check-november-30/': '/og/posts/trend-check-november-30.png',
-    '/drops/sample-meme-1/': '/og/drops/sample-meme-1.png',
-    '/drops/sample-video-1/': '/og/drops/sample-video-1.png',
-  };
-  for (const [url, image] of Object.entries(pages)) {
+test('pages share one branded card', async ({ page, request }) => {
+  const card = 'https://internetgrails.com/og.png';
+  for (const url of ['/?home=1', '/about/', '/today/', '/posts/trend-check-november-30/']) {
     await page.goto(url);
-    const content = await page.locator('meta[property="og:image"]').getAttribute('content');
-    expect(new URL(content ?? '').pathname, url).toBe(image);
-    const res = await request.get(image);
-    expect(res.ok(), image).toBe(true);
-    expect(res.headers()['content-type']).toContain('image/png');
-    // A PNG's width and height sit at bytes 16-23 of its header.
-    const png = await res.body();
-    expect([png.readUInt32BE(16), png.readUInt32BE(20)], image).toEqual([1200, 630]);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      'content',
+      'summary_large_image',
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', card);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', card);
   }
+  const res = await request.get('/og.png');
+  expect(res.ok()).toBe(true);
+  expect(res.headers()['content-type']).toContain('image/png');
+  const png = await res.body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
 });
 
 test('phone layout: apps fill the screen and back goes home', async ({ page, isMobile }) => {
@@ -118,20 +117,31 @@ test('phone layout: apps fill the screen and back goes home', async ({ page, isM
   await expect(page).not.toHaveURL(/\?w=/);
 });
 
-test('opening a section window updates the URL', async ({ page, isMobile }) => {
+test('phones open the newest story or drop first', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone layout only');
   await page.goto('/');
+  await expect(page).toHaveURL(/\/(posts|drops)\//);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Follow @internetgrails on X' })).toBeVisible();
+});
+
+test('opening a section window updates the URL', async ({ page, isMobile }) => {
+  await page.goto(isMobile ? '/?home=1' : '/');
   await hydrated(page);
   const icon = page.getByRole('button', { name: 'News' });
   if (isMobile) await icon.tap();
   else await icon.dblclick();
   await expect(page.getByRole('dialog', { name: /News/ })).toBeVisible();
-  await expect(page).toHaveURL(/\?w=news/);
+  await expect(page).toHaveURL(/[?&]w=news/);
 });
 
 test('logo globe spins, slowly for reduced motion', async ({ browser }) => {
   const land = '.ig-desktop__wordmark .ig-globe__land';
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-    const context = await browser.newContext({ reducedMotion });
+    const context = await browser.newContext({
+      reducedMotion,
+      viewport: { width: 1280, height: 720 },
+    });
     await context.addInitScript(() => sessionStorage.setItem('ig-booted', '1'));
     const page = await context.newPage();
     await page.goto('/');
@@ -228,7 +238,7 @@ test('window is restorable from a link', async ({ page }) => {
 });
 
 test('boot screen can be skipped', async ({ browser }) => {
-  const context = await browser.newContext();
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const page = await context.newPage();
   await page.goto('/');
   const boot = page.getByRole('dialog', { name: 'Starting Internet Grails' });
@@ -274,7 +284,7 @@ test('policy pages are linked from About and link to each other', async ({ page 
 });
 
 test('the live site is indexable at internetgrails.com', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?home=1');
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
@@ -286,7 +296,7 @@ test('the live site is indexable at internetgrails.com', async ({ page }) => {
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    /^https:\/\/internetgrails\.com\/og\//,
+    'https://internetgrails.com/og.png',
   );
 });
 
@@ -361,7 +371,10 @@ test('ticker scrolls, pauses and links to a headline', async ({ page, browser })
   await ticker.getByRole('link', { name: 'Christmas music is allowed now' }).first().click();
   await expect(page).toHaveURL(/\/posts\/christmas-music-is-allowed\/$/);
 
-  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const context = await browser.newContext({
+    reducedMotion: 'reduce',
+    viewport: { width: 1280, height: 720 },
+  });
   await context.addInitScript(() => sessionStorage.setItem('ig-booted', '1'));
   const still = await context.newPage();
   await still.goto('/');

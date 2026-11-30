@@ -170,8 +170,10 @@ export default function Taskbar({
         <Ticker items={ticker} />
 
         <div className="ig-tray">
+          <a className="ig-btn ig-btn--aqua ig-tray__follow" href={SITE.x.url}>
+            Follow {SITE.x.handle} on X
+          </a>
           <p className="ig-contact-strip ig-tray__contact">
-            Official X: <a href={SITE.x.url}>{SITE.x.handle}</a> ·{' '}
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </p>
           <button

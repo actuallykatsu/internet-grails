@@ -169,6 +169,11 @@ export default function Desktop({ posts, drops = [], children }: Props) {
       <div className="ig-desktop__wordmark" aria-hidden="true">
         {children}
       </div>
+      <p className="ig-landing-follow">
+        <a className="ig-btn ig-btn--aqua ig-follow" href={SITE.x.url}>
+          Follow {SITE.x.handle} on X
+        </a>
+      </p>
       <ul className="ig-icons" aria-label="Desktop">
         {ICONS.map((icon) => (
           <li key={icon.id}>
