@@ -1,7 +1,7 @@
 # Internet Grails
 
-The daily hub for internet culture, dressed as a late-90s desktop. See
-[Internet Grails Phased Build Plan.md](Internet%20Grails%20Phased%20Build%20Plan.md) for the full roadmap.
+The daily hub for internet culture, dressed as a late-90s desktop. How the
+site is put together is in the sections below.
 
 ## Stack
 
@@ -23,9 +23,9 @@ Demo tip: the boot screen plays once per tab and never with reduced motion on. O
 
 ## Where things live
 
-- `src/lib/site.ts`: business identity (name, email, X, TikTok) and desktop sections. Edit contact details here only.
+- `src/lib/site.ts`: business identity (name, email, X) and desktop sections. Edit contact details here only.
 - `src/content.config.ts`: the content model. Six post types: `news`, `meme-gallery`, `music-pick`, `trend-roundup`, `interview`, `daily-roundup`.
-- `src/content/posts/*.md`: posts (samples for now). Add `breaking: true` to a post's front matter to put it in the taskbar ticker; remove it when the story is no longer breaking. After breaking posts, the ticker shows the newest day's drops (D32), up to five headlines in all (`src/lib/ticker.ts`). `src/content/authors/*.json`: authors.
+- `src/content/posts/*.md`: posts. Add `breaking: true` to a post's front matter to put it in the taskbar ticker; remove it when the story is no longer breaking. With no breaking post, the ticker shows the newest day's drops (D32), up to five headlines in all (`src/lib/ticker.ts`). `src/content/authors/*.json`: authors.
 - `src/components/desktop/`: window manager, desktop and taskbar. Open windows are mirrored to `?w=` so they can be linked.
 - `src/components/ContactForm.tsx`: the contact form, used on `/contact` and in the desktop Contact window. It posts to the forms service in `PUBLIC_CONTACT_ENDPOINT` (see `.env.example`), or opens the email app when that is unset.
 - `src/components/Search.tsx`: the Search window. Pagefind indexes article text (pages with `searchable` on `WindowPage`) after the build.
@@ -37,8 +37,7 @@ Demo tip: the boot screen plays once per tab and never with reduced motion on. O
 - `src/pages/rss.xml.ts`: the RSS feed of articles at `/rss.xml`. `src/pages/drops.xml.ts`: the drops feed at `/drops.xml` (D32), the newest 60 drops with their pictures, each linking to the drop's own page. `src/pages/drops/[id].astro`: a page per drop at `/drops/<id>/` (D34), the link to share; every drop card has a Share button (the share sheet on phones, copy link elsewhere) and its title bar's time links there.
 - `src/layouts/WindowPage.astro`: real-URL pages (articles, Contact, About) shown as a maximized window.
 - `src/styles/tokens.css`: design tokens.
-- `/mockups/trend-roundup`, `/mockups/mobile`: Phase 0 mockups.
-- `src/components/player/GrailPlayer.tsx`: the background player, kept alive across pages from `Base.astro`. Playlist in `src/lib/tracks.ts` (add `src` to a track for real audio); shared open/minimize/mute state in `src/lib/player.ts`.
+- `src/components/player/GrailPlayer.tsx`: the background player, kept alive across pages from `Base.astro`. Playlist in `src/lib/tracks.ts` (the Modal Soul track list; add `src` to a track for real audio). It stays silent until then. Shared open/minimize/mute state in `src/lib/player.ts`.
 - `src/components/icons/pixelIcons.ts`: the pixel icons, one text grid per icon (D16).
 - `src/components/Logo.astro`: the logo (`full` wordmark or compact `mark`). Its paths come from `nostalgia_logo_v1.png`; after changing the artwork, run `node scripts/trace-logo.mjs` (and update `SPARKLE_HINTS` / `FOREGROUND_HINTS` there if sparkles or the pieces in front of the globe move). The spinning globe lives in `src/components/logo/globe.ts`; set `LOGO_VARIANT = 'classic'` in `src/lib/site.ts` to go back to the flat logo.
 
@@ -75,7 +74,5 @@ One-time setup (already done once it's live):
 
 ## Placeholders to replace
 
-- TikTok handle in `src/lib/site.ts`.
-- About page copy.
 - Contact form: set `PUBLIC_CONTACT_ENDPOINT` (and `PUBLIC_CONTACT_ACCESS_KEY` for Web3Forms) once a forms-service account exists. Copy `.env.example` to `.env` locally; for the deployed site, set them as build environment variables. Until then it opens the email app.
-- Sample posts and `public/samples/` media. (Sample drops are test fixtures now and stay.)
+- `public/samples/` media stays for the test fixtures in `tests/fixtures/drops`. It is not used by any published post.

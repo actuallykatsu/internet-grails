@@ -12,8 +12,8 @@ import type { Track } from '../../lib/tracks';
 /**
  * The background player (D19): an original skin in the spirit of early-2000s desktop
  * players. It lives in Base.astro with transition:persist, so it keeps playing while
- * visitors move between pages. Tracks with `src` play real audio; placeholders fake
- * playback. On narrow screens a minimized player becomes a mini bar.
+ * visitors move between pages. Tracks with `src` play real audio. Tracks without it
+ * stay silent and only move a clock. On narrow screens a minimized player becomes a mini bar.
  */
 
 const BARS = 24;
@@ -70,7 +70,7 @@ export default function GrailPlayer({ tracks }: { tracks: Track[] }) {
     if (audio.current) audio.current.volume = ui.muted ? 0 : volume / 100;
   }, [volume, ui.muted]);
 
-  // Placeholder tracks: a simulated clock.
+  // Tracks with no audio file: a simulated clock, so play and next still do something.
   useEffect(() => {
     if (!playing || track.src) return;
     const id = window.setInterval(() => {
@@ -264,7 +264,9 @@ export default function GrailPlayer({ tracks }: { tracks: Track[] }) {
             ))}
           </ol>
           {tracks.every((t) => !t.src) && (
-            <p className="ig-player__note">Placeholder tracks: no sound yet.</p>
+            <p className="ig-player__note">
+              No sound in this window. The songs are real. The speakers are still on dial-up.
+            </p>
           )}
         </section>
       )}

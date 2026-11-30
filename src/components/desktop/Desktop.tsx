@@ -40,8 +40,6 @@ const START_ITEMS: StartItem[] = [
   })),
   PLAYER_START_ITEM,
   { label: "Today's Grails", icon: 'news', href: '/today/' },
-  { label: 'Trend roundup mockup', icon: 'mockup', href: '/mockups/trend-roundup' },
-  { label: 'Mobile mockup', icon: 'mockup', href: '/mockups/mobile' },
 ];
 
 function postsFor(sectionId: string, posts: PostSummary[]) {
@@ -104,8 +102,6 @@ function ContactBody() {
         <dd>
           <a href={SITE.x.url}>{SITE.x.handle}</a>
         </dd>
-        <dt>TikTok</dt>
-        <dd>{SITE.tiktok ? <a href={SITE.tiktok.url}>{SITE.tiktok.handle}</a> : 'Coming soon'}</dd>
       </dl>
       <h3>Send a message</h3>
       <ContactForm compact />

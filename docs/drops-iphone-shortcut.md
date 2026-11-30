@@ -16,8 +16,9 @@ works out whether it's a video or a meme.
 4. If the copy fails (deleted post, X changes something), the site shows X's official
    embed for that post instead. The Action retries every six hours.
 
-New drops go live whenever the site is next built and deployed. Deploying is still on
-hold (D22).
+New drops go live on the preview the next time the site is built and deployed.
+Pushes to main publish to https://preview.internetgrails.com. internetgrails.com
+itself stays a separate page until launch.
 
 ## One-time setup
 

@@ -48,8 +48,7 @@ test('pages have their own share image', async ({ page, request }) => {
     '/': '/og/index.png',
     '/about/': '/og/about.png',
     '/today/': '/og/today.png',
-    '/posts/welcome-to-the-grails/': '/og/posts/welcome-to-the-grails.png',
-    '/mockups/mobile/': '/og/index.png',
+    '/posts/trend-check-november-30/': '/og/posts/trend-check-november-30.png',
     '/drops/sample-meme-1/': '/og/drops/sample-meme-1.png',
     '/drops/sample-video-1/': '/og/drops/sample-video-1.png',
   };
@@ -75,7 +74,7 @@ test('phone layout: apps fill the screen and back goes home', async ({ page, isM
   await expect
     .poll(async () => Math.round((await news.boundingBox())?.width ?? 0))
     .toBe(page.viewportSize()?.width);
-  await news.getByRole('link', { name: /Welcome to Internet Grails/ }).tap();
+  await news.getByRole('link', { name: /Christmas music is allowed now/ }).tap();
   await expect(page).toHaveURL(/\/posts\//);
   await page.getByRole('link', { name: 'Back', exact: true }).tap();
   await expect(page).toHaveURL(/\?w=news/);
@@ -127,7 +126,7 @@ test('background player plays, minimizes and survives navigation', async ({ page
   await player.getByRole('button', { name: 'Play', exact: true }).click();
   await expect(player).toContainText('0:01 /');
   await player.getByRole('button', { name: 'Next track' }).click();
-  await expect(player.getByRole('button', { name: /Away Message/ })).toHaveAttribute(
+  await expect(player.getByRole('button', { name: /ordinary joe/ })).toHaveAttribute(
     'aria-current',
     'true',
   );
@@ -152,15 +151,10 @@ test('background player plays, minimizes and survives navigation', async ({ page
   await expect(page).toHaveURL(/\/contact\/$/);
   const marker = await page.evaluate(() => (window as unknown as { igMarker?: boolean }).igMarker);
   expect(marker, 'navigation should not reload the page').toBe(true);
-  if (isMobile) await miniBar.getByRole('button', { name: /Away Message/ }).tap();
+  if (isMobile) await miniBar.getByRole('button', { name: /ordinary joe/ }).tap();
   await expect(player).toBeVisible();
-  await expect(player).toContainText('Away Message');
+  await expect(player).toContainText('ordinary joe');
   await expect(player.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
-});
-
-test('mobile wireframes render three screens', async ({ page }) => {
-  await page.goto('/mockups/mobile/');
-  await expect(page.locator('.ig-phone')).toHaveCount(3);
 });
 
 // D18: one font per region. Inside window content panes everything reads in the body
@@ -169,7 +163,7 @@ test('window contents use a single font', async ({ page }) => {
   for (const url of [
     '/?w=news,contact,about,memes,search',
     '/?w=videos',
-    '/posts/sample-trend-roundup/',
+    '/posts/trend-check-november-30/',
     '/today/',
   ]) {
     await page.goto(url);
@@ -252,12 +246,12 @@ test('every page carries Organization structured data', async ({ page }) => {
   });
 });
 
-test('article renders and the meme viewer opens', async ({ page }) => {
-  await page.goto('/posts/sample-meme-drop/');
+test('a trend roundup renders its buddy list', async ({ page }) => {
+  await page.goto('/posts/trend-check-november-30/');
   await hydrated(page);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Meme Drop');
-  await page.getByRole('button', { name: /Placeholder caption one/ }).click();
-  await expect(page.getByRole('dialog', { name: 'Image viewer' })).toContainText('Credit:');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trend Check: November 30');
+  await expect(page.getByText('Flower in a Hurricane')).toBeVisible();
+  await expect(page.getByText('Online (rising)')).toBeVisible();
 });
 
 // D21: the contact form posts to a forms service when one is configured at build time
@@ -299,25 +293,28 @@ test('contact form sends a message', async ({ page }) => {
 
 // D23: breaking posts scroll in the tray ticker, which can be paused, and stay still
 // (one headline at a time) for reduced motion.
-test('breaking ticker scrolls, pauses and links to the post', async ({ page, browser }) => {
+test('ticker scrolls, pauses and links to the newest drop', async ({ page, browser }) => {
   await page.goto('/');
   await hydrated(page);
-  const ticker = page.getByRole('region', { name: 'Breaking news' });
+  const ticker = page.getByRole('region', { name: 'New drops' });
   const track = ticker.locator('.ig-ticker__track');
   await expect(track).toHaveCSS('animation-name', 'ig-ticker');
   await ticker.getByRole('button', { name: 'Pause ticker' }).click();
   await expect(track).toHaveCSS('animation-play-state', 'paused');
   await ticker.getByRole('button', { name: 'Resume ticker' }).click();
-  await ticker.getByRole('link', { name: 'Welcome to Internet Grails' }).click();
-  await expect(page).toHaveURL(/\/posts\/welcome-to-the-grails\/$/);
+  await ticker
+    .getByRole('link', { name: /New drop: Sample video drop/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/drops\/sample-video-1\/$/);
 
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   await context.addInitScript(() => sessionStorage.setItem('ig-booted', '1'));
   const still = await context.newPage();
   await still.goto('/');
   await hydrated(still);
-  const stillTicker = still.getByRole('region', { name: 'Breaking news' });
-  await expect(stillTicker.locator('.ig-ticker__still')).toHaveText('Welcome to Internet Grails');
+  const stillTicker = still.getByRole('region', { name: 'New drops' });
+  await expect(stillTicker.locator('.ig-ticker__still')).toHaveText(/New drop: Sample video drop/);
   await expect(stillTicker.locator('.ig-ticker__track')).toHaveCount(0);
   await context.close();
 });
@@ -327,7 +324,7 @@ test('RSS feed lists published posts', async ({ request }) => {
   expect(res.ok()).toBe(true);
   const xml = await res.text();
   expect(xml).toContain('<title>Internet Grails</title>');
-  expect(xml).toContain('/posts/welcome-to-the-grails/');
+  expect(xml).toContain('/posts/christmas-music-is-allowed/');
 });
 
 // D34: every drop has its own page to share; its card links there and copies the link.
@@ -694,19 +691,19 @@ test('drops feed lists drops, newest first, linking to their day', async ({ requ
   expect(titles[0]).toMatch(/^Sample video drop/);
   expect(titles[1]).toBe('Sample meme drop: one image.');
   expect(xml).toContain('/drops/sample-meme-1/</link>');
-  expect(xml).not.toContain('/posts/welcome-to-the-grails/');
+  expect(xml).not.toContain('/posts/christmas-music-is-allowed/');
   const rssXml = await (await request.get('/rss.xml')).text();
   expect(rssXml).not.toContain('#drop-');
 });
 
 // D32: after breaking posts, the ticker shows the newest day's drops, each linking to its page.
-test('ticker shows the latest drops after breaking posts', async ({ page }) => {
+test('ticker shows the latest drops when nothing is breaking', async ({ page }) => {
   await page.goto('/about/');
   await hydrated(page);
-  const ticker = page.getByRole('region', { name: 'Breaking news' });
+  const ticker = page.getByRole('region', { name: 'New drops' });
   const links = ticker.locator('.ig-ticker__run:not([aria-hidden]) a');
-  await expect(links.first()).toHaveText('Welcome to Internet Grails');
-  await expect(links).toHaveCount(3);
+  await expect(links).toHaveCount(2);
+  await expect(links.first()).toHaveText(/New drop: Sample video drop/);
   const meme = ticker.getByRole('link', { name: 'New drop: Sample meme drop: one image.' }).first();
   await expect(meme).toHaveAttribute('href', '/drops/sample-meme-1/');
 });
@@ -717,14 +714,14 @@ test('search finds posts by their text', async ({ page }) => {
   await page.goto('/?w=search');
   await hydrated(page);
   const win = page.getByRole('dialog', { name: 'Find: All Posts' });
-  await win.getByRole('searchbox').fill('interview');
+  await win.getByRole('searchbox').fill('thumbnail');
   await expect(win.locator('.ig-search__results')).not.toBeEmpty();
   if (await win.getByText('Search runs on the built site').isVisible()) {
     test.skip(true, 'no search index under astro dev');
   }
-  const hit = win.getByRole('link', { name: /Now Showing/ });
+  const hit = win.getByRole('link', { name: /thumbnail/i });
   await expect(hit).toBeVisible();
-  await expect(hit.locator('mark').first()).toHaveText(/interview/i);
+  await expect(hit.locator('mark').first()).toHaveText(/thumbnail/i);
   await win.getByRole('searchbox').fill('zzzqqqnothing');
   await expect(win).toContainText('No posts match');
 });

@@ -141,6 +141,9 @@
   border-radius: 6px;
   background: #021a20;
   box-shadow: inset 0 0 0 2px var(--ig-ink);
+  /* The album is 14 songs. Keep the window on the desktop and scroll the rest. */
+  max-height: 9.5rem;
+  overflow: auto;
 }
 .ig-player__list button {
   display: flex;
