@@ -178,7 +178,12 @@ export default function GrailPlayer({ tracks }: { tracks: Track[] }) {
         ref={audio}
         src={track.src}
         preload="metadata"
-        onTimeUpdate={(e) => setNow((n) => ({ ...n, pos: e.currentTarget.currentTime }))}
+        onTimeUpdate={(e) => {
+          const t = e.currentTarget.currentTime;
+          // The clock only shows whole seconds. Updating more often recreates the buttons
+          // mid-click once the file is actually playing.
+          setNow((n) => (Math.floor(n.pos) === Math.floor(t) ? n : { ...n, pos: t }));
+        }}
         onLoadedMetadata={(e) => {
           const d = e.currentTarget.duration;
           if (Number.isFinite(d)) setLengths((l) => ({ ...l, [index]: d }));
