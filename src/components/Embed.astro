@@ -1,5 +1,10 @@
 ---
-/** Embeds for YouTube, Spotify, SoundCloud, TikTok and X from a plain URL. */
+/**
+ * Embeds for YouTube, Spotify, SoundCloud, TikTok and X from a plain URL.
+ * YouTube's player returns error 153 when the request has no referrer. The page's
+ * default policy is same-origin (so X videos stay anonymous); this iframe opts back
+ * in and sends only the site's origin. youtube-nocookie.com is the cookieless embed.
+ */
 interface Props {
   kind: 'youtube' | 'spotify' | 'soundcloud' | 'tiktok' | 'x';
   url: string;
@@ -25,6 +30,7 @@ const ytId = kind === 'youtube' ? youtubeId(url) : null;
       src={`https://www.youtube-nocookie.com/embed/${ytId}`}
       title={title}
       loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
       allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowfullscreen
     />
