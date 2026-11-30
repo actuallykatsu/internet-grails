@@ -8,7 +8,7 @@ import { ClientRouter } from 'astro:transitions';
 import { SITE, organizationJsonLd } from '../lib/site';
 import GrailPlayer from '../components/player/GrailPlayer';
 import { TRACKS } from '../lib/tracks';
-import { SHARE_IMAGE_SIZE, shareImageFor } from '../lib/shareCards';
+import { SHARE_IMAGE_SIZE } from '../lib/shareCards';
 
 interface Props {
   title?: string;
@@ -22,9 +22,9 @@ const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: ${SITE.tag
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // A build for any address other than https://internetgrails.com stays out of search results.
 const preview = Astro.site?.origin !== new URL(SITE.url).origin;
-// Every page's share image is drawn as a retro window (D29).
-const shareImage = new URL(await shareImageFor(Astro.url.pathname), Astro.site);
-const shareAlt = `${title ?? SITE.name}, shown as a window on the ${SITE.name} desktop`;
+// One branded card for every link preview. Absolute, on the live site.
+const shareImage = new URL('/og.png', Astro.site);
+const shareAlt = `${SITE.name} wordmark`;
 ---
 
 <!doctype html>

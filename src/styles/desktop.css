@@ -18,6 +18,27 @@
   pointer-events: none;
 }
 
+.ig-landing-follow {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+.ig-follow,
+.ig-tray__follow {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ig-tray__follow {
+  font-size: 16px;
+  padding: 2px 10px;
+  line-height: 1.2;
+}
+
 .ig-icons {
   list-style: none;
   margin: 0;
@@ -430,11 +451,14 @@
     font-size: 0;
   }
   .ig-tray__contact {
-    display: block;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 16px;
+    display: none;
+  }
+  .ig-landing-follow {
+    position: static;
+    transform: none;
+    display: flex;
+    justify-content: center;
+    margin: 0 12px 10px;
   }
 
   /* Home screen: logo on top, three-column app grid. */
