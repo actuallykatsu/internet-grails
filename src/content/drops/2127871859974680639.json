@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2127871859974680639"}
+{
+  "url": "https://x.com/i/status/2127871859974680639",
+  "addedAt": "2026-12-01T21:23:19.702Z",
+  "post": {
+    "text": "Bro in the back 😭🤣 h",
+    "createdAt": "2026-12-01T21:06:00.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 2,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2127871774238937088/vid/avc1/1080x1440/zuWLl3wmfCwgh10X.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2127871774238937088/img/kUaXsTuN2CuSWe79.jpg",
+        "w": 1080,
+        "h": 1440
+      }
+    ]
+  }
+}
