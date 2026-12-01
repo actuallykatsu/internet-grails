@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2127767305853506003"}
+{
+  "url": "https://x.com/i/status/2127767305853506003",
+  "addedAt": "2026-12-01T14:22:18.341Z",
+  "post": {
+    "text": "“Did he have a 40 for breakfast” 😭",
+    "createdAt": "2026-12-01T14:10:32.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 3,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2127767289177030656/vid/avc1/678x466/lFr5L5Vo4tWyx6_4.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2127767289177030656/img/_G_b8lK8wOk8ek6x.jpg",
+        "w": 678,
+        "h": 466
+      }
+    ]
+  }
+}
