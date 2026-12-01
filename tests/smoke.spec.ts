@@ -124,7 +124,9 @@ test('phones open on the desktop, and back from a drop returns there', async ({
   await page.goto('/');
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole('button', { name: 'Memes' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Follow @internetgrails on X' }).first()).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Follow @internetgrails on X' }).first(),
+  ).toBeVisible();
   await page.goto('/drops/sample-meme-1/');
   await expect(page.getByRole('link', { name: 'Back', exact: true })).toHaveAttribute('href', '/');
   await page.getByRole('link', { name: 'Back', exact: true }).tap();
@@ -389,7 +391,7 @@ test('ticker scrolls, pauses and links to a headline', async ({ page, browser })
   await hydrated(still);
   const stillTicker = still.getByRole('region', { name: 'Breaking news' });
   await expect(stillTicker.locator('.ig-ticker__still')).toHaveText(
-    'Christmas music is allowed now',
+    'Google gave creators a homepage',
   );
   await expect(stillTicker.locator('.ig-ticker__track')).toHaveCount(0);
   await context.close();
@@ -778,12 +780,14 @@ test('ticker keeps the latest drops and adds headlines', async ({ page }) => {
   await hydrated(page);
   const ticker = page.getByRole('region', { name: 'Breaking news' });
   const links = ticker.locator('.ig-ticker__run:not([aria-hidden]) a');
-  await expect(links).toHaveCount(4);
-  await expect(links.nth(0)).toHaveText('Christmas music is allowed now');
-  await expect(links.nth(0)).toHaveAttribute('href', '/posts/christmas-music-is-allowed/');
-  await expect(links.nth(1)).toHaveText('Every Short gets a thumbnail');
-  await expect(links.nth(1)).toHaveAttribute('href', '/posts/youtube-shorts-thumbnails/');
-  await expect(links.nth(2)).toHaveText(/New drop: Sample video drop/);
+  await expect(links).toHaveCount(5);
+  await expect(links.nth(0)).toHaveText('Google gave creators a homepage');
+  await expect(links.nth(0)).toHaveAttribute('href', '/posts/google-search-profiles-worldwide/');
+  await expect(links.nth(1)).toHaveText('Christmas music is allowed now');
+  await expect(links.nth(1)).toHaveAttribute('href', '/posts/christmas-music-is-allowed/');
+  await expect(links.nth(2)).toHaveText('Every Short gets a thumbnail');
+  await expect(links.nth(2)).toHaveAttribute('href', '/posts/youtube-shorts-thumbnails/');
+  await expect(links.nth(3)).toHaveText(/New drop: Sample video drop/);
   const meme = ticker.getByRole('link', { name: 'New drop: Sample meme drop: one image.' }).first();
   await expect(meme).toHaveAttribute('href', '/drops/sample-meme-1/');
 });
