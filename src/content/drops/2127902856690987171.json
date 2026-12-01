@@ -1,1 +1,22 @@
-{"url":"https://x.com/i/status/2127902856690987171"}
+{
+  "url": "https://x.com/i/status/2127902856690987171",
+  "addedAt": "2026-12-01T23:16:27.725Z",
+  "post": {
+    "text": "Warren Buffett has died at the age of 96.",
+    "createdAt": "2026-12-01T23:09:10.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 3,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYfUXqSWAAAZjDK.jpg",
+        "w": 642,
+        "h": 360
+      }
+    ]
+  }
+}
