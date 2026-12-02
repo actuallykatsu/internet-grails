@@ -1,1 +1,28 @@
-{"url":"https://x.com/i/status/2128127776439840871"}
+{
+  "url": "https://x.com/i/status/2128127776439840871",
+  "addedAt": "2026-12-02T14:24:44.544Z",
+  "post": {
+    "text": "Drop your Spotify wrapped!",
+    "createdAt": "2026-12-02T14:02:55.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 2,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYig7xLXoAAkEvm.jpg",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HYig7xQWYAAhCgr.jpg",
+        "w": 1080,
+        "h": 1920
+      }
+    ]
+  }
+}
