@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2128151962533196077"}
+{
+  "url": "https://x.com/i/status/2128151962533196077",
+  "addedAt": "2026-12-02T15:53:55.170Z",
+  "post": {
+    "text": "god hates fish",
+    "createdAt": "2026-12-02T15:39:01.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 2,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2128151936297754624/vid/avc1/1070x1080/OT_MrtE2vuGX14U8.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2128151936297754624/img/Iv3hAVldNfAZFrGQ.jpg",
+        "w": 1070,
+        "h": 1080
+      }
+    ]
+  }
+}
