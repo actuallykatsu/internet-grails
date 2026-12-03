@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2128320597671428380"}
+{
+  "url": "https://x.com/i/status/2128320597671428380",
+  "addedAt": "2026-12-03T03:25:12.567Z",
+  "post": {
+    "text": "Angry father breaks sons set up 😭",
+    "createdAt": "2026-12-03T02:49:07.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 8,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2128320425281126400/vid/avc1/1288x986/3FfBnoSPnNi9LfCs.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2128320425281126400/img/Wfl-cqm_iESLxoad.jpg",
+        "w": 1288,
+        "h": 986
+      }
+    ]
+  }
+}
