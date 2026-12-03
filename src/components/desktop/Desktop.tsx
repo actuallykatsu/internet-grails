@@ -46,7 +46,13 @@ function postsFor(sectionId: string, posts: PostSummary[]) {
   const section = SECTIONS.find((s) => s.id === sectionId);
   if (!section) return [];
   if (section.types === 'all') return posts;
-  return posts.filter((p) => (section.types as readonly string[]).includes(p.type));
+  const types = section.types as readonly string[];
+  // Posts arrive newest-first. One pass keeps that order and lists each post once.
+  return posts.filter(
+    (p) =>
+      types.includes(p.type) ||
+      (section.id === 'music' && p.tags.some((tag) => tag.toLowerCase() === 'music')),
+  );
 }
 
 function SectionWindowBody({ posts, drops }: { posts: PostSummary[]; drops?: Drop[] }) {

@@ -30,10 +30,12 @@ const author = await getEntry(data.author);
 const windowTitle = postWindowTitle(data);
 
 // The phone layout's back arrow returns to the post's section app (D20).
+// A music tag opens Music, including news that is tagged music.
+const taggedMusic = data.tags.some((tag) => tag.toLowerCase() === 'music');
 const section = SECTIONS.find(
   (s) => s.types !== 'all' && (s.types as readonly string[]).includes(data.type),
 );
-const backHref = section ? `/?w=${section.id}` : '/';
+const backHref = taggedMusic ? '/?w=music' : section ? `/?w=${section.id}` : '/';
 ---
 
 <WindowPage

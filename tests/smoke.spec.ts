@@ -106,7 +106,8 @@ test('phone layout: apps fill the screen and back goes home', async ({ page, isM
   await expect
     .poll(async () => Math.round((await news.boundingBox())?.width ?? 0))
     .toBe(page.viewportSize()?.width);
-  await news.getByRole('link', { name: /Christmas music is allowed now/ }).tap();
+  // Not a music-tagged story: those return to the Music window.
+  await news.getByRole('link', { name: /Twitch CEO Dan Clancy is stepping down/ }).tap();
   await expect(page).toHaveURL(/\/posts\//);
   await page.getByRole('link', { name: 'Back', exact: true }).tap();
   await expect(page).toHaveURL(/\?w=news/);
@@ -858,6 +859,37 @@ test('a drop whose media fails shows the X embed instead', async ({ page }) => {
   const win = page.getByRole('dialog', { name: /Memes/ });
   await expect(win.getByText('Sample meme drop: one image.')).toHaveCount(0);
   await expect(win.getByRole('article', { name: 'Post on X' })).toHaveCount(2);
+});
+
+test('music window lists music picks and posts tagged music', async ({ page }) => {
+  await page.goto('/?w=music');
+  await hydrated(page);
+  const music = page.getByRole('dialog', { name: /Music/ });
+  await expect(music).toContainText('Late night, Modal Soul');
+  await expect(music).toContainText('Spotify Wrapped 2026 is out');
+  await expect(music).toContainText('Christmas music is allowed now');
+  await expect(music).toContainText(
+    'Alicia Keys and Swizz Beatz announce a joint album, Lovers Rose',
+  );
+  await expect(music).toContainText("Choosin' Texas is still No. 1, now for 30 weeks");
+  await expect(music).toContainText("Nino Paid's new single Musty is out");
+
+  await page.goto('/posts/nino-paid-musty/');
+  await expect(page.locator('a.ig-titlebar__back')).toHaveAttribute('href', '/?w=music');
+
+  await page.goto('/posts/twitch-ceo-dan-clancy-steps-down/');
+  await expect(page.locator('a.ig-titlebar__back')).toHaveAttribute('href', '/?w=news');
+
+  await page.goto('/?w=news');
+  await hydrated(page);
+  const news = page.getByRole('dialog', { name: /News/ });
+  await expect(news).toContainText(
+    'Alicia Keys and Swizz Beatz announce a joint album, Lovers Rose',
+  );
+  await expect(news).toContainText("Choosin' Texas is still No. 1, now for 30 weeks");
+  await expect(news).toContainText("Nino Paid's new single Musty is out");
+  await expect(news).toContainText('Spotify Wrapped 2026 is out');
+  await expect(news).not.toContainText('Late night, Modal Soul');
 });
 
 test('videos window plays video drops on the site', async ({ page }) => {

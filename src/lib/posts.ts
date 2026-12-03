@@ -32,6 +32,7 @@ export interface PostSummary {
   typeLabel: string;
   date: string;
   breaking: boolean;
+  tags: string[];
 }
 
 export function toSummary(post: Post): PostSummary {
@@ -43,6 +44,7 @@ export function toSummary(post: Post): PostSummary {
     typeLabel: POST_TYPE_LABELS[post.data.type],
     date: post.data.date.toISOString().slice(0, 10),
     breaking: post.data.breaking,
+    tags: post.data.tags,
   };
 }
 
