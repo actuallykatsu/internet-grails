@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2128625205111091343"}
+{
+  "url": "https://x.com/i/status/2128625205111091343",
+  "addedAt": "2026-12-03T23:16:45.402Z",
+  "post": {
+    "text": "Who remember this? 😭",
+    "createdAt": "2026-12-03T22:59:31.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 2,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2128625174077403136/vid/avc1/1168x900/jx8RObLxN4OQotgY.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2128625174077403136/img/wrBsZqAsANqPO68W.jpg",
+        "w": 1168,
+        "h": 900
+      }
+    ]
+  }
+}
