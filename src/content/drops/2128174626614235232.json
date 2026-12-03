@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2128174626614235232"}
+{
+  "url": "https://x.com/i/status/2128174626614235232",
+  "addedAt": "2026-12-03T01:56:07.185Z",
+  "post": {
+    "text": "Sir that’s ajax 😭😭 h",
+    "createdAt": "2026-12-02T17:09:05.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 3430,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2128174468623224832/vid/avc1/1080x1382/q6MWos19pgsY3Mmg.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2128174468623224832/img/wPXMOvl49ZSGa-DA.jpg",
+        "w": 1080,
+        "h": 1382
+      }
+    ]
+  }
+}

@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2128170775236497857"}
+{
+  "url": "https://x.com/i/status/2128170775236497857",
+  "addedAt": "2026-12-03T01:56:06.587Z",
+  "post": {
+    "text": "",
+    "createdAt": "2026-12-02T16:53:46.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 13,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2128170703299956737/vid/avc1/1080x1110/VYHyV8mo-LhWu2_S.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2128170703299956737/img/Zrb43RvxFmHrvAw8.jpg",
+        "w": 1080,
+        "h": 1110
+      }
+    ]
+  }
+}
