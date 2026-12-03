@@ -390,7 +390,9 @@ test('ticker scrolls, pauses and links to a headline', async ({ page, browser })
   await still.goto('/');
   await hydrated(still);
   const stillTicker = still.getByRole('region', { name: 'Breaking news' });
-  await expect(stillTicker.locator('.ig-ticker__still')).toHaveText('Spotify Wrapped 2026 is out');
+  await expect(stillTicker.locator('.ig-ticker__still')).toHaveText(
+    'Twitch CEO Dan Clancy is stepping down',
+  );
   await expect(stillTicker.locator('.ig-ticker__track')).toHaveCount(0);
   await context.close();
 });
@@ -778,20 +780,29 @@ test('ticker keeps the latest drops and adds headlines', async ({ page }) => {
   await hydrated(page);
   const ticker = page.getByRole('region', { name: 'Breaking news' });
   const links = ticker.locator('.ig-ticker__run:not([aria-hidden]) a');
-  await expect(links).toHaveCount(8);
-  await expect(links.nth(0)).toHaveText('Spotify Wrapped 2026 is out');
-  await expect(links.nth(0)).toHaveAttribute('href', '/posts/spotify-wrapped-2026/');
-  await expect(links.nth(1)).toHaveText('Warren Buffett has died at 96');
-  await expect(links.nth(1)).toHaveAttribute('href', '/posts/warren-buffett-dies-at-96/');
-  await expect(links.nth(2)).toHaveText('Google gave creators a homepage');
-  await expect(links.nth(2)).toHaveAttribute('href', '/posts/google-search-profiles-worldwide/');
-  await expect(links.nth(3)).toHaveText('MrBeast lost the crown');
-  await expect(links.nth(3)).toHaveAttribute('href', '/posts/youtube-2026-lists-mrbeast/');
-  await expect(links.nth(4)).toHaveText('Christmas music is allowed now');
-  await expect(links.nth(4)).toHaveAttribute('href', '/posts/christmas-music-is-allowed/');
-  await expect(links.nth(5)).toHaveText('Every Short gets a thumbnail');
-  await expect(links.nth(5)).toHaveAttribute('href', '/posts/youtube-shorts-thumbnails/');
-  await expect(links.nth(6)).toHaveText(/New drop: Sample video drop/);
+  await expect(links).toHaveCount(10);
+  await expect(links.nth(0)).toHaveText('Twitch CEO Dan Clancy is stepping down');
+  await expect(links.nth(0)).toHaveAttribute('href', '/posts/twitch-ceo-dan-clancy-steps-down/');
+  await expect(links.nth(1)).toHaveText(
+    'Instagram is hiding unlabeled realistic AI posts from recommendations',
+  );
+  await expect(links.nth(1)).toHaveAttribute(
+    'href',
+    '/posts/instagram-unlabeled-ai-recommendations/',
+  );
+  await expect(links.nth(2)).toHaveText('Spotify Wrapped 2026 is out');
+  await expect(links.nth(2)).toHaveAttribute('href', '/posts/spotify-wrapped-2026/');
+  await expect(links.nth(3)).toHaveText('Warren Buffett has died at 96');
+  await expect(links.nth(3)).toHaveAttribute('href', '/posts/warren-buffett-dies-at-96/');
+  await expect(links.nth(4)).toHaveText('Google gave creators a homepage');
+  await expect(links.nth(4)).toHaveAttribute('href', '/posts/google-search-profiles-worldwide/');
+  await expect(links.nth(5)).toHaveText('MrBeast lost the crown');
+  await expect(links.nth(5)).toHaveAttribute('href', '/posts/youtube-2026-lists-mrbeast/');
+  await expect(links.nth(6)).toHaveText('Christmas music is allowed now');
+  await expect(links.nth(6)).toHaveAttribute('href', '/posts/christmas-music-is-allowed/');
+  await expect(links.nth(7)).toHaveText('Every Short gets a thumbnail');
+  await expect(links.nth(7)).toHaveAttribute('href', '/posts/youtube-shorts-thumbnails/');
+  await expect(links.nth(8)).toHaveText(/New drop: Sample video drop/);
   const meme = ticker.getByRole('link', { name: 'New drop: Sample meme drop: one image.' }).first();
   await expect(meme).toHaveAttribute('href', '/drops/sample-meme-1/');
 });
