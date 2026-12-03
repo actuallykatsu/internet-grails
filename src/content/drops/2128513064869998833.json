@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2128513064869998833"}
+{
+  "url": "https://x.com/i/status/2128513064869998833",
+  "addedAt": "2026-12-03T15:53:36.658Z",
+  "post": {
+    "text": "Somebody give him a raise 🤣",
+    "createdAt": "2026-12-03T15:33:55.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 10,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2128513037229260803/vid/avc1/720x920/Ok80qSeU1tO7-Vqw.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2128513037229260803/img/-vnZTYSWQ5ml4sUH.jpg",
+        "w": 720,
+        "h": 920
+      }
+    ]
+  }
+}
