@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2128535335978356969"}
+{
+  "url": "https://x.com/i/status/2128535335978356969",
+  "addedAt": "2026-12-03T17:18:35.281Z",
+  "post": {
+    "text": "woah woah Santa 😭",
+    "createdAt": "2026-12-03T17:02:25.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 1,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2128535317556715520/vid/avc1/1080x572/hvA6Krc0XsetQyGK.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2128535317556715520/img/dEybhz_Yh0icauQw.jpg",
+        "w": 1080,
+        "h": 572
+      }
+    ]
+  }
+}
