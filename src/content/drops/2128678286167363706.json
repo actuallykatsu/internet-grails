@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2128678286167363706"}
+{
+  "url": "https://x.com/i/status/2128678286167363706",
+  "addedAt": "2026-12-04T02:51:49.432Z",
+  "post": {
+    "text": "nothing will ever beat this startup screen.",
+    "createdAt": "2026-12-04T02:30:27.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 7,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2128678264004554752/vid/avc1/1440x1080/6JRvuRoA2_hYeM1o.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2128678264004554752/img/xX8biE_uwq3YPZhf.jpg",
+        "w": 1440,
+        "h": 1080
+      }
+    ]
+  }
+}
