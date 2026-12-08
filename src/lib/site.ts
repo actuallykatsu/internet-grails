@@ -4,6 +4,8 @@
  */
 export const SITE = {
   name: 'Internet Grails',
+  /** Legal entity that operates the brand. The public name stays `name`. */
+  legalName: 'Internet Grails LLC',
   url: 'https://internetgrails.com',
   tagline: 'Your daily hub for internet culture: memes, music, trends and news.',
   email: 'marketing@internetgrails.com',
@@ -15,7 +17,7 @@ export const SITE = {
  * The policy pages (D35). Bump `updated` whenever one of them changes in substance.
  */
 export const POLICIES = {
-  updated: 'November 24, 2026',
+  updated: 'December 8, 2026',
   pages: [
     { href: '/privacy/', label: 'Privacy policy' },
     { href: '/terms/', label: 'Terms of use' },
@@ -46,7 +48,9 @@ export function organizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: SITE.name,
+    name: SITE.legalName,
+    legalName: SITE.legalName,
+    alternateName: SITE.name,
     url: SITE.url,
     logo: `${SITE.url}/logo.png`,
     email: SITE.email,

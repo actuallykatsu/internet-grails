@@ -59,7 +59,7 @@
   --ig-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ig-dur: 180ms;
 
-  --ig-taskbar-h: 40px;
+  --ig-taskbar-h: 56px;
 }
 
 @media (prefers-reduced-motion: reduce) {

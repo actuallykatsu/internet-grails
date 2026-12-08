@@ -11,12 +11,14 @@ import ContactForm from '../components/ContactForm';
 >
   <h1>Contact {SITE.name}</h1>
   <p>
-    <strong>Business &amp; press inquiries</strong> are welcome. Here's how to reach us officially.
+    <strong>{SITE.name}</strong> is operated by <strong>{SITE.legalName}</strong>.{' '}
+    <strong>Business &amp; press inquiries</strong> go to{' '}
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
   </p>
 
   <dl class="ig-official">
     <dt>Business name</dt>
-    <dd>{SITE.name}</dd>
+    <dd>{SITE.legalName}</dd>
     <dt>Email</dt>
     <dd>
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>

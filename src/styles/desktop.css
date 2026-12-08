@@ -178,13 +178,35 @@
   z-index: 9000;
   height: var(--ig-taskbar-h);
   display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 4px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  padding: 2px 4px 3px;
   background: var(--ig-chrome);
   box-shadow:
     inset 0 1px 0 var(--ig-chrome-light),
     inset 0 2px 0 #eeebe5;
+}
+
+.ig-legal {
+  margin: 0;
+  padding: 0 8px;
+  text-align: center;
+  font-family: var(--ig-font-chrome);
+  font-size: 16px;
+  line-height: 16px;
+  color: var(--ig-ink);
+  flex: 0 0 auto;
+}
+
+.ig-taskbar__main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+  flex: 1;
 }
 
 .ig-start {
@@ -393,7 +415,7 @@
 @media (max-width: 700px) {
   :root {
     --ig-status-h: 26px;
-    --ig-taskbar-h: 30px;
+    --ig-taskbar-h: 48px;
   }
 
   .ig-phone-status {

@@ -98,7 +98,7 @@ function ContactBody() {
   return (
     <div className="ig-contact-card">
       <h2>{SITE.name}</h2>
-      <p>Business &amp; press inquiries</p>
+      <p>Operated by {SITE.legalName}. Business &amp; press inquiries</p>
       <dl>
         <dt>Email</dt>
         <dd>
@@ -122,8 +122,13 @@ function AboutBody() {
   return (
     <div>
       <p>
-        <strong>{SITE.name}</strong> is a daily hub for internet culture: memes, music, trends and
-        news, served on a desktop that never left 1999.
+        <strong>{SITE.name}</strong> is a digital media brand operated by {SITE.legalName}, a
+        Kentucky limited liability company. The official account is{' '}
+        <a href={SITE.x.url}>{SITE.x.handle}</a> on X.
+      </p>
+      <p>
+        A daily hub for internet culture: memes, music, trends and news, served on a desktop that
+        never left 1999.
       </p>
       <p>
         <a href="/about/">Read the full About page →</a>
@@ -152,7 +157,7 @@ export default function Desktop({ posts, drops = [], children }: Props) {
     const icon = ICONS.find((i) => i.id === id);
     if (!icon) return undefined;
     if (id === 'contact') return { id, title: 'Contact', w: 460, h: 640 };
-    if (id === 'about') return { id, title: 'About', w: 420, h: 260 };
+    if (id === 'about') return { id, title: 'About', w: 420, h: 340 };
     if (id === 'search') return { id, title: 'Find: All Posts', w: 520, h: 480 };
     if (SECTIONS.find((s) => s.id === id)?.drops) {
       return { id, title: `C:\\Grails\\${icon.label}`, w: 620, h: 600 };

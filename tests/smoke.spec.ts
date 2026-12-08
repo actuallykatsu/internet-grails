@@ -262,8 +262,10 @@ test('boot screen can be skipped', async ({ browser }) => {
 test('contact page shows official details without the desktop', async ({ page }) => {
   await page.goto('/contact/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contact Internet Grails');
+  await expect(page.getByRole('main')).toContainText('Internet Grails LLC');
   await expect(page.getByRole('main')).toContainText('marketing@internetgrails.com');
   await expect(page.getByRole('main')).toContainText('@internetgrails');
+  await expect(page.getByRole('contentinfo')).toContainText('© 2026 Internet Grails LLC');
 });
 
 test('policy pages are linked from About and link to each other', async ({ page }) => {
@@ -316,8 +318,23 @@ test('every page carries Organization structured data', async ({ page }) => {
   const json = await page.locator('script[type="application/ld+json"]').first().textContent();
   expect(JSON.parse(json ?? '{}')).toMatchObject({
     '@type': 'Organization',
-    name: 'Internet Grails',
+    name: 'Internet Grails LLC',
+    url: 'https://internetgrails.com',
+    logo: 'https://internetgrails.com/logo.png',
+    email: 'marketing@internetgrails.com',
+    sameAs: ['https://x.com/internetgrails'],
   });
+  await expect(page.getByRole('main')).toContainText('Internet Grails LLC');
+  await expect(page.getByRole('main')).toContainText('Kentucky limited liability company');
+  await expect(
+    page.getByRole('main').getByRole('link', { name: '@internetgrails' }).first(),
+  ).toHaveAttribute('href', 'https://x.com/internetgrails');
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toContainText('© 2026 Internet Grails LLC');
+  await expect(footer.getByRole('link', { name: 'Follow @internetgrails on X' })).toHaveAttribute(
+    'href',
+    'https://x.com/internetgrails',
+  );
 });
 
 test('a trend roundup renders its buddy list', async ({ page }) => {
