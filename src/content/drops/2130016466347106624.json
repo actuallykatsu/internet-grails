@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2130016466347106624"}
+{
+  "url": "https://x.com/i/status/2130016466347106624",
+  "addedAt": "2026-12-08T02:22:16.587Z",
+  "post": {
+    "text": "Bully Maguire sued on Judge Judy",
+    "createdAt": "2026-12-07T19:07:54.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 36,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2130016417017643009/vid/avc1/1280x720/psQwQsCMrZJ-GpVf.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2130016417017643009/img/7g8qAw8dFG4keXGi.jpg",
+        "w": 1280,
+        "h": 720
+      }
+    ]
+  }
+}

@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2129950028483678668"}
+{
+  "url": "https://x.com/i/status/2129950028483678668",
+  "addedAt": "2026-12-08T02:22:15.106Z",
+  "post": {
+    "text": "such a classic meme 😭",
+    "createdAt": "2026-12-07T14:43:54.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2123529721937838081/tJOn95HI_bigger.jpg"
+    },
+    "likes": 2,
+    "media": [
+      {
+        "type": "gif",
+        "src": "https://video.twimg.com/tweet_video/HY8aQFybkAAyOjH.mp4",
+        "poster": "https://pbs.twimg.com/tweet_video_thumb/HY8aQFybkAAyOjH.jpg",
+        "w": 200,
+        "h": 200
+      }
+    ]
+  }
+}
