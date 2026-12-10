@@ -20,6 +20,8 @@ interface Props {
   backHref?: string;
   /** Include this page's content in site search (D24). Articles only. */
   searchable?: boolean;
+  /** Extra JSON-LD blocks, rendered after the site-wide Organization. */
+  jsonLd?: unknown[];
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   index,
   backHref = '/',
   searchable = false,
+  jsonLd,
 } = Astro.props;
 
 const startItems: StartItem[] = [
@@ -43,7 +46,7 @@ const startItems: StartItem[] = [
 const ticker = tickerItems((await getPublishedPosts()).map(toSummary), await getDrops());
 ---
 
-<Base title={title} description={description} index={index}>
+<Base title={title} description={description} index={index} jsonLd={jsonLd}>
   <div class="ig-page">
     <article class="ig-window ig-page__window" data-active="true">
       <div class="ig-titlebar">

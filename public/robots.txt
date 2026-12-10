@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://internetgrails.com/sitemap-index.xml

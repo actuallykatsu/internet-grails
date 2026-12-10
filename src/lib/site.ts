@@ -43,18 +43,31 @@ export const SECTIONS = [
 
 export type SectionId = (typeof SECTIONS)[number]['id'];
 
+/** Homepage document title. Kept under ~65 characters so it isn't truncated in search. */
+export const HOME_TITLE = 'Internet Grails | Internet Culture News, Memes, Music & Trends';
+
+/** Stable id so WebSite and Article can point at this Organization. */
+export const ORGANIZATION_ID = `${SITE.url}/#organization`;
+
+const ORGANIZATION_DESCRIPTION =
+  'Internet culture news and media brand covering memes, music, trends and creator news.';
+
+/** Square brand mark. Google's logo guidance wants a crawlable image, not the wide wordmark. */
+const ORGANIZATION_LOGO = `${SITE.url}/favicon-512x512.png`;
+
 export function organizationJsonLd() {
-  const sameAs = [SITE.x.url];
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name: SITE.legalName,
     legalName: SITE.legalName,
     alternateName: SITE.name,
     url: SITE.url,
-    logo: `${SITE.url}/logo.png`,
+    logo: ORGANIZATION_LOGO,
+    description: ORGANIZATION_DESCRIPTION,
     email: SITE.email,
-    sameAs,
+    sameAs: [SITE.x.url],
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -62,6 +75,42 @@ export function organizationJsonLd() {
         email: SITE.email,
       },
     ],
+  };
+}
+
+/** Homepage only: disambiguates the brand from the Grail browser and the Grails framework. */
+export function websiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    alternateName: ['InternetGrails', 'internetgrails'],
+    url: `${SITE.url}/`,
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
+const NEWS_ARTICLE_TYPES = new Set(['news', 'daily-roundup', 'interview']);
+
+/** Article (or NewsArticle) for a post page. Image falls back to that post's share card. */
+export function articleJsonLd(post: {
+  id: string;
+  type: string;
+  title: string;
+  date: Date;
+  heroImage?: string;
+  authorName?: string;
+}) {
+  const pageUrl = new URL(`/posts/${post.id}/`, SITE.url).href;
+  return {
+    '@context': 'https://schema.org',
+    '@type': NEWS_ARTICLE_TYPES.has(post.type) ? 'NewsArticle' : 'Article',
+    headline: post.title,
+    datePublished: post.date.toISOString(),
+    image: new URL(post.heroImage ?? `/og/posts/${post.id}.png`, SITE.url).href,
+    ...(post.authorName ? { author: { '@type': 'Person', name: post.authorName } } : {}),
+    publisher: { '@id': ORGANIZATION_ID },
+    mainEntityOfPage: pageUrl,
   };
 }
 

@@ -5,7 +5,7 @@ import Logo from '../components/Logo.astro';
 import Desktop from '../components/desktop/Desktop';
 import { getPublishedPosts, toSummary } from '../lib/posts';
 import { getDrops } from '../lib/drops';
-import { POLICIES, SITE } from '../lib/site';
+import { POLICIES, SITE, websiteJsonLd } from '../lib/site';
 
 const posts = (await getPublishedPosts()).map(toSummary);
 // Only the latest few of each kind ride along in the page; the rest live on /today/.
@@ -17,7 +17,7 @@ const drops = [
 ];
 ---
 
-<Base>
+<Base jsonLd={[websiteJsonLd()]}>
   <h1 class="sr-only">{SITE.name}</h1>
   <BootScreen />
   <Desktop client:load posts={posts} drops={drops}>

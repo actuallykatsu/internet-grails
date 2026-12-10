@@ -11,7 +11,7 @@ import {
   POST_TYPE_LABELS,
   type Post,
 } from '../../lib/posts';
-import { SECTIONS } from '../../lib/site';
+import { SECTIONS, articleJsonLd } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -36,6 +36,14 @@ const section = SECTIONS.find(
   (s) => s.types !== 'all' && (s.types as readonly string[]).includes(data.type),
 );
 const backHref = taggedMusic ? '/?w=music' : section ? `/?w=${section.id}` : '/';
+const article = articleJsonLd({
+  id: post.id,
+  type: data.type,
+  title: data.title,
+  date: data.date,
+  heroImage: data.heroImage,
+  authorName: author?.data.name,
+});
 ---
 
 <WindowPage
@@ -44,6 +52,7 @@ const backHref = taggedMusic ? '/?w=music' : section ? `/?w=${section.id}` : '/'
   description={data.summary}
   backHref={backHref}
   searchable
+  jsonLd={[article]}
 >
   <header class="ig-article__head">
     <p class="ig-article__kicker">{POST_TYPE_LABELS[data.type]}</p>

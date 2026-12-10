@@ -6,7 +6,7 @@ import '../styles/desktop.css';
 import '../styles/player.css';
 import '../styles/holiday.css';
 import { ClientRouter } from 'astro:transitions';
-import { SITE, organizationJsonLd } from '../lib/site';
+import { HOME_TITLE, SITE, organizationJsonLd } from '../lib/site';
 import { holidayActive, holidayCutoffScript } from '../lib/holiday';
 import Holiday from '../components/Holiday.astro';
 import GrailPlayer from '../components/player/GrailPlayer';
@@ -18,11 +18,13 @@ interface Props {
   description?: string;
   /** Pass false for pages that shouldn't be indexed (e.g. mockups). */
   index?: boolean;
+  /** Extra JSON-LD blocks (WebSite on the homepage, Article on a post). */
+  jsonLd?: unknown[];
 }
 
-const { title, description = SITE.tagline, index = true } = Astro.props;
+const { title, description = SITE.tagline, index = true, jsonLd = [] } = Astro.props;
 const festive = holidayActive();
-const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
+const fullTitle = title ? `${title} · ${SITE.name}` : HOME_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // A build for any address other than https://internetgrails.com stays out of search results.
 const preview = Astro.site?.origin !== new URL(SITE.url).origin;
@@ -42,9 +44,15 @@ const shareAlt = `${SITE.name} wordmark`;
     <meta name="referrer" content="same-origin" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="google-site-verification" content="H34kNyLt7HNUwqfoQy127rWcBVLDzlxCeEO6A3UUO1Q" />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:width" content={String(SHARE_IMAGE_SIZE.width)} />
     <meta property="og:image:height" content={String(SHARE_IMAGE_SIZE.height)} />
@@ -67,6 +75,9 @@ const shareAlt = `${SITE.name} wordmark`;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={SITE.x.handle} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd())} />
+    {jsonLd.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
     <ClientRouter />
     {festive && <script is:inline set:html={holidayCutoffScript()} />}
   </head>

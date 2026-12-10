@@ -329,7 +329,12 @@ test('policy pages are linked from About and link to each other', async ({ page 
 
 test('the live site is indexable at internetgrails.com', async ({ page }) => {
   await page.goto('/');
+  await expect(page).toHaveTitle('Internet Grails | Internet Culture News, Memes, Music & Trends');
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute(
+    'content',
+    'H34kNyLt7HNUwqfoQy127rWcBVLDzlxCeEO6A3UUO1Q',
+  );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://internetgrails.com/',
@@ -342,6 +347,94 @@ test('the live site is indexable at internetgrails.com', async ({ page }) => {
     'content',
     'https://internetgrails.com/og.png',
   );
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
+    'content',
+    'Internet Grails',
+  );
+  await expect(page.locator('meta[name="twitter:site"]')).toHaveAttribute(
+    'content',
+    '@internetgrails',
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary_large_image',
+  );
+  const icons = await page
+    .locator(
+      'head link[rel="icon"], head link[rel="shortcut icon"], head link[rel="apple-touch-icon"]',
+    )
+    .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+  expect(icons).toEqual([
+    '/favicon-48x48.png',
+    '/favicon-96x96.png',
+    '/favicon-192x192.png',
+    '/favicon.svg',
+    '/favicon.ico',
+    '/apple-touch-icon.png',
+  ]);
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const website = blocks.map((text) => JSON.parse(text)).find((b) => b['@type'] === 'WebSite');
+  expect(website).toMatchObject({
+    name: 'Internet Grails',
+    alternateName: ['InternetGrails', 'internetgrails'],
+    url: 'https://internetgrails.com/',
+    publisher: { '@id': 'https://internetgrails.com/#organization' },
+  });
+  await expect(page.locator('body')).not.toContainText(
+    /we use cookies|accept all cookies|cookie banner/i,
+  );
+});
+
+test('icons, robots and the sitemap are crawlable', async ({ request }) => {
+  const files: [string, RegExp, number?][] = [
+    ['/favicon.ico', /icon|ico/],
+    ['/favicon-48x48.png', /image\/png/, 48],
+    ['/favicon-96x96.png', /image\/png/, 96],
+    ['/favicon-192x192.png', /image\/png/, 192],
+    ['/favicon-512x512.png', /image\/png/, 512],
+    ['/apple-touch-icon.png', /image\/png/, 180],
+    ['/favicon.svg', /image\/svg\+xml/],
+    ['/site.webmanifest', /manifest\+json|application\/json/],
+  ];
+  for (const [path, type, size] of files) {
+    const res = await request.get(path);
+    expect(res.ok(), path).toBe(true);
+    expect(res.headers()['content-type'] ?? '', path).toMatch(type);
+    if (size) {
+      const png = await res.body();
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)], path).toEqual([size, size]);
+    }
+  }
+  const ico = await (await request.get('/favicon.ico')).body();
+  expect(ico.readUInt16LE(2)).toBe(1);
+  expect(ico.readUInt16LE(4)).toBe(3);
+  expect([ico.readUInt8(6), ico.readUInt8(22), ico.readUInt8(38)]).toEqual([16, 32, 48]);
+
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('Allow: /');
+  expect(robots).toContain('Sitemap: https://internetgrails.com/sitemap-index.xml');
+  expect(robots).not.toMatch(/Disallow:/);
+
+  const index = await (await request.get('/sitemap-index.xml')).text();
+  const locs = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  expect(locs.length).toBeGreaterThan(0);
+  let xml = '';
+  for (const loc of locs) xml += await (await request.get(loc)).text();
+  expect(xml).toContain('/posts/trend-check-november-30/');
+  expect(xml).toContain('/drops/sample-meme-1/');
+  expect(xml).toContain('/about/');
+  expect(xml).toContain('/today/');
+  expect(xml).not.toContain('/mod/');
+
+  const news = await (await request.get('/posts/twitch-ceo-dan-clancy-steps-down/')).text();
+  expect(news).toContain('content="H34kNyLt7HNUwqfoQy127rWcBVLDzlxCeEO6A3UUO1Q"');
+  expect(news).toContain(
+    'rel="canonical" href="https://internetgrails.com/posts/twitch-ceo-dan-clancy-steps-down/"',
+  );
+  expect(news).toContain('"@type":"NewsArticle"');
+  expect(news).toContain('"headline":"Twitch CEO Dan Clancy is stepping down"');
+  expect(news).toContain('"datePublished":"2026-12-02T23:59:00.000Z"');
+  expect(news).not.toMatch(/cookie banner|we use cookies|accept all cookies/i);
 });
 
 test('every page carries Organization structured data', async ({ page }) => {
@@ -349,9 +442,12 @@ test('every page carries Organization structured data', async ({ page }) => {
   const json = await page.locator('script[type="application/ld+json"]').first().textContent();
   expect(JSON.parse(json ?? '{}')).toMatchObject({
     '@type': 'Organization',
+    '@id': 'https://internetgrails.com/#organization',
     name: 'Internet Grails LLC',
     url: 'https://internetgrails.com',
-    logo: 'https://internetgrails.com/logo.png',
+    logo: 'https://internetgrails.com/favicon-512x512.png',
+    description:
+      'Internet culture news and media brand covering memes, music, trends and creator news.',
     email: 'marketing@internetgrails.com',
     sameAs: ['https://x.com/internetgrails'],
   });
@@ -371,6 +467,18 @@ test('every page carries Organization structured data', async ({ page }) => {
 test('a trend roundup renders its buddy list', async ({ page }) => {
   await page.goto('/posts/trend-check-november-30/');
   await hydrated(page);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://internetgrails.com/posts/trend-check-november-30/',
+  );
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const article = blocks.map((text) => JSON.parse(text)).find((b) => b['@type'] === 'Article');
+  expect(article).toMatchObject({
+    headline: 'Trend Check: November 30',
+    datePublished: '2026-11-30T00:00:00.000Z',
+    image: 'https://internetgrails.com/og/posts/trend-check-november-30.png',
+    publisher: { '@id': 'https://internetgrails.com/#organization' },
+  });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trend Check: November 30');
   await expect(page.getByText('Flower in a Hurricane')).toBeVisible();
   await expect(page.getByText('Online (rising)')).toBeVisible();
