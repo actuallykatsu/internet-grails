@@ -3,7 +3,7 @@ type: news
 title: Christmas music is allowed now
 summary: Mariah, Wham, Bobby Helms, and Brenda Lee jumped the Hot 100 the week of November 28.
 date: 2026-11-28
-breaking: true
+breaking: false
 author: staff
 tags: [music, news]
 credits:

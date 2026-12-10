@@ -3,7 +3,7 @@ type: news
 title: MrBeast lost the crown
 summary: YouTube's 2026 lists dropped December 1, and the six-year No. 1 is now No. 3.
 date: 2026-12-01
-breaking: true
+breaking: false
 author: staff
 tags: [creators, news]
 credits:

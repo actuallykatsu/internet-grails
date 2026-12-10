@@ -3,7 +3,7 @@ type: news
 title: Spotify Wrapped 2026 is out
 summary: Bad Bunny is the global top artist for a fifth year. The top song is from 2022.
 date: 2026-12-02T14:00:00.000Z
-breaking: true
+breaking: false
 author: staff
 tags: [music, news]
 credits:

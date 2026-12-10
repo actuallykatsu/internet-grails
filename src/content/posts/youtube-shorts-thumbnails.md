@@ -3,7 +3,7 @@ type: news
 title: Every Short gets a thumbnail
 summary: YouTube opened custom Shorts thumbnails to every creator, not just the Partner Program.
 date: 2026-11-25
-breaking: true
+breaking: false
 author: staff
 tags: [youtube, news]
 credits:
