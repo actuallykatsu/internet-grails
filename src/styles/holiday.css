@@ -1,0 +1,268 @@
+/*
+ * Seasonal chrome. Every rule hangs off html[data-holiday="on"], which
+ * src/lib/holiday.ts turns on. Snow is a few composited layers (transform
+ * only): two on phones, three on a wide screen. Nothing here receives clicks.
+ */
+
+.ig-snow {
+  display: none;
+}
+
+html[data-holiday='on'] .ig-snow {
+  display: block;
+  position: fixed;
+  inset: 0;
+  /* Above window contents, under the taskbar (9000), image viewer (9500) and boot (10000). */
+  z-index: 8500;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.ig-snow__layer {
+  position: absolute;
+  left: -24px;
+  right: -24px;
+  background-repeat: repeat;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Distant specks. Tile height matches the keyframe travel so the loop is seamless. */
+html[data-holiday='on'] .ig-snow__layer--far {
+  top: -200px;
+  bottom: -200px;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 18px 24px, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 86px 70px, #fff 0.8px, transparent 1.4px),
+    radial-gradient(circle at 140px 130px, #fff 1.1px, transparent 1.7px),
+    radial-gradient(circle at 46px 160px, #fff 0.7px, transparent 1.3px),
+    radial-gradient(circle at 168px 40px, #fff 0.9px, transparent 1.5px);
+  background-size: 190px 200px;
+  animation: ig-snow-far 28s linear infinite;
+}
+
+html[data-holiday='on'] .ig-snow__layer--mid {
+  top: -240px;
+  bottom: -240px;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(circle at 30px 36px, #fff 1.6px, transparent 2.2px),
+    radial-gradient(circle at 110px 96px, #fff 1.3px, transparent 1.9px),
+    radial-gradient(circle at 64px 180px, #fff 1.8px, transparent 2.4px),
+    radial-gradient(circle at 176px 150px, #fff 1.2px, transparent 1.8px);
+  background-size: 210px 240px;
+  animation: ig-snow-mid 18s linear infinite;
+}
+
+html[data-holiday='on'] .ig-snow__layer--near {
+  top: -280px;
+  bottom: -280px;
+  opacity: 0.9;
+  background-image:
+    radial-gradient(circle at 48px 40px, #fff 2.4px, transparent 3.1px),
+    radial-gradient(circle at 150px 120px, #fff 2px, transparent 2.7px),
+    radial-gradient(circle at 90px 220px, #fff 2.6px, transparent 3.3px);
+  background-size: 240px 280px;
+  animation: ig-snow-near 12s linear infinite;
+}
+
+@keyframes ig-snow-far {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, 100px, 0);
+  }
+  100% {
+    transform: translate3d(0, 200px, 0);
+  }
+}
+
+@keyframes ig-snow-mid {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-14px, 120px, 0);
+  }
+  100% {
+    transform: translate3d(0, 240px, 0);
+  }
+}
+
+@keyframes ig-snow-near {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, 140px, 0);
+  }
+  100% {
+    transform: translate3d(0, 280px, 0);
+  }
+}
+
+/* String lights: a wire and four bulbs, tiled. Hung off the chrome, not over labels. */
+html[data-holiday='on'] .ig-taskbar::before,
+html[data-holiday='on'] .ig-phone-status::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#2c241c, #2c241c),
+    radial-gradient(circle at 8px 7px, #fff 0 1px, #e23d3d 1.4px 3.2px, transparent 3.6px),
+    radial-gradient(circle at 24px 5px, #fff 0 1px, #2e9e44 1.4px 3.2px, transparent 3.6px),
+    radial-gradient(circle at 40px 8px, #fff 0 1px, #e6b325 1.4px 3.2px, transparent 3.6px),
+    radial-gradient(circle at 56px 5px, #fff 0 1px, #3a76d8 1.4px 3.2px, transparent 3.6px);
+  background-repeat: no-repeat, repeat-x, repeat-x, repeat-x, repeat-x;
+  background-size:
+    100% 1px,
+    64px 12px,
+    64px 12px,
+    64px 12px,
+    64px 12px;
+  background-position:
+    0 6px,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  animation: ig-lights 2.6s ease-in-out infinite;
+}
+
+html[data-holiday='on'] .ig-taskbar {
+  overflow: visible;
+}
+
+html[data-holiday='on'] .ig-taskbar::before {
+  top: -10px;
+}
+
+html[data-holiday='on'] .ig-phone-status {
+  overflow: visible;
+}
+
+html[data-holiday='on'] .ig-phone-status::after {
+  top: 100%;
+}
+
+/* Snow settled on floating windows. The page title bar keeps its height. */
+html[data-holiday='on'] .ig-desk-window > .ig-titlebar,
+html[data-holiday='on'] .ig-viewer .ig-window > .ig-titlebar {
+  position: relative;
+}
+
+html[data-holiday='on'] .ig-desk-window > .ig-titlebar::before,
+html[data-holiday='on'] .ig-viewer .ig-window > .ig-titlebar::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 78px;
+  top: -8px;
+  height: 8px;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 9px 8px, #fff 6px, transparent 7px);
+  background-size: 18px 8px;
+  background-repeat: repeat-x;
+}
+
+/* Frost along article title bars, inside the bar so the title stays put. */
+html[data-holiday='on'] .ig-page__window > .ig-titlebar {
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.45);
+}
+
+/* Santa hat on the globe of the desktop wordmark. The logo paths stay as they are. */
+html[data-holiday='on'] .ig-desktop__wordmark::after {
+  content: '';
+  position: absolute;
+  left: 71%;
+  top: -14%;
+  width: 17%;
+  aspect-ratio: 72 / 52;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 52'%3E%3Cpath fill='%23d62828' stroke='%23141414' stroke-width='2' stroke-linejoin='round' d='M10 40 C16 16 40 4 58 16 C64 22 60 30 50 28 C64 26 70 36 62 42 H10 Z'/%3E%3Cellipse cx='36' cy='41' rx='28' ry='7' fill='%23f7f4ee' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='62' cy='16' r='6.5' fill='%23f7f4ee' stroke='%23141414' stroke-width='2'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.28));
+}
+
+@media (max-width: 700px) {
+  /* The big flakes stay on wide screens; phones keep two slower layers. */
+  html[data-holiday='on'] .ig-snow__layer--near {
+    display: none;
+  }
+
+  html[data-holiday='on'] .ig-snow__layer--far {
+    animation-duration: 36s;
+  }
+
+  html[data-holiday='on'] .ig-snow__layer--mid {
+    animation-duration: 24s;
+    opacity: 0.65;
+  }
+
+  /* The bottom strip and open-app title bars stay clear of the bulbs.
+     Home still gets a short string in the gap under the status bar. */
+  html[data-holiday='on'] .ig-taskbar::before,
+  html[data-holiday='on'] .ig-phone-status::after,
+  html[data-holiday='on'] .ig-desk-window > .ig-titlebar::before {
+    display: none;
+  }
+
+  html[data-holiday='on'] .ig-desktop .ig-phone-status::after {
+    display: block;
+    height: 8px;
+  }
+
+  /* An open app's title bar sits against the status bar, so the bulbs step aside. */
+  html[data-holiday='on'] .ig-desktop:has(.ig-desk-window:not([hidden])) .ig-phone-status::after {
+    display: none;
+  }
+
+  html[data-holiday='on'] .ig-desk-window > .ig-titlebar {
+    box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4);
+  }
+
+  /* position: relative would otherwise revive the desktop wordmark's bottom offset. */
+  html[data-holiday='on'] .ig-desktop__wordmark {
+    position: relative;
+    inset: auto;
+  }
+
+  html[data-holiday='on'] .ig-desktop__wordmark::after {
+    left: 74%;
+    top: 0;
+    width: 13%;
+  }
+}
+
+@keyframes ig-lights {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-holiday='on'] .ig-snow {
+    display: none;
+  }
+
+  html[data-holiday='on'] .ig-taskbar::before,
+  html[data-holiday='on'] .ig-phone-status::after {
+    animation: none;
+  }
+}
+
+@media print {
+  .ig-snow {
+    display: none !important;
+  }
+}

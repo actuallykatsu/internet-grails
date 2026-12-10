@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { HOLIDAY, holidayActive } from '../src/lib/holiday';
 
 // Islands ignore clicks until React hydrates; Astro removes the `ssr` attribute when done.
 async function hydrated(page: Page) {
@@ -12,6 +13,36 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://platform.twitter.com/**', (route) => route.abort());
   // The fake Supabase project (D36): no grails anywhere unless a test says otherwise.
   await page.route('https://grails.example.test/**', (route) => route.fulfill({ json: [] }));
+});
+
+test('holiday theme runs through January 6, 2027 Eastern', () => {
+  // Christmas afternoon Eastern, and 11:30pm Eastern on the last day.
+  expect(holidayActive(new Date('2026-12-25T18:00:00Z'))).toBe(HOLIDAY.enabled);
+  expect(holidayActive(new Date('2027-01-07T04:30:00Z'))).toBe(HOLIDAY.enabled);
+  // 12:30am Eastern on January 7. Off even if the flag is still true.
+  expect(holidayActive(new Date('2027-01-07T05:30:00Z'))).toBe(false);
+});
+
+test('falling snow does not block the desktop', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-holiday', 'on');
+  const snow = page.locator('#ig-snow');
+  await expect(snow).toBeVisible();
+  await expect(snow).toHaveCSS('pointer-events', 'none');
+  const icon = page.getByRole('button', { name: 'Memes' });
+  const hitsIcon = await icon.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    return el.contains(top);
+  });
+  expect(hitsIcon).toBe(true);
+});
+
+test('falling snow is off when motion is reduced', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-holiday', 'on');
+  await expect(page.locator('#ig-snow')).toBeHidden();
 });
 
 test('desktop loads with icons and taskbar', async ({ page, isMobile }) => {

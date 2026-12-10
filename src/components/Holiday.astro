@@ -1,0 +1,17 @@
+---
+/**
+ * Falling snow. Rendered only while the seasonal theme is on (src/lib/holiday.ts).
+ * The layer does not receive clicks; reduced motion hides it in holiday.css.
+ */
+import { holidayActive } from '../lib/holiday';
+
+const on = holidayActive();
+---
+
+{on && (
+  <div id="ig-snow" class="ig-snow" aria-hidden="true" transition:persist="ig-snow">
+    <div class="ig-snow__layer ig-snow__layer--far"></div>
+    <div class="ig-snow__layer ig-snow__layer--mid"></div>
+    <div class="ig-snow__layer ig-snow__layer--near"></div>
+  </div>
+)}
