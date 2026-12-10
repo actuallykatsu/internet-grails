@@ -427,8 +427,12 @@ test('ticker scrolls, pauses and links to a headline', async ({ page, browser })
   await expect(
     ticker.getByRole('link', { name: /New drop: Sample video drop/ }).first(),
   ).toBeVisible();
-  await ticker.getByRole('link', { name: 'Tonight on the Internet: December 9' }).first().click();
-  await expect(page).toHaveURL(/\/posts\/tonight-on-the-internet-december-9\/$/);
+  // The first headline sits under the Breaking label, so follow the next one.
+  await ticker
+    .getByRole('link', { name: 'Kai Cenat is streaming 15 Marvel movies before Doomsday' })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/posts\/kai-cenat-marvel-movie-marathon\/$/);
 
   const context = await browser.newContext({
     reducedMotion: 'reduce',
