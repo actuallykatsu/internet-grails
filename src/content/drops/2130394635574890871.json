@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2130394635574890871"}
+{
+  "url": "https://x.com/i/status/2130394635574890871",
+  "addedAt": "2026-12-10T01:50:05.532Z",
+  "post": {
+    "text": "stfu squidward 🎅🏼 h",
+    "createdAt": "2026-12-08T20:10:36.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 994,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2130394619510722560/vid/avc1/1078x1024/sUA8mvLk1zprsyim.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2130394619510722560/img/ECIIHKe-5-BWMUu4.jpg",
+        "w": 1078,
+        "h": 1024
+      }
+    ]
+  }
+}

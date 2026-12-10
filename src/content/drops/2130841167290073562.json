@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2130841167290073562"}
+{
+  "url": "https://x.com/i/status/2130841167290073562",
+  "addedAt": "2026-12-10T01:50:07.662Z",
+  "post": {
+    "text": "Just a week away!!! (2 weeks)",
+    "createdAt": "2026-12-10T01:44:58.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 0,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2130841143214493696/vid/avc1/640x360/H5hIMYAwjfJ858Od.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2130841143214493696/img/NcCrX2UrtxjWz4Bu.jpg",
+        "w": 640,
+        "h": 360
+      }
+    ]
+  }
+}

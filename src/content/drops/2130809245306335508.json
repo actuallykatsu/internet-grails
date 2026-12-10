@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2130809245306335508"}
+{
+  "url": "https://x.com/i/status/2130809245306335508",
+  "addedAt": "2026-12-10T01:50:07.237Z",
+  "post": {
+    "text": "Never forget when Offset got his Travis Scott AF1s 😭",
+    "createdAt": "2026-12-09T23:38:07.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 11,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2130809225206996992/vid/avc1/560x996/_9v13u0G9SYe0hoi.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2130809225206996992/img/FK_5lFNkSqYrjSQl.jpg",
+        "w": 560,
+        "h": 996
+      }
+    ]
+  }
+}
