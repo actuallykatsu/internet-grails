@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2131407950652551183"}
+{
+  "url": "https://x.com/i/status/2131407950652551183",
+  "addedAt": "2026-12-11T15:26:15.482Z",
+  "post": {
+    "text": "Helping random people 😂",
+    "createdAt": "2026-12-11T15:17:09.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 0,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2131407821560332288/vid/avc1/1080x1452/-BAuL_nS9sShhWWV.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2131407821560332288/img/MfAxva2DMl99dunn.jpg",
+        "w": 1080,
+        "h": 1452
+      }
+    ]
+  }
+}
