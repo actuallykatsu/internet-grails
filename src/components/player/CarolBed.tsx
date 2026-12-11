@@ -105,8 +105,15 @@ export default function CarolBed() {
     // The tray button calls play() inside the click, so it still counts as a gesture.
     bindCarol({ play: () => play(true), pause });
 
+    // The Grail Player hydrates on idle. Starting this file immediately keeps the
+    // browser busy long enough that the idle island never finishes in CI.
     const boot = document.getElementById('ig-boot');
-    if (!(boot && !boot.hidden) && carolStore.get().wanted && holidayOn()) play();
+    const kick = () => {
+      if (boot && !boot.hidden) return;
+      if (carolStore.get().wanted && holidayOn()) play();
+    };
+    const idleId = window.requestIdleCallback?.(kick, { timeout: 1500 });
+    const kickTimer = idleId == null ? window.setTimeout(kick, 50) : undefined;
 
     const nudge = (e: Event) => {
       const target = e.target;
@@ -147,6 +154,8 @@ export default function CarolBed() {
     });
 
     return () => {
+      if (idleId != null) window.cancelIdleCallback(idleId);
+      if (kickTimer != null) window.clearTimeout(kickTimer);
       bindCarol(null);
       document.removeEventListener('click', nudge, true);
       document.removeEventListener('keydown', onKey, true);
@@ -164,7 +173,7 @@ export default function CarolBed() {
       data-ig-audio="carol"
       src={CAROL_SRC}
       loop
-      preload="auto"
+      preload="none"
       onPlay={(e) => setCarolPlaying(!e.currentTarget.paused)}
       onPause={(e) => setCarolPlaying(!e.currentTarget.paused)}
     />
