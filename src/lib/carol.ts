@@ -18,12 +18,17 @@ export interface CarolUi {
   playing: boolean;
   /** 0–100. */
   volume: number;
+  /**
+   * Multiplier applied while the holiday greeting is speaking.
+   * 1 leaves the hearth alone.
+   */
+  duck: number;
 }
 
-let state: CarolUi = { wanted: true, playing: false, volume: CAROL_VOLUME };
+let state: CarolUi = { wanted: true, playing: false, volume: CAROL_VOLUME, duck: 1 };
 const listeners = new Set<() => void>();
 
-const serverState: CarolUi = { wanted: true, playing: false, volume: CAROL_VOLUME };
+const serverState: CarolUi = { wanted: true, playing: false, volume: CAROL_VOLUME, duck: 1 };
 
 function persist(patch: Partial<CarolUi>) {
   try {
@@ -39,7 +44,8 @@ function set(patch: Partial<CarolUi>, remember = false) {
   if (
     next.wanted === state.wanted &&
     next.playing === state.playing &&
-    next.volume === state.volume
+    next.volume === state.volume &&
+    next.duck === state.duck
   ) {
     return;
   }
@@ -61,6 +67,15 @@ export const setCarolVolume = (volume: number) =>
   set({ volume: Math.min(100, Math.max(0, volume)) }, true);
 export const setCarolPlaying = (playing: boolean) => set({ playing });
 export const setCarolWanted = (wanted: boolean) => set({ wanted }, true);
+
+/** Briefly lower the hearth under another clip, then pass 1 to restore it. */
+export const setCarolDuck = (duck: number) => set({ duck: Math.min(1, Math.max(0, duck)) });
+
+/** Element volume: the tray level, times any greeting duck, or 0 while muted. */
+export function carolLevel(muted: boolean): number {
+  if (muted) return 0;
+  return Math.min(1, Math.max(0, (state.volume / 100) * state.duck));
+}
 
 interface CarolApi {
   play: () => void;

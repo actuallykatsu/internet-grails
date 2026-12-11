@@ -1,6 +1,7 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import Window from './Window';
 import PixelIcon from '../icons/PixelIcon';
+import SantaPaint from './SantaPaint';
 import Taskbar, { PLAYER_START_ITEM, type StartItem } from './Taskbar';
 import { openPlayer } from '../../lib/player';
 import { useWindowManager, type WinSpec } from './useWindowManager';
@@ -230,6 +231,7 @@ export default function Desktop({ posts, drops = [], children }: Props) {
         </Window>
       ))}
 
+      <SantaPaint />
       <Taskbar
         ticker={tickerItems(posts, drops)}
         startItems={START_ITEMS}

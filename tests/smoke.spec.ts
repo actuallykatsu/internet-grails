@@ -110,6 +110,76 @@ test('grail player audio file is hosted and not muted', async ({ page, request }
   expect(await audio.evaluate((el: HTMLAudioElement) => el.muted)).toBe(false);
 });
 
+test('santa paint greeting appears on the desktop and closes', async ({ page, request }) => {
+  test.skip(!holidayActive(), 'greeting shows while the holiday theme is on');
+  const hosted = await request.get('/audio/santa-greeting.mp3');
+  expect(hosted.ok()).toBe(true);
+  expect(hosted.headers()['content-type'] ?? '').toMatch(/audio|mpeg/);
+  expect((await hosted.body()).length).toBeGreaterThan(10_000);
+
+  await page.goto('/');
+  await hydrated(page);
+  const paint = page.getByRole('dialog', { name: 'santa.bmp - Paint' });
+  await expect(paint).toBeVisible();
+  await expect(paint).toContainText('Happy holidays from Internet Grails!');
+  await expect(paint).toContainText('File');
+  await expect(paint).toContainText('Colors');
+  await expect(paint).toContainText('Help');
+  await expect(paint.getByRole('button', { name: 'Close window' })).toBeVisible();
+  await expect(paint.getByRole('button', { name: 'Replay holiday greeting' })).toBeVisible();
+
+  const box = await paint.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box).toBeTruthy();
+  expect(viewport).toBeTruthy();
+  expect(box!.width).toBeLessThan(viewport!.width * 0.75);
+  expect(box!.x).toBeGreaterThan(viewport!.width * 0.4);
+  expect(box!.y + box!.height).toBeLessThan(viewport!.height - 40);
+
+  const memes = await page.getByRole('button', { name: 'Memes' }).boundingBox();
+  expect(memes).toBeTruthy();
+  const overlapsMemes =
+    box!.x < memes!.x + memes!.width &&
+    box!.x + box!.width > memes!.x &&
+    box!.y < memes!.y + memes!.height &&
+    box!.y + box!.height > memes!.y;
+  expect(overlapsMemes).toBe(false);
+
+  const audio = page.locator('audio[data-ig-audio="santa"]');
+  await expect(audio).toHaveAttribute('src', '/audio/santa-greeting.mp3');
+  await expect(audio).toHaveAttribute('preload', 'none');
+  const close = paint.getByRole('button', { name: 'Close', exact: true });
+  const closeHits = await close.evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    const top = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    return el.contains(top);
+  });
+  expect(closeHits).toBe(true);
+
+  await paint.getByRole('button', { name: 'Replay holiday greeting' }).click();
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(false);
+
+  await close.click();
+  await expect(paint).toHaveCount(0);
+  await expect(audio).toHaveCount(0);
+
+  await page.goto('/about/');
+  await page.goto('/');
+  await hydrated(page);
+  await expect(page.getByRole('dialog', { name: 'santa.bmp - Paint' })).toHaveCount(0);
+});
+
+test('escape closes the santa paint greeting', async ({ page }) => {
+  test.skip(!holidayActive(), 'greeting shows while the holiday theme is on');
+  await page.goto('/');
+  await hydrated(page);
+  const paint = page.getByRole('dialog', { name: 'santa.bmp - Paint' });
+  await expect(paint).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(paint).toHaveCount(0);
+  await expect(page.locator('audio[data-ig-audio="santa"]')).toHaveCount(0);
+});
+
 test('christmas carols play faintly and can be paused or turned down', async ({
   page,
   request,
@@ -117,6 +187,11 @@ test('christmas carols play faintly and can be paused or turned down', async ({
   test.skip(!holidayActive(), 'carols play while the holiday theme is on');
   await page.goto('/');
   await hydrated(page);
+  // The greeting ducks the hearth while it speaks. Close it before measuring volume.
+  const greeting = page.getByRole('dialog', { name: 'santa.bmp - Paint' });
+  await expect(greeting).toBeVisible();
+  await greeting.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(greeting).toHaveCount(0);
   const audio = page.locator('audio[data-ig-audio="carol"]');
   const src = await audio.getAttribute('src');
   expect(src).toMatch(/\/audio\/christmas-hearth\.mp3$/);

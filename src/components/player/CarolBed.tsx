@@ -2,6 +2,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import {
   CAROL_SRC,
   bindCarol,
+  carolLevel,
   carolStore,
   readCarolPrefs,
   requestCarol,
@@ -20,6 +21,8 @@ import { playerStore } from '../../lib/player';
 function otherAudible(self: HTMLAudioElement) {
   for (const node of document.querySelectorAll('audio, video')) {
     if (node === self || !(node instanceof HTMLMediaElement)) continue;
+    // The Santa greeting ducks this bed instead of taking it over.
+    if (node.dataset.igAudio === 'santa') continue;
     if (!node.paused && !node.muted && node.volume > 0) return true;
   }
   return false;
@@ -75,8 +78,8 @@ export default function CarolBed() {
     if (!el) return;
     el.loop = true;
     el.muted = false;
-    el.volume = player.muted ? 0 : ui.volume / 100;
-  }, [player.muted, ui.volume]);
+    el.volume = carolLevel(player.muted);
+  }, [player.muted, ui.volume, ui.duck]);
 
   useEffect(() => {
     const node = audio.current;
@@ -94,7 +97,7 @@ export default function CarolBed() {
       if (!force && otherAudible(el)) return;
       el.loop = true;
       el.muted = false;
-      el.volume = playerStore.get().muted ? 0 : carolStore.get().volume / 100;
+      el.volume = carolLevel(playerStore.get().muted);
       void el.play().catch((err: unknown) => {
         if (!el.isConnected) return;
         if (err instanceof DOMException && err.name === 'AbortError') return;
@@ -130,6 +133,7 @@ export default function CarolBed() {
     const onOther = (e: Event) => {
       const target = e.target;
       if (!(target instanceof HTMLMediaElement) || target === audio.current) return;
+      if (target.dataset.igAudio === 'santa') return;
       if (e.type === 'play') {
         if (!target.paused && !target.muted && target.volume > 0) pause();
         return;
