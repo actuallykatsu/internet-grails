@@ -10,6 +10,7 @@ import { HOME_TITLE, SITE, organizationJsonLd } from '../lib/site';
 import { holidayActive, holidayCutoffScript } from '../lib/holiday';
 import Holiday from '../components/Holiday.astro';
 import GrailPlayer from '../components/player/GrailPlayer';
+import CarolBed from '../components/player/CarolBed';
 import { TRACKS } from '../lib/tracks';
 import { SHARE_IMAGE_SIZE } from '../lib/shareCards';
 
@@ -86,5 +87,6 @@ const shareAlt = `${SITE.name} wordmark`;
     <slot />
     {/* Persists across page changes so music keeps playing (D19). */}
     <GrailPlayer client:idle transition:persist="ig-player" tracks={TRACKS} />
+    {festive && <CarolBed client:load transition:persist="ig-carol" />}
   </body>
 </html>

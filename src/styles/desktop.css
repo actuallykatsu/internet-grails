@@ -323,6 +323,58 @@
   padding: 0;
 }
 
+/* Holiday carols. Hidden until the seasonal theme is on, including after the cutoff. */
+.ig-carol {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 6px 0 4px;
+  background: #021a20;
+  color: #9fd9e6;
+  box-shadow: var(--ig-bevel-in);
+  font-family: var(--ig-font-chrome);
+  font-size: 16px;
+  flex: 0 0 auto;
+}
+html[data-holiday='on'] .ig-carol {
+  display: flex;
+}
+.ig-carol__btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  padding: 0 2px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+.ig-carol__led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5a3030;
+  box-shadow: inset 0 0 0 1px #021a20;
+}
+.ig-carol__led[data-on='true'] {
+  background: #e23d3d;
+  box-shadow:
+    inset 0 0 0 1px #021a20,
+    0 0 6px #e23d3d;
+}
+.ig-carol__vol {
+  display: flex;
+  align-items: center;
+  width: 72px;
+}
+.ig-carol__vol input {
+  width: 100%;
+  accent-color: #e23d3d;
+}
+
 .ig-tray__clock {
   font-family: var(--ig-font-chrome);
   font-size: 18px;
@@ -474,6 +526,17 @@
   }
   .ig-tray__contact {
     display: none;
+  }
+  .ig-carol__name {
+    display: none;
+  }
+  .ig-carol__vol {
+    width: 56px;
+  }
+  .ig-tray__follow {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .ig-landing-follow {
     position: static;

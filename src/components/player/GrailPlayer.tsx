@@ -176,6 +176,7 @@ export default function GrailPlayer({ tracks }: { tracks: Track[] }) {
     <>
       <audio
         ref={audio}
+        data-ig-audio="player"
         src={track.src}
         preload="metadata"
         onTimeUpdate={(e) => {

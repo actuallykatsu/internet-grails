@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { CarolControls } from '../player/CarolBed';
 import { openPlayer, playerStore, togglePlayerMinimized, toggleMuted } from '../../lib/player';
 import { SITE } from '../../lib/site';
 import PixelIcon from '../icons/PixelIcon';
@@ -178,6 +179,7 @@ export default function Taskbar({
             <p className="ig-contact-strip ig-tray__contact">
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </p>
+            <CarolControls />
             <button
               type="button"
               className="ig-tray__sound"

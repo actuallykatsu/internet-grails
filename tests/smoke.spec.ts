@@ -101,13 +101,70 @@ test('YouTube embeds send a referrer and X videos do not', async ({ page }) => {
 test('grail player audio file is hosted and not muted', async ({ page, request }) => {
   await page.goto('/');
   await hydrated(page);
-  const audio = page.locator('audio');
+  const audio = page.locator('audio[data-ig-audio="player"]');
   const src = await audio.getAttribute('src');
   expect(src).toMatch(/\/audio\/.+\.mp3$/);
   const res = await request.get(src!);
   expect(res.ok(), src ?? '').toBe(true);
   expect(res.headers()['content-type'] ?? '').toMatch(/audio|mpeg/);
   expect(await audio.evaluate((el: HTMLAudioElement) => el.muted)).toBe(false);
+});
+
+test('christmas carols play faintly and can be paused or turned down', async ({
+  page,
+  request,
+}) => {
+  test.skip(!holidayActive(), 'carols play while the holiday theme is on');
+  await page.goto('/');
+  await hydrated(page);
+  const audio = page.locator('audio[data-ig-audio="carol"]');
+  const src = await audio.getAttribute('src');
+  expect(src).toMatch(/\/audio\/christmas-hearth\.mp3$/);
+  const res = await request.get(src!);
+  expect(res.ok(), src ?? '').toBe(true);
+  expect(res.headers()['content-type'] ?? '').toMatch(/audio|mpeg/);
+  const body = await res.body();
+  expect(body.length).toBeGreaterThan(10_000);
+  expect(await audio.evaluate((el: HTMLAudioElement) => el.loop)).toBe(true);
+  expect(await audio.evaluate((el: HTMLAudioElement) => el.muted)).toBe(false);
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.volume)).toBeCloseTo(0.18, 2);
+
+  const controls = page.getByRole('group', { name: 'Christmas music' });
+  await expect(controls).toBeVisible();
+  const toggle = controls.getByRole('button');
+  const paused = await audio.evaluate((el: HTMLAudioElement) => el.paused);
+  await expect(toggle).toHaveAttribute(
+    'aria-label',
+    paused ? 'Play Christmas music' : 'Pause Christmas music',
+  );
+  await expect(toggle).toHaveAttribute('aria-pressed', paused ? 'false' : 'true');
+
+  // Autoplay is often blocked until the first key or click. A pause the visitor
+  // already asked for must not be undone by that gesture.
+  if (paused) {
+    await page.keyboard.press('a');
+    await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(false);
+  }
+  await expect(controls.getByRole('button', { name: 'Pause Christmas music' })).toBeVisible();
+
+  await controls.getByRole('button', { name: 'Pause Christmas music' }).click();
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
+  await expect(controls.getByRole('button', { name: 'Play Christmas music' })).toBeVisible();
+  await page.keyboard.press('a');
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
+
+  const slider = controls.getByRole('slider', { name: 'Christmas music volume' });
+  await expect(slider).toHaveValue('18');
+  await slider.fill('6');
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.volume)).toBeCloseTo(0.06, 2);
+
+  await controls.getByRole('button', { name: 'Play Christmas music' }).click();
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(false);
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.volume)).toBeCloseTo(0.06, 2);
+  await expect(controls.getByRole('button', { name: 'Pause Christmas music' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 });
 
 test('pages share one branded card', async ({ page, request }) => {
