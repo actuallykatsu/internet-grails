@@ -1100,7 +1100,7 @@ test('search finds posts by their text', async ({ page }) => {
   if (await win.getByText('Search runs on the built site').isVisible()) {
     test.skip(true, 'no search index under astro dev');
   }
-  const hit = win.getByRole('link', { name: /thumbnail/i });
+  const hit = win.getByRole('link', { name: /thumbnail/i }).first();
   await expect(hit).toBeVisible();
   await expect(hit.locator('mark').first()).toHaveText(/thumbnail/i);
   await win.getByRole('searchbox').fill('zzzqqqnothing');
