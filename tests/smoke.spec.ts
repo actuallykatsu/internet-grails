@@ -684,7 +684,7 @@ test('ticker scrolls, pauses and links to a headline', async ({ page, browser })
   await hydrated(still);
   const stillTicker = still.getByRole('region', { name: 'Breaking news' });
   await expect(stillTicker.locator('.ig-ticker__still')).toHaveText(
-    'Tonight on the Internet: December 10',
+    'Tonight on the Internet: December 11',
   );
   await expect(stillTicker.locator('.ig-ticker__track')).toHaveCount(0);
   await context.close();
@@ -1073,16 +1073,18 @@ test('ticker keeps the latest drops and adds headlines', async ({ page }) => {
   await hydrated(page);
   const ticker = page.getByRole('region', { name: 'Breaking news' });
   const links = ticker.locator('.ig-ticker__run:not([aria-hidden]) a');
-  await expect(links).toHaveCount(6);
-  await expect(links.nth(0)).toHaveText('Tonight on the Internet: December 10');
-  await expect(links.nth(0)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-10/');
-  await expect(links.nth(1)).toHaveText('Tonight on the Internet: December 9');
-  await expect(links.nth(1)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-9/');
-  await expect(links.nth(2)).toHaveText('Kai Cenat is streaming 15 Marvel movies before Doomsday');
-  await expect(links.nth(2)).toHaveAttribute('href', '/posts/kai-cenat-marvel-movie-marathon/');
-  await expect(links.nth(3)).toHaveText('Twitch launched collectible Legendary Emotes');
-  await expect(links.nth(3)).toHaveAttribute('href', '/posts/twitch-legendary-emotes/');
-  await expect(links.nth(4)).toHaveText(/New drop: Sample video drop/);
+  await expect(links).toHaveCount(7);
+  await expect(links.nth(0)).toHaveText('Tonight on the Internet: December 11');
+  await expect(links.nth(0)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-11/');
+  await expect(links.nth(1)).toHaveText('Tonight on the Internet: December 10');
+  await expect(links.nth(1)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-10/');
+  await expect(links.nth(2)).toHaveText('Tonight on the Internet: December 9');
+  await expect(links.nth(2)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-9/');
+  await expect(links.nth(3)).toHaveText('Kai Cenat is streaming 15 Marvel movies before Doomsday');
+  await expect(links.nth(3)).toHaveAttribute('href', '/posts/kai-cenat-marvel-movie-marathon/');
+  await expect(links.nth(4)).toHaveText('Twitch launched collectible Legendary Emotes');
+  await expect(links.nth(4)).toHaveAttribute('href', '/posts/twitch-legendary-emotes/');
+  await expect(links.nth(5)).toHaveText(/New drop: Sample video drop/);
   const meme = ticker.getByRole('link', { name: 'New drop: Sample meme drop: one image.' }).first();
   await expect(meme).toHaveAttribute('href', '/drops/sample-meme-1/');
 });
