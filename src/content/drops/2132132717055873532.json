@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2132132717055873532"}
+{
+  "url": "https://x.com/i/status/2132132717055873532",
+  "addedAt": "2026-12-13T15:53:04.471Z",
+  "post": {
+    "text": "Got Kirked out so fast 💀",
+    "createdAt": "2026-12-13T15:17:07.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 5,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2132132702656614401/vid/avc1/864x478/zUOxurA5weOKhD3Z.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2132132702656614401/img/6jVpXpCrojPBcjFi.jpg",
+        "w": 864,
+        "h": 478
+      }
+    ]
+  }
+}
