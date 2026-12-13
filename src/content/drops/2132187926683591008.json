@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2132187926683591008"}
+{
+  "url": "https://x.com/i/status/2132187926683591008",
+  "addedAt": "2026-12-13T19:21:20.217Z",
+  "post": {
+    "text": "Kai crashing out on the Avengers 😭💀 h",
+    "createdAt": "2026-12-13T18:56:30.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 3,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2132187903258210304/vid/avc1/1080x906/8a8XBYLWUpIXy2tE.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2132187903258210304/img/vharc77E8j5Q0TA3.jpg",
+        "w": 1080,
+        "h": 906
+      }
+    ]
+  }
+}
