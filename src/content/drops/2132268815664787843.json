@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2132268815664787843"}
+{
+  "url": "https://x.com/i/status/2132268815664787843",
+  "addedAt": "2026-12-14T01:24:34.225Z",
+  "post": {
+    "text": "The best part of waking up ☕️",
+    "createdAt": "2026-12-14T00:17:55.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 0,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2132268782911373312/vid/avc1/512x292/JcbPbuAbgeGqboKB.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2132268782911373312/img/t-QhSg5I7f7LII14.jpg",
+        "w": 512,
+        "h": 292
+      }
+    ]
+  }
+}
