@@ -683,9 +683,7 @@ test('ticker scrolls, pauses and links to a headline', async ({ page, browser })
   await still.goto('/');
   await hydrated(still);
   const stillTicker = still.getByRole('region', { name: 'Breaking news' });
-  await expect(stillTicker.locator('.ig-ticker__still')).toHaveText(
-    'Tonight on the Internet: December 14',
-  );
+  await expect(stillTicker.locator('.ig-ticker__still')).toHaveText('Trend Check: December 15');
   await expect(stillTicker.locator('.ig-ticker__track')).toHaveCount(0);
   await context.close();
 });
@@ -1073,36 +1071,41 @@ test('ticker keeps the latest drops and adds headlines', async ({ page }) => {
   await hydrated(page);
   const ticker = page.getByRole('region', { name: 'Breaking news' });
   const links = ticker.locator('.ig-ticker__run:not([aria-hidden]) a');
-  await expect(links).toHaveCount(15);
-  await expect(links.nth(0)).toHaveText('Tonight on the Internet: December 14');
-  await expect(links.nth(0)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-14/');
-  await expect(links.nth(1)).toHaveText('xQc fired his AI agents and deleted the game');
-  await expect(links.nth(1)).toHaveAttribute('href', '/posts/xqc-deletes-ai-snowboarding-game/');
-  await expect(links.nth(2)).toHaveText('MrBeast is building a whole channel universe now');
-  await expect(links.nth(2)).toHaveAttribute('href', '/posts/mrbeast-watchtime-studios-tastebuds/');
-  await expect(links.nth(3)).toHaveText(
+  await expect(links).toHaveCount(16);
+  await expect(links.nth(0)).toHaveText('Trend Check: December 15');
+  await expect(links.nth(0)).toHaveAttribute('href', '/posts/trend-check-december-15/');
+  await expect(links.nth(1)).toHaveText('Tonight on the Internet: December 14');
+  await expect(links.nth(1)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-14/');
+  await expect(links.nth(2)).toHaveText('xQc fired his AI agents and deleted the game');
+  await expect(links.nth(2)).toHaveAttribute('href', '/posts/xqc-deletes-ai-snowboarding-game/');
+  await expect(links.nth(3)).toHaveText('MrBeast is building a whole channel universe now');
+  await expect(links.nth(3)).toHaveAttribute('href', '/posts/mrbeast-watchtime-studios-tastebuds/');
+  await expect(links.nth(4)).toHaveText(
     'Kai Cenat told the Avengers to be quiet. The internet did not',
   );
-  await expect(links.nth(3)).toHaveAttribute('href', '/posts/kai-cenat-avengers-backlash/');
-  await expect(links.nth(4)).toHaveText("Meta's apps went dark on a Sunday night");
-  await expect(links.nth(4)).toHaveAttribute('href', '/posts/meta-instagram-whatsapp-outage/');
-  await expect(links.nth(5)).toHaveText('Trend Check: December 14');
-  await expect(links.nth(5)).toHaveAttribute('href', '/posts/trend-check-december-14/');
-  await expect(links.nth(6)).toHaveText('Tonight on the Internet: December 13');
-  await expect(links.nth(6)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-13/');
-  await expect(links.nth(7)).toHaveText('Tonight on the Internet: December 12');
-  await expect(links.nth(7)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-12/');
-  await expect(links.nth(8)).toHaveText('Tonight on the Internet: December 11');
-  await expect(links.nth(8)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-11/');
-  await expect(links.nth(9)).toHaveText('Tonight on the Internet: December 10');
-  await expect(links.nth(9)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-10/');
-  await expect(links.nth(10)).toHaveText('Tonight on the Internet: December 9');
-  await expect(links.nth(10)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-9/');
-  await expect(links.nth(11)).toHaveText('Kai Cenat is streaming 15 Marvel movies before Doomsday');
-  await expect(links.nth(11)).toHaveAttribute('href', '/posts/kai-cenat-marvel-movie-marathon/');
-  await expect(links.nth(12)).toHaveText('Twitch launched collectible Legendary Emotes');
-  await expect(links.nth(12)).toHaveAttribute('href', '/posts/twitch-legendary-emotes/');
-  await expect(links.nth(13)).toHaveText(/New drop: Sample video drop/);
+  await expect(links.nth(4)).toHaveAttribute('href', '/posts/kai-cenat-avengers-backlash/');
+  await expect(links.nth(5)).toHaveText("Meta's apps went dark on a Sunday night");
+  await expect(links.nth(5)).toHaveAttribute('href', '/posts/meta-instagram-whatsapp-outage/');
+  await expect(links.nth(6)).toHaveText('Trend Check: December 14');
+  await expect(links.nth(6)).toHaveAttribute('href', '/posts/trend-check-december-14/');
+  await expect(links.nth(7)).toHaveText('Tonight on the Internet: December 13');
+  await expect(links.nth(7)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-13/');
+  await expect(links.nth(8)).toHaveText('Tonight on the Internet: December 12');
+  await expect(links.nth(8)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-12/');
+  await expect(links.nth(9)).toHaveText('Tonight on the Internet: December 11');
+  await expect(links.nth(9)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-11/');
+  await expect(links.nth(10)).toHaveText('Tonight on the Internet: December 10');
+  await expect(links.nth(10)).toHaveAttribute(
+    'href',
+    '/posts/tonight-on-the-internet-december-10/',
+  );
+  await expect(links.nth(11)).toHaveText('Tonight on the Internet: December 9');
+  await expect(links.nth(11)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-9/');
+  await expect(links.nth(12)).toHaveText('Kai Cenat is streaming 15 Marvel movies before Doomsday');
+  await expect(links.nth(12)).toHaveAttribute('href', '/posts/kai-cenat-marvel-movie-marathon/');
+  await expect(links.nth(13)).toHaveText('Twitch launched collectible Legendary Emotes');
+  await expect(links.nth(13)).toHaveAttribute('href', '/posts/twitch-legendary-emotes/');
+  await expect(links.nth(14)).toHaveText(/New drop: Sample video drop/);
   const meme = ticker.getByRole('link', { name: 'New drop: Sample meme drop: one image.' }).first();
   await expect(meme).toHaveAttribute('href', '/drops/sample-meme-1/');
 });
