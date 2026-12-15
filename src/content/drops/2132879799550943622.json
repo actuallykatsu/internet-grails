@@ -1,0 +1,23 @@
+{
+  "url": "https://x.com/i/status/2132879799550943622",
+  "addedAt": "2026-12-15T16:50:56.884Z",
+  "post": {
+    "text": "Happy Holidays! 🎅🏼",
+    "createdAt": "2026-12-15T16:45:45.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 1,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2132877506671726593/vid/avc1/360x360/_rmxZXIb_cRhe2CU.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2132877506671726593/img/KWVlLkxxwlO3guPt.jpg",
+        "w": 360,
+        "h": 360
+      }
+    ]
+  }
+}
