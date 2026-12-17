@@ -1,1 +1,23 @@
-{"url":"https://x.com/i/status/2133027716895240549"}
+{
+  "url": "https://x.com/i/status/2133027716895240549",
+  "addedAt": "2026-12-17T02:23:24.522Z",
+  "post": {
+    "text": "this song is too damn catchy 😭",
+    "createdAt": "2026-12-16T02:33:32.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 58,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2133027684506574848/vid/avc1/1080x1080/ZY_o-YykIrxTgkd9.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2133027684506574848/img/scrsSoZhEEd7R5UV.jpg",
+        "w": 1080,
+        "h": 1080
+      }
+    ]
+  }
+}
