@@ -1,4 +1,22 @@
 {
   "url": "https://x.com/i/status/2135180905111007245",
-  "addedAt": "2026-12-23T14:19:57.002Z"
+  "addedAt": "2026-12-23T14:19:57.002Z",
+  "post": {
+    "text": "on god",
+    "createdAt": "2026-12-22T01:09:32.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 6,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HaGvt6kXsAAVsnv.jpg",
+        "w": 1200,
+        "h": 1200
+      }
+    ]
+  }
 }

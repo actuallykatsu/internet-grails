@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2135162178613485812",
-  "addedAt": "2026-12-23T14:19:56.087Z"
+  "addedAt": "2026-12-23T14:19:56.087Z",
+  "post": {
+    "text": "Logan is cool asf 😭🔥 h",
+    "createdAt": "2026-12-21T23:55:07.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 18,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135162106076860416/vid/avc1/720x922/OaoUAnsBjHUvH_rD.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135162106076860416/img/B2BAKCIXDkqN64SX.jpg",
+        "w": 720,
+        "h": 922
+      }
+    ]
+  }
 }

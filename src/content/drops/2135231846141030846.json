@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2135231846141030846",
-  "addedAt": "2026-12-23T14:19:57.906Z"
+  "addedAt": "2026-12-23T14:19:57.906Z",
+  "post": {
+    "text": "Unc was crashing out 💀",
+    "createdAt": "2026-12-22T04:31:57.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 363,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135231790520356864/vid/avc1/1080x1920/rfbrHbwFKmiWs3EK.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135231790520356864/img/TYg8ZxKajhu2ZCPh.jpg",
+        "w": 1080,
+        "h": 1920
+      }
+    ]
+  }
 }

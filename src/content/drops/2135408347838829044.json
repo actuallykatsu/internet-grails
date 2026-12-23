@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2135408347838829044",
-  "addedAt": "2026-12-23T14:19:59.719Z"
+  "addedAt": "2026-12-23T14:19:59.719Z",
+  "post": {
+    "text": "I’d be so pissed 😭",
+    "createdAt": "2026-12-22T16:13:18.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 610,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135408256717582336/vid/avc1/720x1044/rQsyjTRMkDTVzErR.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135408256717582336/img/x0VGqmf5Z5fm-1ip.jpg",
+        "w": 720,
+        "h": 1044
+      }
+    ]
+  }
 }
