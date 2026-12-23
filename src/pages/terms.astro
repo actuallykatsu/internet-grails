@@ -21,9 +21,9 @@ const mail = `mailto:${SITE.email}`;
 
   <h2>What's here</h2>
   <p>
-    {SITE.name} shares memes, videos, music and news from around the internet, mostly posts from our
-    X account <a href={SITE.x.url}>{SITE.x.handle}</a>, along with our own writing. It's for
-    entertainment and information, and it's free to read.
+    {SITE.name} shares informational and editorial coverage of memes, videos, music and news from
+    around the internet, mostly posts from our X account <a href={SITE.x.url}>{SITE.x.handle}</a>,
+    along with our own writing. It's for entertainment and information, and it's free to read.
   </p>
 
   <h2>Who owns what</h2>
@@ -51,7 +51,7 @@ const mail = `mailto:${SITE.email}`;
   </ul>
   <p>
     We review requests quickly and act in good faith. Formal copyright notices under the US Digital
-    Millennium Copyright Act (DMCA) can be sent to the same address.
+    Millennium Copyright Act (DMCA) can be sent to the same address, {SITE.email}.
   </p>
 
   <h2>Using the site</h2>
@@ -72,7 +72,16 @@ const mail = `mailto:${SITE.email}`;
   <h2>Links and other services</h2>
   <p>
     The site links to and shows content from other services, such as X, YouTube and Spotify. We
-    don't control them, and their own terms apply when you use them.
+    don't control them, and their own terms apply when you use them. Third-party embeds load from
+    those services; we are not responsible for their content or availability.
+  </p>
+
+  <h2>Ads, sponsorship and tips</h2>
+  <p>
+    The site may show ads, including Google AdSense, and labeled sponsored placements. Ads and
+    sponsorships are marked so they can be told apart from editorial coverage. Optional tips and
+    monthly support are processed by Stripe; a tip is a gift to keep the site running, not a
+    purchase of coverage.
   </p>
 
   <h2>No guarantees</h2>

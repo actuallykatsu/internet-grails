@@ -118,6 +118,46 @@ test('author, editorial and press pages are linked and crawlable', async ({ page
   await expect(page.locator('body')).not.toContainText(/@gmail\.|@yahoo\.|actuallykatsu@/i);
 });
 
+test('support, sponsor, privacy and terms pages have titles and canonicals', async ({ page }) => {
+  const pages = [
+    ['/support/', 'Support Internet Grails · Internet Grails'],
+    ['/sponsor/', 'Sponsor Internet Grails · Internet Grails'],
+    ['/privacy/', 'Privacy policy · Internet Grails'],
+    ['/terms/', 'Terms of use · Internet Grails'],
+  ] as const;
+  for (const [href, title] of pages) {
+    await page.goto(href);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `https://internetgrails.com${href}`,
+    );
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'max-image-preview:large',
+    );
+  }
+  await page.goto('/about/');
+  await expect(
+    page.getByRole('main').getByRole('link', { name: 'Support Internet Grails' }),
+  ).toHaveAttribute('href', '/support/');
+  await expect(
+    page.getByRole('main').getByRole('link', { name: 'Sponsor Internet Grails' }),
+  ).toHaveAttribute('href', '/sponsor/');
+  const siteNav = page.getByRole('navigation', { name: 'Site' });
+  await expect(siteNav.getByRole('link', { name: 'Support' })).toHaveAttribute('href', '/support/');
+  await expect(siteNav.getByRole('link', { name: 'Sponsor' })).toHaveAttribute('href', '/sponsor/');
+  await expect(siteNav.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute(
+    'href',
+    '/privacy/',
+  );
+  await expect(siteNav.getByRole('link', { name: 'Terms of use' })).toHaveAttribute(
+    'href',
+    '/terms/',
+  );
+});
+
 test('topic hubs are real pages with canonicals and post links', async ({ page }) => {
   const hubs = [
     ['/news/', 'News', '/posts/twitch-ceo-dan-clancy-steps-down/'],

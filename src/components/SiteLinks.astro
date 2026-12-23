@@ -1,6 +1,6 @@
 ---
 /** Crawlable editorial and topic links for About, hubs and the page footer. */
-import { EDITORIAL_LINKS, TOPIC_HUBS } from '../lib/seo';
+import { EDITORIAL_LINKS, SUPPORT_LINKS, TOPIC_HUBS } from '../lib/seo';
 import { POLICIES } from '../lib/site';
 
 interface Props {
@@ -14,6 +14,7 @@ const links = [
   ...TOPIC_HUBS.map(({ href, label }) => ({ href, label })),
   ...EDITORIAL_LINKS,
   { href: '/contact/', label: 'Contact' },
+  ...SUPPORT_LINKS,
   ...POLICIES.pages,
 ];
 ---

@@ -422,6 +422,63 @@ test('boot screen can be skipped', async ({ browser }) => {
   await context.close();
 });
 
+test('support, sponsor, privacy and terms pages render', async ({ page, request }) => {
+  const pages = [
+    ['/support/', 'Support Internet Grails'],
+    ['/sponsor/', 'Sponsor Internet Grails'],
+    ['/privacy/', 'Privacy policy'],
+    ['/terms/', 'Terms of use'],
+  ] as const;
+  for (const [href, heading] of pages) {
+    const res = await request.get(href);
+    expect(res.status(), href).toBe(200);
+    await page.goto(href);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `https://internetgrails.com${href}`,
+    );
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
+  }
+
+  await page.goto('/support/');
+  await expect(page.getByRole('heading', { name: 'Drop a One-Time Tip' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Become a Monthly Supporter' })).toBeVisible();
+  await expect(page.getByRole('main')).toContainText('Zachary Adams');
+  await expect(page.getByRole('main')).toContainText('$5');
+  await expect(page.getByRole('main')).toContainText('$1');
+  const tip = page.getByRole('link', { name: 'Drop a One-Time Tip' });
+  await expect(tip).toHaveAttribute('href', 'https://donate.stripe.com/14A4gzbT86uLa7H3HY4ZG00');
+  await expect(tip).toHaveAttribute('target', '_blank');
+  await expect(tip).toHaveAttribute('rel', 'noopener noreferrer');
+  const supporter = page.getByRole('link', { name: 'Become a Monthly Supporter' });
+  await expect(supporter).toHaveAttribute('href', 'https://buy.stripe.com/28EeVdg9o1ar1Bb7Ye4ZG01');
+  await expect(supporter).toHaveAttribute('target', '_blank');
+  await expect(supporter).toHaveAttribute('rel', 'noopener noreferrer');
+
+  await page.goto('/sponsor/');
+  await expect(page.getByRole('heading', { name: 'Site Banner / Featured Slot' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sponsored Drop / Music Feature' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Custom Campaign' })).toBeVisible();
+  await expect(page.getByRole('main')).toContainText('Sponsored placements are always labeled');
+  await expect(page.getByRole('link', { name: 'Inquire about a site banner' })).toHaveAttribute(
+    'href',
+    'mailto:marketing@internetgrails.com?subject=Sponsor%20Internet%20Grails%20-%20Site%20Banner',
+  );
+
+  await page.goto('/privacy/');
+  await expect(page.getByRole('main')).toContainText('Server logs');
+  await expect(page.getByRole('main')).toContainText('Google AdSense');
+  await expect(
+    page.getByRole('main').getByRole('link', { name: 'https://adssettings.google.com/' }),
+  ).toHaveAttribute('href', 'https://adssettings.google.com/');
+  await expect(page.getByRole('main')).toContainText('Stripe');
+
+  await page.goto('/terms/');
+  await expect(page.getByRole('main')).toContainText('DMCA');
+  await expect(page.getByRole('main')).toContainText('informational and editorial');
+});
+
 test('contact page shows official details without the desktop', async ({ page }) => {
   await page.goto('/contact/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contact Internet Grails');
@@ -518,6 +575,18 @@ test('the live site is indexable at internetgrails.com', async ({ page }) => {
   await expect(page.locator('body')).not.toContainText(
     /we use cookies|accept all cookies|cookie banner/i,
   );
+  await expect(page.locator('meta[name="google-adsense-account"]')).toHaveAttribute(
+    'content',
+    'ca-pub-5064968409067936',
+  );
+  await expect(page.locator('script[src*="adsbygoogle.js"]')).toHaveAttribute(
+    'src',
+    'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5064968409067936',
+  );
+  await expect(page.locator('script[src*="adsbygoogle.js"]')).toHaveAttribute(
+    'crossorigin',
+    'anonymous',
+  );
 });
 
 test('icons, robots and the sitemap are crawlable', async ({ request }) => {
@@ -550,6 +619,12 @@ test('icons, robots and the sitemap are crawlable', async ({ request }) => {
   expect(robots).toContain('Sitemap: https://internetgrails.com/sitemap-index.xml');
   expect(robots).not.toMatch(/Disallow:/);
 
+  const ads = await request.get('/ads.txt');
+  expect(ads.ok()).toBe(true);
+  expect((await ads.text()).trim()).toBe(
+    'google.com, pub-5064968409067936, DIRECT, f08c47fec0942fa0',
+  );
+
   const index = await (await request.get('/sitemap-index.xml')).text();
   const locs = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   expect(locs.length).toBeGreaterThan(0);
@@ -561,6 +636,10 @@ test('icons, robots and the sitemap are crawlable', async ({ request }) => {
   expect(xml).toContain('/today/');
   expect(xml).toContain('/news/');
   expect(xml).toContain('/press/');
+  expect(xml).toContain('/support/');
+  expect(xml).toContain('/sponsor/');
+  expect(xml).toContain('/privacy/');
+  expect(xml).toContain('/terms/');
   expect(xml).toContain('<lastmod>');
   expect(xml).not.toContain('/mod/');
   expect(xml).not.toContain('/drops/20/');

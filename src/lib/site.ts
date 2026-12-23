@@ -14,10 +14,34 @@ export const SITE = {
 } as const;
 
 /**
+ * Monetization, filled in one place.
+ * Leave a Stripe Payment Link empty to fall back to the support inbox.
+ */
+/** One-time tip Payment Link. Custom amount from $1, with a $5 preset. */
+export const STRIPE_TIP_LINK = 'https://donate.stripe.com/14A4gzbT86uLa7H3HY4ZG00';
+/** Monthly supporter Payment Link. $5/month. */
+export const STRIPE_SUPPORTER_LINK = 'https://buy.stripe.com/28EeVdg9o1ar1Bb7Ye4ZG01';
+/** Google AdSense publisher ID. */
+export const ADSENSE_PUBLISHER_ID = 'ca-pub-5064968409067936';
+
+/** Inbox fallback when a Stripe Payment Link is not set yet. */
+export const SUPPORT_MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent('Support Internet Grails')}`;
+
+/** Stripe checkout when the Payment Link is set; otherwise the support inbox. */
+export function checkoutLink(stripeUrl: string): { href: string; stripe: boolean } {
+  const href = stripeUrl.trim();
+  return href ? { href, stripe: true } : { href: SUPPORT_MAILTO, stripe: false };
+}
+
+export function sponsorMailto(subject: string): string {
+  return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
+}
+
+/**
  * The policy pages (D35). Bump `updated` whenever one of them changes in substance.
  */
 export const POLICIES = {
-  updated: 'December 8, 2026',
+  updated: 'December 23, 2026',
   pages: [
     { href: '/privacy/', label: 'Privacy policy' },
     { href: '/terms/', label: 'Terms of use' },

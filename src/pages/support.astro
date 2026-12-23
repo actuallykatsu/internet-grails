@@ -1,0 +1,81 @@
+---
+import WindowPage from '../layouts/WindowPage.astro';
+import { SITE, STRIPE_SUPPORTER_LINK, STRIPE_TIP_LINK, checkoutLink } from '../lib/site';
+
+const tip = checkoutLink(STRIPE_TIP_LINK);
+const supporter = checkoutLink(STRIPE_SUPPORTER_LINK);
+---
+
+<WindowPage
+  title="Support Internet Grails"
+  windowTitle="Support - Internet Grails"
+  description={`Support ${SITE.name}: independent, ad-light internet culture coverage run by Zachary Adams.`}
+  backHref="/about/"
+>
+  <h1>Support Internet Grails</h1>
+  <p>
+    {SITE.name} is independent, ad-light internet culture coverage run by{' '}
+    <a href="/authors/zachary-adams/">Zachary Adams</a>. Tips and monthly support keep the site
+    running and fund daily drops, music, and creator coverage.
+  </p>
+  <p>
+    The site is operated by {SITE.legalName}. Official X: <a href={SITE.x.url}>{SITE.x.handle}</a>.
+    Questions go to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+  </p>
+
+  <div class="ig-offer ig-offer--2">
+    <section class="ig-offer__card" aria-labelledby="tip-heading">
+      <h2 id="tip-heading">Drop a One-Time Tip</h2>
+      <p>
+        Apple Pay or card via Stripe. Choose a custom amount from $1, or start from the $5 preset. A
+        one-time thank-you that helps keep the desk open.
+      </p>
+      {tip.stripe ? (
+        <a class="ig-btn ig-btn--aqua" href={tip.href} target="_blank" rel="noopener noreferrer">
+          Drop a One-Time Tip
+        </a>
+      ) : (
+        <>
+          <a class="ig-btn ig-btn--aqua" href={tip.href}>
+            Drop a One-Time Tip
+          </a>
+          <p class="ig-offer__note">
+            Checkout is not live yet. This opens an email to {SITE.email}.
+          </p>
+        </>
+      )}
+    </section>
+
+    <section class="ig-offer__card" aria-labelledby="supporter-heading">
+      <h2 id="supporter-heading">Become a Monthly Supporter</h2>
+      <p>
+        Apple Pay or card via Stripe. $5 a month funds the daily drops, music, and creator coverage.
+      </p>
+      {supporter.stripe ? (
+        <a
+          class="ig-btn ig-btn--aqua"
+          href={supporter.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Become a Monthly Supporter
+        </a>
+      ) : (
+        <>
+          <a class="ig-btn ig-btn--aqua" href={supporter.href}>
+            Become a Monthly Supporter
+          </a>
+          <p class="ig-offer__note">
+            Checkout is not live yet. This opens an email to {SITE.email}.
+          </p>
+        </>
+      )}
+    </section>
+  </div>
+
+  <p>
+    Supporters help keep {SITE.name} running. See the <a href="/privacy/">privacy policy</a> for how
+    Stripe checkout works, or <a href="/sponsor/">sponsor the site</a> if you represent a brand or
+    artist.
+  </p>
+</WindowPage>
