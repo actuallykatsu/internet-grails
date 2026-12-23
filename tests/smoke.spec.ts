@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import { HOLIDAY, holidayActive } from '../src/lib/holiday';
 import { nyeState } from '../src/lib/nye';
 
@@ -55,6 +55,82 @@ test('desktop loads with icons and taskbar', async ({ page, isMobile }) => {
   // Phones swap the Start button for a status bar (D20).
   await expect(page.getByRole('button', { name: 'Start' })).toBeVisible({ visible: !isMobile });
   await expect(page.locator('.ig-phone-status')).toBeVisible({ visible: isMobile });
+});
+
+const GRAIL_TV_HREF = 'https://grail-tv.apps.grok.bot';
+
+async function expectGrailTvLink(link: Locator) {
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', GRAIL_TV_HREF);
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+}
+
+test('Grail TV desktop icon and chrome links open the TV app', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await hydrated(page);
+
+  const icon = page.locator('.ig-icons').getByRole('link', { name: 'Grail TV' });
+  await icon.scrollIntoViewIfNeeded();
+  await expectGrailTvLink(icon);
+  await expect(icon.locator('svg.ig-pixel')).toBeVisible();
+  await expect(icon.locator('.ig-icon__label')).toHaveText('Grail TV');
+
+  const iconBox = await icon.boundingBox();
+  const playerBox = await page.getByRole('button', { name: 'Grail Player' }).boundingBox();
+  expect(iconBox).toBeTruthy();
+  expect(playerBox).toBeTruthy();
+  expect(iconBox!.width).toBeGreaterThan(40);
+  expect(iconBox!.height).toBeGreaterThan(40);
+
+  const icons = page.locator('.ig-icons .ig-icon');
+  const count = await icons.count();
+  const boxes = [];
+  for (let i = 0; i < count; i++) {
+    const box = await icons.nth(i).boundingBox();
+    expect(box, `icon ${i}`).toBeTruthy();
+    boxes.push(box!);
+  }
+  const viewport = page.viewportSize()!;
+  for (const box of boxes) {
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 1);
+  }
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i];
+      const b = boxes[j];
+      const overlap =
+        a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+      expect(overlap, `icons ${i} and ${j} overlap`).toBe(false);
+    }
+  }
+
+  const overflowX = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+  );
+  expect(overflowX).toBe(false);
+
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Menu' }).tap();
+    const menu = page.getByRole('navigation', { name: 'Site menu' });
+    await expectGrailTvLink(menu.getByRole('link', { name: 'Grail TV' }));
+    await page.keyboard.press('Escape');
+  } else {
+    const nav = page.getByRole('navigation', { name: 'Support' });
+    await expectGrailTvLink(nav.getByRole('link', { name: 'Grail TV' }));
+    await expect(nav.getByRole('link', { name: 'Sponsor' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Support' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Start' }).click();
+    const start = page.getByRole('menu', { name: 'Start menu' });
+    await expectGrailTvLink(start.getByRole('menuitem', { name: 'Grail TV' }));
+    await page.keyboard.press('Escape');
+  }
+
+  await page.goto('/about/');
+  const footer = page.getByRole('navigation', { name: 'Site' });
+  await expectGrailTvLink(footer.getByRole('link', { name: 'Grail TV' }));
 });
 
 test('support button and sponsor link sit in the site chrome', async ({ page, isMobile }) => {
@@ -116,6 +192,10 @@ test('support button and sponsor link sit in the site chrome', async ({ page, is
   const footer = page.getByRole('navigation', { name: 'Site' });
   await expect(footer.getByRole('link', { name: 'Support' })).toHaveAttribute('href', '/support/');
   await expect(footer.getByRole('link', { name: 'Sponsor' })).toHaveAttribute('href', '/sponsor/');
+  await expect(footer.getByRole('link', { name: 'Grail TV' })).toHaveAttribute(
+    'href',
+    'https://grail-tv.apps.grok.bot',
+  );
 });
 
 test('?boot plays the boot screen even for a returning, reduced-motion visitor', async ({

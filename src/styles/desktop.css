@@ -62,6 +62,12 @@
   color: #fff;
   cursor: pointer;
   font: inherit;
+  text-decoration: none;
+}
+
+a.ig-icon:hover,
+a.ig-icon:focus-visible {
+  color: #fff;
 }
 
 .ig-icon__img {
@@ -84,12 +90,14 @@
   text-shadow: 1px 1px 0 #000;
 }
 
-.ig-icon[aria-pressed='true'] .ig-icon__label {
+.ig-icon[aria-pressed='true'] .ig-icon__label,
+.ig-icon[aria-current='true'] .ig-icon__label {
   background: var(--ig-title-active-a);
   text-shadow: none;
 }
 
-.ig-icon[aria-pressed='true'] {
+.ig-icon[aria-pressed='true'],
+.ig-icon[aria-current='true'] {
   border-color: rgb(255 255 255 / 0.6);
 }
 
@@ -383,7 +391,7 @@ html[data-holiday='on'] .ig-carol {
   font-size: 18px;
 }
 
-/* Support button and Sponsor link in the desktop top bar and phone chrome. */
+/* Support button, Sponsor link and Grail TV link in the desktop top bar and phone chrome. */
 .ig-topnav {
   display: none;
 }
@@ -458,7 +466,8 @@ html[data-holiday='on'] .ig-carol {
   display: block;
 }
 
-.ig-sponsor-link {
+.ig-sponsor-link,
+.ig-grail-tv-link {
   font-family: var(--ig-font-chrome);
   font-size: 18px;
   line-height: 1;
@@ -469,7 +478,9 @@ html[data-holiday='on'] .ig-carol {
 
 .ig-sponsor-link:hover,
 .ig-sponsor-link:focus-visible,
-.ig-sponsor-link[aria-current='page'] {
+.ig-sponsor-link[aria-current='page'],
+.ig-grail-tv-link:hover,
+.ig-grail-tv-link:focus-visible {
   text-decoration: underline;
 }
 
@@ -655,7 +666,8 @@ html[data-holiday='on'] .ig-carol {
     height: 32px;
   }
 
-  .ig-phone-menu__sponsor {
+  .ig-phone-menu__sponsor,
+  .ig-phone-menu__grail-tv {
     justify-self: start;
     font-family: var(--ig-font-chrome);
     font-size: 20px;
@@ -665,7 +677,9 @@ html[data-holiday='on'] .ig-carol {
 
   .ig-phone-menu__sponsor:hover,
   .ig-phone-menu__sponsor:focus-visible,
-  .ig-phone-menu__sponsor[aria-current='page'] {
+  .ig-phone-menu__sponsor[aria-current='page'],
+  .ig-phone-menu__grail-tv:hover,
+  .ig-phone-menu__grail-tv:focus-visible {
     text-decoration: underline;
   }
 

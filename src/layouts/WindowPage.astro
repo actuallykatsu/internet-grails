@@ -6,7 +6,7 @@
 import Base from './Base.astro';
 import Taskbar from '../components/desktop/Taskbar';
 import SiteLinks from '../components/SiteLinks.astro';
-import { SECTIONS } from '../lib/site';
+import { GRAIL_TV, SECTIONS } from '../lib/site';
 import { getPublishedPosts, toSummary } from '../lib/posts';
 import { tickerItems } from '../lib/ticker';
 import { getDrops } from '../lib/drops';
@@ -56,6 +56,7 @@ const startItems: StartItem[] = [
   { label: 'About', icon: 'about', href: '/about/' },
   { label: 'Support', icon: 'support', href: '/support/' },
   { label: 'Sponsor', icon: 'sponsor', href: '/sponsor/' },
+  { label: GRAIL_TV.label, icon: 'tv', href: GRAIL_TV.href, external: true },
   PLAYER_START_ITEM,
 ];
 const ticker = tickerItems((await getPublishedPosts()).map(toSummary), await getDrops());

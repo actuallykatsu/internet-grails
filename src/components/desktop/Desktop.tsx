@@ -5,7 +5,7 @@ import NewYearCountdown from './NewYearCountdown';
 import Taskbar, { PLAYER_START_ITEM, type StartItem } from './Taskbar';
 import { openPlayer } from '../../lib/player';
 import { useWindowManager, type WinSpec } from './useWindowManager';
-import { POLICIES, SECTIONS, SITE } from '../../lib/site';
+import { GRAIL_TV, POLICIES, SECTIONS, SITE } from '../../lib/site';
 import ContactForm from '../ContactForm';
 import Search from '../Search';
 import type { PostSummary } from '../../lib/posts';
@@ -40,6 +40,7 @@ const START_ITEMS: StartItem[] = [
     windowId: id,
   })),
   PLAYER_START_ITEM,
+  { label: GRAIL_TV.label, icon: 'tv', href: GRAIL_TV.href, external: true },
   { label: "Today's Grails", icon: 'news', href: '/today/' },
   { label: 'Support', icon: 'support', href: '/support/' },
   { label: 'Sponsor', icon: 'sponsor', href: '/sponsor/' },
@@ -225,6 +226,21 @@ export default function Desktop({ posts, drops = [], children }: Props) {
             </button>
           </li>
         ))}
+        <li>
+          <a
+            className="ig-icon"
+            href={GRAIL_TV.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-current={selected === 'tv' ? 'true' : undefined}
+            onClick={() => setSelected('tv')}
+          >
+            <span className="ig-icon__img">
+              <PixelIcon name="tv" size={32} />
+            </span>
+            <span className="ig-icon__label">{GRAIL_TV.label}</span>
+          </a>
+        </li>
       </ul>
 
       {wm.wins.map((win, i) => (
