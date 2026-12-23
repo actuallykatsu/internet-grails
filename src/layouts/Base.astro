@@ -7,7 +7,7 @@ import '../styles/player.css';
 import '../styles/holiday.css';
 import '../styles/nye.css';
 import { ClientRouter } from 'astro:transitions';
-import { HOME_TITLE, SITE, organizationJsonLd } from '../lib/site';
+import { ADSENSE_PUBLISHER_ID, HOME_TITLE, SITE, organizationJsonLd } from '../lib/site';
 import { holidayActive, holidayCutoffScript } from '../lib/holiday';
 import Holiday from '../components/Holiday.astro';
 import GrailPlayer from '../components/player/GrailPlayer';
@@ -61,6 +61,7 @@ const robots = preview
       ? 'noindex, follow'
       : 'noindex'
     : 'max-image-preview:large';
+const adsenseId = ADSENSE_PUBLISHER_ID.trim();
 ---
 
 <!doctype html>
@@ -75,6 +76,15 @@ const robots = preview
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="google-site-verification" content="H34kNyLt7HNUwqfoQy127rWcBVLDzlxCeEO6A3UUO1Q" />
+    {adsenseId && <meta name="google-adsense-account" content={adsenseId} />}
+    {adsenseId && (
+      <script
+        is:inline
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}
+        crossorigin="anonymous"
+      ></script>
+    )}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />

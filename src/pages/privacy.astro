@@ -4,23 +4,25 @@ import PolicyLinks from '../components/PolicyLinks.astro';
 import { SITE } from '../lib/site';
 
 /*
- * Privacy policy (D35). It describes what the site does today. Update it before any
- * feature that stores visitors' data goes live (likes, comments, accounts, newsletter,
- * analytics), and bump POLICIES.updated in src/lib/site.ts.
+ * Privacy policy (D35). It describes what the site does today, including advertising
+ * and checkout when those are turned on. Update it before any feature that stores
+ * visitors' data goes live, and bump POLICIES.updated in src/lib/site.ts.
  */
 const mail = `mailto:${SITE.email}`;
+const adsSettings = 'https://adssettings.google.com/';
 ---
 
 <WindowPage
   title="Privacy policy"
   windowTitle="Privacy - Internet Grails"
-  description={`What ${SITE.name} collects about visitors (very little) and how to reach us about it.`}
+  description={`What ${SITE.name} collects about visitors, how ads and checkout work, and how to reach us about it.`}
   backHref="/about/"
 >
   <h1>Privacy policy</h1>
   <p>
-    The short version: {SITE.name} has no ads and no analytics, and sets no cookies. We know only
-    what you choose to give us: a message, the posts you grail, or the comments you write.
+    The short version: {SITE.name} is independent and ad-light. We know what you choose to give us:
+    a message, the posts you grail, the comments you write, or a tip. Server logs, embeds, ads and
+    checkout are described below.
   </p>
 
   <h2>Who we are</h2>
@@ -85,6 +87,24 @@ const mail = `mailto:${SITE.email}`;
     cookies under its own privacy policy. Links to other sites are covered by those sites' policies.
   </p>
 
+  <h2>Advertising</h2>
+  <p>
+    {SITE.name} is ad-light. Google AdSense may show ads on the site. Google and other third-party
+    vendors may use cookies to serve ads based on your visits to this site and other sites. Those
+    cookies are set by Google and its partners, not by {SITE.name}. You can opt out of personalized
+    ads in Google's ad settings at <a href={adsSettings}>{adsSettings}</a>. Google's own advertising
+    policies also apply to those ads.
+  </p>
+
+  <h2>Tips and Stripe checkout</h2>
+  <p>
+    If you tip or become a monthly supporter, checkout runs on Stripe. Stripe collects the payment
+    details needed to complete the charge, such as card or Apple Pay information, under Stripe's
+    privacy policy. We receive confirmation that a payment succeeded and the details Stripe shares
+    with merchants, such as the amount and a receipt email if you provide one. We do not receive
+    your full card number. Tips are optional and are used to keep the site running.
+  </p>
+
   <h2>Children</h2>
   <p>
     {SITE.name} isn't meant for children under 13, and we don't knowingly collect their information.
@@ -97,7 +117,7 @@ const mail = `mailto:${SITE.email}`;
     <a href={mail}>{SITE.email}</a>. You can take back a grail any time by pressing the button
     again, and delete your own comments any time. To close your account and remove your comments,
     email us. Depending on where you live, you may have further rights under local law; we'll honor
-    them.
+    them. For personalized ads, use <a href={adsSettings}>Google's ad settings</a>.
   </p>
 
   <h2>Coming soon, and changes</h2>

@@ -161,6 +161,41 @@ a {
   height: auto;
 }
 
+/* Support and sponsor cards: inset panels that match Contact and the drop cards. */
+.ig-offer {
+  display: grid;
+  gap: 16px;
+  margin: 1.5rem 0;
+}
+@media (min-width: 640px) {
+  .ig-offer--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.ig-offer__card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #fff;
+  box-shadow: var(--ig-bevel-in);
+}
+.ig-offer__card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.ig-offer__card p {
+  margin: 0;
+}
+.ig-offer__card .ig-btn {
+  justify-self: start;
+  text-decoration: none;
+}
+.ig-offer__note {
+  font-size: 0.9rem;
+  color: var(--ig-ink-soft, #555);
+}
+
 /* ---------- Official contact strip ---------- */
 .ig-contact-strip {
   font-family: var(--ig-font-chrome);

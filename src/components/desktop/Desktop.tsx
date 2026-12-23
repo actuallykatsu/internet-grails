@@ -41,6 +41,7 @@ const START_ITEMS: StartItem[] = [
   })),
   PLAYER_START_ITEM,
   { label: "Today's Grails", icon: 'news', href: '/today/' },
+  { label: 'Support', icon: 'support', href: '/support/' },
 ];
 
 function postsFor(sectionId: string, posts: PostSummary[]) {
@@ -139,6 +140,10 @@ function AboutBody() {
         <a href="/editorial/">Editorial standards</a>
         {' · '}
         <a href="/press/">Press</a>
+        {' · '}
+        <a href="/support/">Support</a>
+        {' · '}
+        <a href="/sponsor/">Sponsor</a>
       </p>
       <p>
         {POLICIES.pages.map(({ href, label }, i) => (

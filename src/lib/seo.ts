@@ -37,6 +37,12 @@ export const EDITORIAL_LINKS = [
   { href: '/press/', label: 'Press' },
 ] as const;
 
+/** Support and sponsor pages, linked from the footer and About. */
+export const SUPPORT_LINKS = [
+  { href: '/support/', label: 'Support' },
+  { href: '/sponsor/', label: 'Sponsor' },
+] as const;
+
 /** The image Google Discover and social cards should use for a post. */
 export function postImagePath(post: Pick<Post, 'id'> & { data: { heroImage?: string } }): string {
   return post.data.heroImage ?? `/og/posts/${post.id}.png`;

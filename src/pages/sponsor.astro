@@ -1,0 +1,76 @@
+---
+import WindowPage from '../layouts/WindowPage.astro';
+import { SITE, sponsorMailto } from '../lib/site';
+
+const bannerMail = sponsorMailto('Sponsor Internet Grails - Site Banner');
+const dropMail = sponsorMailto('Sponsor Internet Grails - Sponsored Drop');
+const customMail = sponsorMailto('Sponsor Internet Grails - Custom Campaign');
+const generalMail = sponsorMailto('Sponsor Internet Grails');
+---
+
+<WindowPage
+  title="Sponsor Internet Grails"
+  windowTitle="Sponsor - Internet Grails"
+  description={`Sponsor ${SITE.name}: labeled placements for brands, creators, artists and agencies reaching ${SITE.x.handle} and internetgrails.com.`}
+  backHref="/about/"
+>
+  <h1>Sponsor Internet Grails</h1>
+  <p>
+    {SITE.name} covers memes, music, trends and creator news for people who already live online.
+    Brands, creators, artists and agencies looking to reach that audience can sponsor a labeled
+    placement on <a href={SITE.url}>internetgrails.com</a> and the official X account{' '}
+    <a href={SITE.x.url}>{SITE.x.handle}</a>.
+  </p>
+  <p>
+    We do not publish traffic figures or a rate card here. Email{' '}
+    <a href={generalMail}>{SITE.email}</a> with what you want to promote, the dates you have in
+    mind, and any creative you already have. We will reply with what is available.
+  </p>
+
+  <div class="ig-offer">
+    <section class="ig-offer__card" aria-labelledby="banner-heading">
+      <h2 id="banner-heading">Site Banner / Featured Slot</h2>
+      <p>
+        A labeled banner or featured slot on the site, pointing readers to your page, release or
+        campaign. Useful when you want a clear, visible placement next to the daily coverage.
+      </p>
+      <a class="ig-btn" href={bannerMail}>
+        Inquire about a site banner
+      </a>
+    </section>
+
+    <section class="ig-offer__card" aria-labelledby="drop-heading">
+      <h2 id="drop-heading">Sponsored Drop / Music Feature</h2>
+      <p>
+        A labeled drop or music feature in the same stream as the daily memes and picks. The post
+        stays in {SITE.name}'s voice and is marked as sponsored so readers can tell it apart from
+        editorial coverage.
+      </p>
+      <a class="ig-btn" href={dropMail}>
+        Inquire about a sponsored drop
+      </a>
+    </section>
+
+    <section class="ig-offer__card" aria-labelledby="custom-heading">
+      <h2 id="custom-heading">Custom Campaign</h2>
+      <p>
+        A campaign built around a launch, tour, album or creator moment, using the site, X, or both.
+        Tell us the goal and we will say whether it fits the desk.
+      </p>
+      <a class="ig-btn" href={customMail}>
+        Inquire about a custom campaign
+      </a>
+    </section>
+  </div>
+
+  <h2>Disclosure</h2>
+  <p>
+    Sponsored placements are always labeled. Paid posts and slots are marked so readers can tell
+    them from news, Trend Checks and credited drops. Editorial coverage is not for sale; see the{' '}
+    <a href="/editorial/">editorial standards</a>.
+  </p>
+  <p>
+    Sponsorship questions: <a href={generalMail}>{SITE.email}</a>. Reader support is on the{' '}
+    <a href="/support/">Support</a> page.
+  </p>
+</WindowPage>
