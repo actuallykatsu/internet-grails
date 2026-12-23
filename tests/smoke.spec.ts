@@ -445,11 +445,16 @@ test('support, sponsor, privacy and terms pages render', async ({ page, request 
   await expect(page.getByRole('heading', { name: 'Drop a One-Time Tip' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Become a Monthly Supporter' })).toBeVisible();
   await expect(page.getByRole('main')).toContainText('Zachary Adams');
+  await expect(page.getByRole('main')).toContainText('$5');
+  await expect(page.getByRole('main')).toContainText('$1');
   const tip = page.getByRole('link', { name: 'Drop a One-Time Tip' });
-  await expect(tip).toHaveAttribute(
-    'href',
-    'mailto:marketing@internetgrails.com?subject=Support%20Internet%20Grails',
-  );
+  await expect(tip).toHaveAttribute('href', 'https://donate.stripe.com/14A4gzbT86uLa7H3HY4ZG00');
+  await expect(tip).toHaveAttribute('target', '_blank');
+  await expect(tip).toHaveAttribute('rel', 'noopener noreferrer');
+  const supporter = page.getByRole('link', { name: 'Become a Monthly Supporter' });
+  await expect(supporter).toHaveAttribute('href', 'https://buy.stripe.com/28EeVdg9o1ar1Bb7Ye4ZG01');
+  await expect(supporter).toHaveAttribute('target', '_blank');
+  await expect(supporter).toHaveAttribute('rel', 'noopener noreferrer');
 
   await page.goto('/sponsor/');
   await expect(page.getByRole('heading', { name: 'Site Banner / Featured Slot' })).toBeVisible();

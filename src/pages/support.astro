@@ -26,7 +26,10 @@ const supporter = checkoutLink(STRIPE_SUPPORTER_LINK);
   <div class="ig-offer ig-offer--2">
     <section class="ig-offer__card" aria-labelledby="tip-heading">
       <h2 id="tip-heading">Drop a One-Time Tip</h2>
-      <p>Apple Pay or card via Stripe. A one-time thank-you that helps keep the desk open.</p>
+      <p>
+        Apple Pay or card via Stripe. Choose a custom amount from $1, or start from the $5 preset. A
+        one-time thank-you that helps keep the desk open.
+      </p>
       {tip.stripe ? (
         <a class="ig-btn ig-btn--aqua" href={tip.href} target="_blank" rel="noopener noreferrer">
           Drop a One-Time Tip
@@ -45,7 +48,9 @@ const supporter = checkoutLink(STRIPE_SUPPORTER_LINK);
 
     <section class="ig-offer__card" aria-labelledby="supporter-heading">
       <h2 id="supporter-heading">Become a Monthly Supporter</h2>
-      <p>Apple Pay or card via Stripe. Monthly support funds the daily drops and coverage.</p>
+      <p>
+        Apple Pay or card via Stripe. $5 a month funds the daily drops, music, and creator coverage.
+      </p>
       {supporter.stripe ? (
         <a
           class="ig-btn ig-btn--aqua"

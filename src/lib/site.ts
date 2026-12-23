@@ -14,13 +14,13 @@ export const SITE = {
 } as const;
 
 /**
- * Monetization, filled in one place before merge.
- * Leave a Stripe Payment Link empty until the real URL is ready.
+ * Monetization, filled in one place.
+ * Leave a Stripe Payment Link empty to fall back to the support inbox.
  */
-/** One-time tip Payment Link (`https://buy.stripe.com/...`). */
-export const STRIPE_TIP_LINK = '';
-/** Monthly supporter Payment Link (`https://buy.stripe.com/...`). */
-export const STRIPE_SUPPORTER_LINK = '';
+/** One-time tip Payment Link. Custom amount from $1, with a $5 preset. */
+export const STRIPE_TIP_LINK = 'https://donate.stripe.com/14A4gzbT86uLa7H3HY4ZG00';
+/** Monthly supporter Payment Link. $5/month. */
+export const STRIPE_SUPPORTER_LINK = 'https://buy.stripe.com/28EeVdg9o1ar1Bb7Ye4ZG01';
 /** Google AdSense publisher ID. */
 export const ADSENSE_PUBLISHER_ID = 'ca-pub-5064968409067936';
 
