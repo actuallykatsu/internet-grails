@@ -1,0 +1,22 @@
+{
+  "url": "https://x.com/i/status/2135872534042054660",
+  "addedAt": "2026-12-23T23:24:43.000Z",
+  "post": {
+    "text": "",
+    "createdAt": "2026-12-23T22:57:49.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 5,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HaQkwADWkAEEN6g.jpg",
+        "w": 1080,
+        "h": 774
+      }
+    ]
+  }
+}
