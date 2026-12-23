@@ -42,6 +42,7 @@ const START_ITEMS: StartItem[] = [
   PLAYER_START_ITEM,
   { label: "Today's Grails", icon: 'news', href: '/today/' },
   { label: 'Support', icon: 'support', href: '/support/' },
+  { label: 'Sponsor', icon: 'sponsor', href: '/sponsor/' },
 ];
 
 function postsFor(sectionId: string, posts: PostSummary[]) {

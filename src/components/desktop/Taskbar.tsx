@@ -3,6 +3,7 @@ import { CarolControls } from '../player/CarolBed';
 import { openPlayer, playerStore, togglePlayerMinimized, toggleMuted } from '../../lib/player';
 import { SITE } from '../../lib/site';
 import PixelIcon from '../icons/PixelIcon';
+import { PhoneMenu, SupportButton, SponsorLink } from './SupportNav';
 import Ticker from './Ticker';
 import type { TickerItem } from '../../lib/ticker';
 import type { IconName } from '../icons/pixelIcons';
@@ -82,10 +83,21 @@ export default function Taskbar({
 
   return (
     <>
-      {/* Phone layout only (D20): the handset's status bar. */}
-      <div className="ig-phone-status" aria-hidden="true">
-        <span>IG Mobile</span>
-        <span>
+      {/* Desktop top bar: Support and Sponsor stay visible without crowding the taskbar. */}
+      <header className="ig-topnav">
+        <a className="ig-topnav__brand" href="/">
+          {SITE.name}
+        </a>
+        <nav className="ig-topnav__links" aria-label="Support">
+          <SponsorLink />
+          <SupportButton />
+        </nav>
+      </header>
+      {/* Phone layout only (D20): the handset's status bar, now the top nav. */}
+      <div className="ig-phone-status">
+        <PhoneMenu startItems={startItems} onPlayer={openPlayer} />
+        <SupportButton compact />
+        <span className="ig-phone-status__signal" aria-hidden="true">
           ▂▄▆ <Clock className="ig-phone-status__clock" />
         </span>
       </div>
@@ -143,7 +155,18 @@ export default function Taskbar({
                           <PixelIcon name={item.icon} size={16} /> {item.label}
                         </button>
                       ) : (
-                        <a role="menuitem" href={item.href ?? `/?w=${item.windowId}`}>
+                        <a
+                          role="menuitem"
+                          href={item.href ?? `/?w=${item.windowId}`}
+                          aria-current={
+                            item.href &&
+                            typeof window !== 'undefined' &&
+                            (window.location.pathname === item.href ||
+                              window.location.pathname === item.href.replace(/\/$/, ''))
+                              ? 'page'
+                              : undefined
+                          }
+                        >
                           <PixelIcon name={item.icon} size={16} /> {item.label}
                         </a>
                       )}

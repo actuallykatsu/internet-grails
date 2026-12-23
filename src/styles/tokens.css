@@ -60,6 +60,7 @@
   --ig-dur: 180ms;
 
   --ig-taskbar-h: 56px;
+  --ig-topnav-h: 36px;
 }
 
 @media (prefers-reduced-motion: reduce) {

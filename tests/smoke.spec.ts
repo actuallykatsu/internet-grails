@@ -57,6 +57,67 @@ test('desktop loads with icons and taskbar', async ({ page, isMobile }) => {
   await expect(page.locator('.ig-phone-status')).toBeVisible({ visible: isMobile });
 });
 
+test('support button and sponsor link sit in the site chrome', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await hydrated(page);
+
+  if (isMobile) {
+    const status = page.locator('.ig-phone-status');
+    const support = status.getByRole('link', { name: 'Support' });
+    await expect(support).toBeVisible();
+    await expect(support).toHaveAttribute('href', '/support/');
+    await expect(support.locator('svg.ig-support-icon')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Support' })).toBeHidden();
+
+    await page.getByRole('button', { name: 'Menu' }).tap();
+    const menu = page.getByRole('navigation', { name: 'Site menu' });
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Support' })).toHaveAttribute('href', '/support/');
+    await expect(menu.getByRole('link', { name: 'Sponsor' })).toHaveAttribute('href', '/sponsor/');
+    await menu.getByRole('link', { name: 'Sponsor' }).tap();
+  } else {
+    const nav = page.getByRole('navigation', { name: 'Support' });
+    const support = nav.getByRole('link', { name: 'Support' });
+    await expect(support).toBeVisible();
+    await expect(support).toHaveAttribute('href', '/support/');
+    await expect(support.locator('svg.ig-support-icon')).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Sponsor' })).toHaveAttribute('href', '/sponsor/');
+
+    await page.getByRole('button', { name: 'Start' }).click();
+    const start = page.getByRole('menu', { name: 'Start menu' });
+    await expect(start.getByRole('menuitem', { name: 'Support' })).toHaveAttribute(
+      'href',
+      '/support/',
+    );
+    await expect(start.getByRole('menuitem', { name: 'Sponsor' })).toHaveAttribute(
+      'href',
+      '/sponsor/',
+    );
+    await page.keyboard.press('Escape');
+    await nav.getByRole('link', { name: 'Sponsor' }).click();
+  }
+
+  await expect(page).toHaveURL(/\/sponsor\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sponsor Internet Grails');
+
+  await page.goto('/support/');
+  await hydrated(page);
+  if (isMobile) {
+    await expect(
+      page.locator('.ig-phone-status').getByRole('link', { name: 'Support' }),
+    ).toHaveAttribute('aria-current', 'page');
+  } else {
+    await expect(
+      page.getByRole('navigation', { name: 'Support' }).getByRole('link', { name: 'Support' }),
+    ).toHaveAttribute('aria-current', 'page');
+  }
+
+  await page.goto('/about/');
+  const footer = page.getByRole('navigation', { name: 'Site' });
+  await expect(footer.getByRole('link', { name: 'Support' })).toHaveAttribute('href', '/support/');
+  await expect(footer.getByRole('link', { name: 'Sponsor' })).toHaveAttribute('href', '/sponsor/');
+});
+
 test('?boot plays the boot screen even for a returning, reduced-motion visitor', async ({
   page,
 }) => {

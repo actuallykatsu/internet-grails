@@ -55,6 +55,7 @@ const startItems: StartItem[] = [
   { label: 'Search', icon: 'search', href: '/?w=search' },
   { label: 'About', icon: 'about', href: '/about/' },
   { label: 'Support', icon: 'support', href: '/support/' },
+  { label: 'Sponsor', icon: 'sponsor', href: '/sponsor/' },
   PLAYER_START_ITEM,
 ];
 const ticker = tickerItems((await getPublishedPosts()).map(toSummary), await getDrops());
@@ -100,16 +101,16 @@ const ticker = tickerItems((await getPublishedPosts()).map(toSummary), await get
 <style>
   .ig-page {
     min-height: 100vh;
-    padding: 0 0 var(--ig-taskbar-h);
+    padding: var(--ig-topnav-h) 0 var(--ig-taskbar-h);
     background: linear-gradient(160deg, var(--ig-desktop) 0%, var(--ig-desktop-deep) 100%);
   }
   .ig-page__window {
-    min-height: calc(100vh - var(--ig-taskbar-h));
+    min-height: calc(100vh - var(--ig-taskbar-h) - var(--ig-topnav-h));
     animation: ig-window-in var(--ig-dur) var(--ig-ease);
   }
   .ig-page__window .ig-titlebar {
     position: sticky;
-    top: 0;
+    top: var(--ig-topnav-h);
     z-index: 2;
   }
   .ig-titlebar__btn {
