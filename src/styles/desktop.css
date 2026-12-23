@@ -587,11 +587,10 @@ html[data-holiday='on'] .ig-carol {
     font-size: 18px;
   }
 
-  .ig-phone-status__signal {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+  .ig-phone-status__clock {
     flex: 0 0 auto;
+    color: var(--ig-accent-2);
+    font-size: 16px;
   }
 
   .ig-phone-menu {
@@ -625,10 +624,11 @@ html[data-holiday='on'] .ig-carol {
 
   .ig-phone-status .ig-support-btn {
     display: inline-flex;
-    height: 26px;
+    height: 24px;
     margin-left: auto;
-    padding: 0 8px;
-    font-size: 16px;
+    padding: 0 7px;
+    font-size: 15px;
+    gap: 4px;
     z-index: 9002;
   }
 
@@ -729,8 +729,8 @@ html[data-holiday='on'] .ig-carol {
   .ig-ticker {
     position: fixed;
     top: 0;
-    left: 68px;
-    right: 168px;
+    left: 62px;
+    right: 148px;
     z-index: 9001;
     height: var(--ig-status-h);
     margin: 0;

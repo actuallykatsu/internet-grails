@@ -97,9 +97,7 @@ export default function Taskbar({
       <div className="ig-phone-status">
         <PhoneMenu startItems={startItems} onPlayer={openPlayer} />
         <SupportButton compact />
-        <span className="ig-phone-status__signal" aria-hidden="true">
-          ▂▄▆ <Clock className="ig-phone-status__clock" />
-        </span>
+        <Clock className="ig-phone-status__clock" />
       </div>
       <footer className="ig-taskbar">
         <p className="ig-legal">
