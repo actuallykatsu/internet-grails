@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import PixelIcon from '../icons/PixelIcon';
+import { GRAIL_TV } from '../../lib/site';
 import type { StartItem } from './Taskbar';
 
 function usePathname() {
@@ -69,12 +70,32 @@ export function SponsorLink({ className = 'ig-sponsor-link' }: { className?: str
   );
 }
 
+export function GrailTvLink({
+  className = 'ig-grail-tv-link',
+  onClick,
+}: {
+  className?: string;
+  onClick?: () => void;
+}) {
+  return (
+    <a
+      className={className}
+      href={GRAIL_TV.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+    >
+      {GRAIL_TV.label}
+    </a>
+  );
+}
+
 interface PhoneMenuProps {
   startItems: StartItem[];
   onPlayer: () => void;
 }
 
-/** Phone layout only: a Menu button in the status bar, with Support and Sponsor up top. */
+/** Phone layout only: a Menu button in the status bar, with Support, Sponsor and Grail TV up top. */
 export function PhoneMenu({ startItems, onPlayer }: PhoneMenuProps) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -126,9 +147,15 @@ export function PhoneMenu({ startItems, onPlayer }: PhoneMenuProps) {
             Support
           </a>
           <SponsorLink className="ig-phone-menu__sponsor" />
+          <GrailTvLink className="ig-phone-menu__grail-tv" onClick={() => setOpen(false)} />
           <ul>
             {items
-              .filter((item) => item.href !== '/support/' && item.href !== '/sponsor/')
+              .filter(
+                (item) =>
+                  item.href !== '/support/' &&
+                  item.href !== '/sponsor/' &&
+                  item.href !== GRAIL_TV.href,
+              )
               .map((item) => (
                 <li key={item.label}>
                   {item.player ? (
@@ -144,7 +171,13 @@ export function PhoneMenu({ startItems, onPlayer }: PhoneMenuProps) {
                   ) : (
                     <a
                       href={item.href ?? `/?w=${item.windowId}`}
-                      aria-current={item.href && isCurrent(path, item.href) ? 'page' : undefined}
+                      target={item.external ? '_blank' : undefined}
+                      rel={item.external ? 'noopener noreferrer' : undefined}
+                      aria-current={
+                        item.href && !item.external && isCurrent(path, item.href)
+                          ? 'page'
+                          : undefined
+                      }
                     >
                       <PixelIcon name={item.icon} size={16} /> {item.label}
                     </a>

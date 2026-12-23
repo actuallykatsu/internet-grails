@@ -13,6 +13,12 @@ export const SITE = {
   founded: '2026',
 } as const;
 
+/** Companion 24-hour cable guide, hosted separately from this site. */
+export const GRAIL_TV = {
+  label: 'Grail TV',
+  href: 'https://grail-tv.apps.grok.bot',
+} as const;
+
 /**
  * Monetization, filled in one place.
  * Leave a Stripe Payment Link empty to fall back to the support inbox.

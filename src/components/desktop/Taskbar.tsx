@@ -3,7 +3,7 @@ import { CarolControls } from '../player/CarolBed';
 import { openPlayer, playerStore, togglePlayerMinimized, toggleMuted } from '../../lib/player';
 import { SITE } from '../../lib/site';
 import PixelIcon from '../icons/PixelIcon';
-import { PhoneMenu, SupportButton, SponsorLink } from './SupportNav';
+import { GrailTvLink, PhoneMenu, SupportButton, SponsorLink } from './SupportNav';
 import Ticker from './Ticker';
 import type { TickerItem } from '../../lib/ticker';
 import type { IconName } from '../icons/pixelIcons';
@@ -15,6 +15,8 @@ export interface StartItem {
   windowId?: string;
   /** ...or navigates to a real URL... */
   href?: string;
+  /** Open `href` in a new tab (Grail TV). */
+  external?: true;
   /** ...or opens the background player (D19). */
   player?: true;
 }
@@ -83,12 +85,13 @@ export default function Taskbar({
 
   return (
     <>
-      {/* Desktop top bar: Support and Sponsor stay visible without crowding the taskbar. */}
+      {/* Desktop top bar: Grail TV, Sponsor and Support stay visible without crowding the taskbar. */}
       <header className="ig-topnav">
         <a className="ig-topnav__brand" href="/">
           {SITE.name}
         </a>
         <nav className="ig-topnav__links" aria-label="Support">
+          <GrailTvLink />
           <SponsorLink />
           <SupportButton />
         </nav>
@@ -156,8 +159,12 @@ export default function Taskbar({
                         <a
                           role="menuitem"
                           href={item.href ?? `/?w=${item.windowId}`}
+                          target={item.external ? '_blank' : undefined}
+                          rel={item.external ? 'noopener noreferrer' : undefined}
+                          onClick={() => setMenuOpen(false)}
                           aria-current={
                             item.href &&
+                            !item.external &&
                             typeof window !== 'undefined' &&
                             (window.location.pathname === item.href ||
                               window.location.pathname === item.href.replace(/\/$/, ''))

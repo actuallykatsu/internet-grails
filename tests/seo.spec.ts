@@ -148,6 +148,10 @@ test('support, sponsor, privacy and terms pages have titles and canonicals', asy
   const siteNav = page.getByRole('navigation', { name: 'Site' });
   await expect(siteNav.getByRole('link', { name: 'Support' })).toHaveAttribute('href', '/support/');
   await expect(siteNav.getByRole('link', { name: 'Sponsor' })).toHaveAttribute('href', '/sponsor/');
+  await expect(siteNav.getByRole('link', { name: 'Grail TV' })).toHaveAttribute(
+    'href',
+    'https://grail-tv.apps.grok.bot',
+  );
   await expect(siteNav.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute(
     'href',
     '/privacy/',

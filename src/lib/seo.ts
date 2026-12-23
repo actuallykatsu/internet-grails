@@ -1,4 +1,4 @@
-import { SITE } from './site';
+import { GRAIL_TV, SITE } from './site';
 import type { Post } from './posts';
 
 /** Public author page. Bylines and NewsArticle schema both point here. */
@@ -37,10 +37,11 @@ export const EDITORIAL_LINKS = [
   { href: '/press/', label: 'Press' },
 ] as const;
 
-/** Support and sponsor pages, linked from the footer and About. */
+/** Support, sponsor and Grail TV, linked from the footer and About. */
 export const SUPPORT_LINKS = [
   { href: '/support/', label: 'Support' },
   { href: '/sponsor/', label: 'Sponsor' },
+  { href: GRAIL_TV.href, label: GRAIL_TV.label },
 ] as const;
 
 /** The image Google Discover and social cards should use for a post. */
