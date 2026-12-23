@@ -1,0 +1,94 @@
+/*
+ * New Year's 2027 countdown. A small chrome widget on the desktop, independent
+ * of the snow theme. Clicks pass through so it never covers an icon.
+ */
+
+.ig-nye {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: min(228px, calc(100vw - 32px));
+  padding: 3px;
+  background: var(--ig-chrome);
+  color: var(--ig-ink);
+  font-family: var(--ig-font-chrome);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  box-shadow:
+    var(--ig-bevel-out),
+    3px 4px 14px rgb(0 0 0 / 0.28);
+}
+
+.ig-nye__title {
+  margin: 0;
+  padding: 3px 8px 4px;
+  background: linear-gradient(90deg, var(--ig-title-active-a), var(--ig-title-active-b));
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.ig-nye__face {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin: 6px 4px 4px;
+  padding: 8px 4px 6px;
+  background: var(--ig-ink);
+  color: var(--ig-accent-2);
+  box-shadow: var(--ig-bevel-in);
+  text-align: center;
+}
+
+.ig-nye__unit {
+  display: grid;
+  gap: 3px;
+}
+
+.ig-nye__num {
+  font-size: 28px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ig-nye__name {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9ad7e0;
+}
+
+.ig-nye__cheer {
+  margin: 6px 4px 4px;
+  padding: 12px 8px;
+  background: var(--ig-ink);
+  color: var(--ig-accent-2);
+  box-shadow: var(--ig-bevel-in);
+  font-size: 22px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.ig-nye[data-kind='celebrate'] .ig-nye__title {
+  background: linear-gradient(90deg, #7a1048, var(--ig-accent));
+}
+
+@media (max-width: 700px) {
+  .ig-nye {
+    position: static;
+    width: min(280px, calc(100% - 24px));
+    margin: 0 auto 12px;
+  }
+
+  .ig-nye__num {
+    font-size: 26px;
+  }
+}
+
+@media print {
+  .ig-nye {
+    display: none !important;
+  }
+}
