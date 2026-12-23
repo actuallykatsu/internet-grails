@@ -1,0 +1,54 @@
+---
+import WindowPage from '../layouts/WindowPage.astro';
+import { SITE } from '../lib/site';
+
+const mail = `mailto:${SITE.email}`;
+---
+
+<WindowPage
+  title="Editorial standards"
+  windowTitle="Editorial - Internet Grails"
+  description={`How ${SITE.name} reports, sources, fact-checks and corrects internet culture coverage.`}
+  backHref="/about/"
+>
+  <h1>Editorial standards</h1>
+  <p>
+    {SITE.name} is a daily desk for internet culture, operated by {SITE.legalName}. These standards
+    cover how we report, source, fact-check and correct the stories, Trend Checks and roundups on
+    this site.
+  </p>
+
+  <h2>Who writes</h2>
+  <p>
+    Bylines name <a href="/authors/zachary-adams/">Zachary Adams</a>, founder of {SITE.legalName}.
+    Stories are edited against the sources listed on the page.
+  </p>
+
+  <h2>Sourcing</h2>
+  <ul>
+    <li>We cite the original post, official blog, chart or news report a story is based on.</li>
+    <li>Meme drops credit the account that posted them. We do not strip watermarks or credits.</li>
+    <li>When a claim comes from a single social post, we say so and link it.</li>
+    <li>We do not publish rumors as fact. If a detail is unconfirmed, the story says that.</li>
+  </ul>
+
+  <h2>Fact-checking</h2>
+  <ul>
+    <li>Names, dates, figures and quotes are checked against the linked sources before publish.</li>
+    <li>Trend Checks describe what is circulating; they are not endorsements.</li>
+    <li>Daily roundups summarize other outlets and link out so readers can read the source.</li>
+  </ul>
+
+  <h2>Corrections</h2>
+  <p>
+    If we get something wrong, we correct the story and note the change. Email{' '}
+    <a href={mail}>{SITE.email}</a> with the URL and what needs fixing. Confirmed errors are updated
+    on the page; the modified date in the article metadata changes when a correction lands.
+  </p>
+
+  <h2>Independence</h2>
+  <p>
+    Coverage is not for sale. Sponsored posts, if we ever run them, will be labeled. Credit and
+    takedown requests follow the <a href="/terms/#takedown">terms of use</a>.
+  </p>
+</WindowPage>

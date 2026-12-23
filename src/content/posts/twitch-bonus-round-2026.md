@@ -4,7 +4,7 @@ title: Twitch Bonus Round makes every community Gift Sub 35% off
 summary: December 18 to 31. Cheaper gift trains, a Gift Sub Level Counter on every opted-in channel, and Doomsday emotes.
 date: 2026-12-15T22:20:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Twitch Blog, Bonus Round is here, 35% off every community Gift Sub, and much more, December 14, 2026

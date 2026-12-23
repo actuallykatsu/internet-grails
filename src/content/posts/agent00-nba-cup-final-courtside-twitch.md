@@ -4,7 +4,7 @@ title: Agent00 is streaming the NBA Cup Final from courtside
 summary: Din Muktar goes live tonight from Indianapolis for Celtics vs. Spurs, starting when he leaves the hotel. Sportico calls the courtside stream a league first.
 date: 2026-12-11T17:25:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Sportico, Jacob Feldman, December 11, 2026

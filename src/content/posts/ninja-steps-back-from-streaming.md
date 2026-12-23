@@ -4,7 +4,7 @@ title: Ninja says regular streams are over, for now
 summary: Tyler Blevins told fans on December 5 that streams will be rare. The weekly sports show with his brothers stays.
 date: 2026-12-07T23:30:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Dexerto, December 6, 2026

@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Trend Check: December 11'
 summary: Six from the last day or so, buddy-list style.
 date: 2026-12-11T14:30:00.000Z
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: VGC, The Game Awards 2026 complete list of winners

@@ -56,3 +56,17 @@ export function formatDate(d: Date): string {
     timeZone: 'UTC',
   });
 }
+
+/** Nearby posts for the internal-linking block: same type and shared tags first. */
+export function relatedPosts(post: Post, posts: Post[], limit = 4): Post[] {
+  return posts
+    .filter((other) => other.id !== post.id)
+    .map((other) => {
+      const shared = other.data.tags.filter((tag) => post.data.tags.includes(tag)).length;
+      const score = (other.data.type === post.data.type ? 3 : 0) + shared;
+      return { other, score };
+    })
+    .sort((a, b) => b.score - a.score || b.other.data.date.valueOf() - a.other.data.date.valueOf())
+    .slice(0, limit)
+    .map(({ other }) => other);
+}

@@ -26,6 +26,8 @@ const base = z.object({
   title: z.string(),
   summary: z.string(),
   date: z.coerce.date(),
+  /** Set when a published post is corrected or substantially revised. */
+  updated: z.coerce.date().optional(),
   author: reference('authors'),
   tags: z.array(z.string()).default([]),
   heroImage: z.string().optional(),

@@ -4,7 +4,7 @@ title: Kai Cenat told a $500 donor to keep the money
 summary: In a clip, he thanks a "young king" donation, then tells chat they do not have to send that. Complex wrote it up days after the Amazon deal.
 date: 2026-12-11T22:15:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Complex, Mark Elibert, December 11, 2026

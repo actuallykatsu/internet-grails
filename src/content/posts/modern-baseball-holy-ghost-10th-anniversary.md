@@ -4,7 +4,7 @@ title: Modern Baseball is reissuing Holy Ghost, not reuniting
 summary: The 10th-anniversary edition is out March 12 on Run For Cover, with rarities, demos, and a 2016 Vintage Vinyl set.
 date: 2026-12-09T16:00:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [music, news]
 credits:
   - name: Pitchfork, Nina Corcoran, December 9, 2026

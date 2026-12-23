@@ -4,7 +4,7 @@ title: Vevo is shutting down after 17 years
 summary: The logo from every music video you watched in 2012 is winding down by March 30, 2027. The videos stay on YouTube.
 date: 2026-12-10T17:20:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [music, platforms, news]
 credits:
   - name: TechCrunch, December 8, 2026

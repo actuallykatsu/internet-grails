@@ -4,7 +4,7 @@ title: Instagram is hiding unlabeled realistic AI posts from recommendations
 summary: Starting December 2, realistic AI photos, videos and audio need an AI label, or they won't get pushed to Explore and Reels.
 date: 2026-12-02T23:58:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [platforms, news]
 credits:
   - name: Instagram for Creators, December 2, 2026

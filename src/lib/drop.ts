@@ -89,18 +89,37 @@ export function dropPicture(drop: Drop): { src: string; alt: string } | undefine
   return m.type === 'photo' ? { src: m.url, alt: m.alt ?? '' } : { src: m.poster, alt: '' };
 }
 
-/**
- * A one-line title for a drop, for the ticker and the drops feed: the post's first line
- * without links, cut to `max` characters, or "Meme from @handle" when it has no text.
- */
-export function dropHeadline(drop: Drop, max = 80): string {
-  const line = (drop.post?.text ?? '')
+/** Caption text with links stripped, first non-empty line. */
+export function dropCaption(drop: Drop): string | undefined {
+  return (drop.post?.text ?? '')
     .replace(/https?:\/\/\S+/g, '')
     .split('\n')
     .map((l) => l.replace(/\s+/g, ' ').trim())
     .find(Boolean);
+}
+
+/** True when a drop has no caption and no local media, so the page is too thin to index. */
+export function isThinDrop(drop: Drop): boolean {
+  return !dropCaption(drop) && !drop.post?.media.length;
+}
+
+/**
+ * A one-line title for a drop, for the ticker, drop pages and the drops feed: the
+ * caption's first line, then a photo's alt text, then a dated kind label.
+ */
+export function dropHeadline(drop: Drop, max = 80): string {
+  const line = dropCaption(drop);
   const kind = dropKindLabel(drop);
-  if (!line)
-    return drop.post ? `${kind} from ${drop.post.author.handle}` : `New ${kind.toLowerCase()}`;
-  return line.length > max ? `${line.slice(0, max - 1).trimEnd()}…` : line;
+  const photoAlt = drop.post?.media.find(
+    (m): m is Extract<DropMedia, { type: 'photo' }> => m.type === 'photo' && Boolean(m.alt),
+  )?.alt;
+  const fallback =
+    photoAlt ??
+    (drop.post?.media.length
+      ? `${kind} dropped ${formatDay(drop.day)}`
+      : drop.post
+        ? `${kind} from ${drop.post.author.handle}`
+        : `New ${kind.toLowerCase()}`);
+  const title = line ?? fallback;
+  return title.length > max ? `${title.slice(0, max - 1).trimEnd()}…` : title;
 }

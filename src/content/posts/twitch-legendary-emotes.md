@@ -4,7 +4,7 @@ title: Twitch launched collectible Legendary Emotes
 summary: Twenty limited emotes, four rarities, unlocked with watch streaks and subs. The US and Germany get them first.
 date: 2026-12-09T23:00:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Twitch Blog, Mike Minton, December 9, 2026

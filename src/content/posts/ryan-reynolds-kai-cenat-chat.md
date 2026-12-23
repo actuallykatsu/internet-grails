@@ -4,7 +4,7 @@ title: Ryan Reynolds was in Kai Cenat's chat
 summary: 'Three comments in the Road to Doomsday YouTube chat, read out live. Kai''s reaction: "Ryan knows us!"'
 date: 2026-12-12T17:10:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: NDTV US Sports, December 12, 2026

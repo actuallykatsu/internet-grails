@@ -4,7 +4,7 @@ title: YouTube is cutting fully AI tracks out of subscription payouts
 summary: Premium and YouTube Music money stays with human artists. A new tool flags AI clones of singing voices. The tracks can still stay up.
 date: 2026-12-07T19:00:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [youtube, news]
 credits:
   - name: YouTube Blog, Waleed Diab, December 4, 2026

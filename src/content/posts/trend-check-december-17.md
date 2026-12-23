@@ -4,7 +4,7 @@ title: 'Trend Check: December 17'
 summary: Six for your Thursday morning, buddy-list style.
 date: 2026-12-17T14:30:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: TrendRundown, What is the "I want a hamburger, please sir" meme? The pet joke

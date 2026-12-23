@@ -4,7 +4,7 @@ title: 'Trend Check: December 15'
 summary: Five for your Tuesday morning, buddy-list style.
 date: 2026-12-15T14:30:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: TrendRundown, Why are people saying the internet is going to go down? A viral hoax

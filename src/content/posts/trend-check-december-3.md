@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Trend Check: December 3'
 summary: Four from the last 24 hours, buddy-list style.
 date: 2026-12-03T14:30:00.000Z
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: Hypebeast on IShowSpeed's Balun, December 2, 2026

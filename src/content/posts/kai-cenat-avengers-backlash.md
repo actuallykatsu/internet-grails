@@ -4,7 +4,7 @@ title: Kai Cenat told the Avengers to be quiet. The internet did not
 summary: 'The "shut the f**k up" clip from his Doomsday cast stream is everywhere, and so are the reviews: "awkward," "hard to watch," "disrespectful."'
 date: 2026-12-14T17:10:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Euronews, David Mouriquand, 'Crazy attitude' - Streamer Kai Cenat faces backlash over 'Avengers - Doomsday' livestream, December 14, 2026

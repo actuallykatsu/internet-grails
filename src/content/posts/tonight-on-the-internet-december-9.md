@@ -4,7 +4,7 @@ title: 'Tonight on the Internet: December 9'
 summary: The nightly recap. Four from Wednesday, buddy-list style.
 date: 2026-12-10T02:45:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends, creators]
 credits:
   - name: Complex Pop on X, on Kai Cenat's Avengers stream, December 9, 2026

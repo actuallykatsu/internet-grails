@@ -4,7 +4,7 @@ title: Twitch picked its new CEO, and he's a WoW guild master
 summary: Stephen Gillett, Discord's board chairman and Verily's CEO, takes over in January. Step one, he says, is listening.
 date: 2026-12-03T22:30:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Twitch Blog, "A New Chapter at Twitch" by Stephen Gillett, December 3, 2026

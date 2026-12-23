@@ -1,0 +1,15 @@
+---
+import TopicHub from '../../components/TopicHub.astro';
+import { TOPIC_HUBS } from '../../lib/seo';
+
+const hub = TOPIC_HUBS[1];
+---
+
+<TopicHub
+  title={hub.title}
+  windowTitle="Trends - Internet Grails"
+  description={hub.description}
+  heading="Trends"
+  intro="Trend Checks and nightly recaps: what is rising, peaking and dying online."
+  types={['trend-roundup']}
+/>

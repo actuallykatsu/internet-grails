@@ -3,7 +3,7 @@ type: music-pick
 title: Late night, Modal Soul
 summary: Nujabes' 2005 album, still the sound of a monitor left on after midnight. The track list matches the Spotify album.
 date: 2026-11-30
-author: staff
+author: zachary-adams
 tags: [music, lofi]
 spotify: https://open.spotify.com/album/6nVACH6a27eOWiumAJhDWS
 tracks:

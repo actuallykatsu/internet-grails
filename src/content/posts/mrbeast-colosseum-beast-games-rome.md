@@ -4,7 +4,7 @@ title: Rome just found out MrBeast filmed Beast Games in the Colosseum
 summary: The Season 3 finale was shot inside the Colosseum at night last summer, while it was closed. City Hall says the Thursday teaser was the first it heard.
 date: 2026-12-11T17:20:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [creators, news]
 credits:
   - name: CNN, Stefano Pozzebon, December 11, 2026

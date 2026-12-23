@@ -90,7 +90,15 @@ export default function Taskbar({
         </span>
       </div>
       <footer className="ig-taskbar">
-        <p className="ig-legal">{`© ${SITE.founded} ${SITE.legalName}`}</p>
+        <p className="ig-legal">
+          {`© ${SITE.founded} ${SITE.legalName}`}
+          {' · '}
+          <a href="/about/">About</a>
+          {' · '}
+          <a href="/editorial/">Editorial</a>
+          {' · '}
+          <a href="/press/">Press</a>
+        </p>
         <div className="ig-taskbar__main">
           <div className="ig-start" ref={menuRef}>
             <button

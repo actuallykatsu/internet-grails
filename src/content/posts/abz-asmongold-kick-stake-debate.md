@@ -4,7 +4,7 @@ title: ABZ says Kick is not going anywhere
 summary: Stake.US stopped new US signups on December 11. Asmongold says Kick needs Stake as a loss leader. Former Kick employee ABZ says that mixes up two Stakes.
 date: 2026-12-11T22:10:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Times of India, Global Sports Desk, December 11, 2026

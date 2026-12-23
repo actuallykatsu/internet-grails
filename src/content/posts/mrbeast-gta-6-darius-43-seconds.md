@@ -4,7 +4,7 @@ title: MrBeast's GTA 6 run died 43 seconds short of $166,000
 summary: Darius had to finish a 100-hour legal grind alive, with six wanted stars. His character died first. MrBeast gave his mom $25,000 anyway.
 date: 2026-12-07T21:00:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [creators, news]
 credits:
   - name: Dexerto, December 6, 2026

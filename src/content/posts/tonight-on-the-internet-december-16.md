@@ -4,7 +4,7 @@ title: 'Tonight on the Internet: December 16'
 summary: The nightly recap. Five from Wednesday, buddy-list style.
 date: 2026-12-17T02:45:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends, creators]
 credits:
   - name: Rolling Stone Canada, Guglielmo Scrittore, Drake's Christmas Livestream Returns With Half a Million in Prizes, December 15, 2026

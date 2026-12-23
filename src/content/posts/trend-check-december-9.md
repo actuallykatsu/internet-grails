@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Trend Check: December 9'
 summary: Four from the last day or so, buddy-list style.
 date: 2026-12-09T14:30:00.000Z
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: Virlo, Panem today Panem tomorrow Panem forever, updated December 10, 2026

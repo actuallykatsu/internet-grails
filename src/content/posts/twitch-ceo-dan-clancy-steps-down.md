@@ -4,7 +4,7 @@ title: Twitch CEO Dan Clancy is stepping down
 summary: After nearly four years as CEO, he's leaving the top job. No successor named yet, and he says he's going to stream more.
 date: 2026-12-02T23:59:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Twitch Blog, "Thank you, Twitch" by Dan Clancy, December 2, 2026

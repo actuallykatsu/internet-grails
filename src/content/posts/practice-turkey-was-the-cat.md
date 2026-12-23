@@ -3,7 +3,7 @@ type: news
 title: The practice turkey was the cat
 summary: A fake burnt-turkey gag starring a black cat in a foil tray cleared 19 million TikTok views before Thanksgiving.
 date: 2026-11-24
-author: staff
+author: zachary-adams
 tags: [memes, news]
 credits:
   - name: Know Your Meme, November 24, 2026

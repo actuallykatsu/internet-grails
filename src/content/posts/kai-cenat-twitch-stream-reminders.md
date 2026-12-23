@@ -4,7 +4,7 @@ title: Kai Cenat wants Twitch stream reminders, YouTube-style
 summary: In a December 8 clip he asked Twitch to let creators schedule a stream and ping viewers when it starts. First feature request for the new CEO.
 date: 2026-12-10T22:15:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [twitch, creators, news]
 credits:
   - name: Times of India, Sumit Roy, December 10, 2026

@@ -4,7 +4,7 @@ title: 'Trend Check: December 23'
 summary: Seven for your Christmas Eve Eve, buddy-list style.
 date: 2026-12-23T14:30:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: 'TrendRundown, What does 24/25/26 mean? The Christmas Eve date joke, explained'

@@ -1,0 +1,46 @@
+---
+/** Crawlable editorial and topic links for About, hubs and the page footer. */
+import { EDITORIAL_LINKS, TOPIC_HUBS } from '../lib/seo';
+import { POLICIES } from '../lib/site';
+
+interface Props {
+  /** Compact footer row, or a fuller list. */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const links = [
+  { href: '/about/', label: 'About' },
+  ...TOPIC_HUBS.map(({ href, label }) => ({ href, label })),
+  ...EDITORIAL_LINKS,
+  { href: '/contact/', label: 'Contact' },
+  ...POLICIES.pages,
+];
+---
+
+<nav class:list={['ig-sitelinks', compact && 'ig-sitelinks--compact']} aria-label="Site">
+  <ul>
+    {links.map(({ href, label }) => (
+      <li>
+        <a href={href}>{label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .ig-sitelinks ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ig-sitelinks--compact {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--ig-chrome-mid, #a6a29a);
+    font-size: 0.9rem;
+  }
+</style>

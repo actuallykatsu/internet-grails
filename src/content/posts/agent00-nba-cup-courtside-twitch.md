@@ -4,7 +4,7 @@ title: Agent00 streamed the NBA Cup from courtside
 summary: 'Boston beat the Spurs 94-84 for its first NBA Cup. Agent00 co-streamed the final live from the arena, which the NBA calls a first.'
 date: 2026-12-13T22:20:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Mashable, Olivia Tauber, Agent00 is taking his Twitch chat courtside for the NBA Cup final, December 11, 2026

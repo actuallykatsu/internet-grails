@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Trend Check: December 8'
 summary: Six from the last day or so, buddy-list style.
 date: 2026-12-08T14:30:00.000Z
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: Variety, Todd Spangler, December 8, 2026

@@ -4,7 +4,7 @@ title: Google gave creators a homepage
 summary: Search profiles went worldwide on December 1, and Google is turning follows into Favorites.
 date: 2026-12-01
 breaking: false
-author: staff
+author: zachary-adams
 tags: [creators, news]
 credits:
   - name: Google blog, December 1, 2026

@@ -1,0 +1,15 @@
+---
+import TopicHub from '../../components/TopicHub.astro';
+import { TOPIC_HUBS } from '../../lib/seo';
+
+const hub = TOPIC_HUBS[0];
+---
+
+<TopicHub
+  title={hub.title}
+  windowTitle="News - Internet Grails"
+  description={hub.description}
+  heading="News"
+  intro="Internet culture news, daily roundups and interviews. Each story links to its sources."
+  types={['news', 'daily-roundup', 'interview']}
+/>

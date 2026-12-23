@@ -4,7 +4,7 @@ title: N3on got the Tsarukyan haircut
 summary: 'UFC fighter Arman Tsarukyan talked N3on into going bald on stream, then drew a treasure map on his head. N3on did not take it well.'
 date: 2026-12-13T17:20:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: NDTV US Sports, N3on crashes out as Arman Tsarukyan makes him go bald and draws a treasure map on his head, December 13, 2026

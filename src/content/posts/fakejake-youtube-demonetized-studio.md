@@ -4,7 +4,7 @@ title: FakeJake says YouTube demonetized his whole studio
 summary: One old, inactive channel got flagged for reused content. Months later he says every channel in his network is at zero, with no reason given.
 date: 2026-12-03T17:21:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [creators, news]
 credits:
   - name: GameByte, December 3, 2026

@@ -76,6 +76,48 @@ async function buildShareCards(): Promise<ShareCard[]> {
       title: 'Every meme and video, day by day',
       description: `The latest drops from ${SITE.name}.`,
     },
+    {
+      key: 'news',
+      windowTitle: 'News - Internet Grails',
+      kicker: 'News',
+      title: 'Internet culture news',
+      description: 'Platform updates, streamer stories, daily roundups and interviews.',
+    },
+    {
+      key: 'trends',
+      windowTitle: 'Trends - Internet Grails',
+      kicker: 'Trends',
+      title: 'Internet trends',
+      description: 'Trend Checks and nightly recaps of what is rising and dying online.',
+    },
+    {
+      key: 'memes',
+      windowTitle: 'Memes - Internet Grails',
+      kicker: 'Memes',
+      title: 'Memes',
+      description: `Credited meme drops and galleries from ${SITE.name}.`,
+    },
+    {
+      key: 'editorial',
+      windowTitle: 'Editorial - Internet Grails',
+      kicker: 'Editorial',
+      title: 'Editorial standards',
+      description: 'How Internet Grails reports, sources, fact-checks and corrects stories.',
+    },
+    {
+      key: 'press',
+      windowTitle: 'Press - Internet Grails',
+      kicker: 'Press',
+      title: 'Press & media kit',
+      description: 'Brand facts, founder comment and the press contact for journalists.',
+    },
+    {
+      key: 'authors/zachary-adams',
+      windowTitle: 'Zachary Adams - Internet Grails',
+      kicker: 'Author',
+      title: 'Zachary Adams',
+      description: `Founder of ${SITE.legalName}.`,
+    },
   ];
 
   for (const { day, drops } of await getDropDays()) {

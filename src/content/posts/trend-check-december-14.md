@@ -4,7 +4,7 @@ title: 'Trend Check: December 14'
 summary: Six for your Monday morning, buddy-list style.
 date: 2026-12-14T14:30:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: The Boston Globe, Snowport pasta stand in hot water after selling $20 fettuccine bowl using store-bought Ragu sauce, December 8, 2026

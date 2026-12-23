@@ -4,7 +4,7 @@ title: 'Tonight on the Internet: December 10'
 summary: The nightly recap. Five from The Game Awards so far, buddy-list style.
 date: 2026-12-11T02:45:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends, creators]
 credits:
   - name: The Game Awards on X, Content Creator of the Year, December 10, 2026

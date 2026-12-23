@@ -4,7 +4,7 @@ title: Beast Games Season 3 trailer goes global
 summary: 196 nations, $5 million, and Season 1 winner Jeff Allen is back as co-host. Premieres December 16 on Prime Video.
 date: 2026-12-03T17:20:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [creators, news]
 credits:
   - name: TheWrap, December 3, 2026

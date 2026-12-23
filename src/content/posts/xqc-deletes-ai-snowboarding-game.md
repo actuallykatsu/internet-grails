@@ -4,7 +4,7 @@ title: xQc fired his AI agents and deleted the game
 summary: 'After a week of vibe coding games live, xQc tested his AI-built Unreal Engine 5 snowboarding game and called it "basically a virus."'
 date: 2026-12-14T22:20:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: NDTV Sports, xQc Deletes His Upcoming Unreal Engine 5 Snowboarding Game And Fires His AI Agents, Calling It 'Basically A Virus', December 14, 2026

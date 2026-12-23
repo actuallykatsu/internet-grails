@@ -4,7 +4,7 @@ title: YouTube has to refund Premium subscribers in Poland for a 2023 price hike
 summary: Google raised prices without asking. Poland's consumer watchdog says roughly PLN 33 million is going back to users, even ones who canceled.
 date: 2026-12-15T22:15:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [youtube, news]
 credits:
   - name: UOKiK (Poland's Office of Competition and Consumer Protection), Google to refund PLN 33 million to consumers following intervention by the President of UOKiK
