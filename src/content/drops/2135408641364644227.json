@@ -1,4 +1,22 @@
 {
   "url": "https://x.com/i/status/2135408641364644227",
-  "addedAt": "2026-12-23T14:20:00.174Z"
+  "addedAt": "2026-12-23T14:20:00.174Z",
+  "post": {
+    "text": "certified eater",
+    "createdAt": "2026-12-22T16:14:28.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 3,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HaJ-156XcAAfcEP.jpg",
+        "w": 1168,
+        "h": 800
+      }
+    ]
+  }
 }

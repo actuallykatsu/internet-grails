@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2135230743626527070",
-  "addedAt": "2026-12-23T14:19:57.454Z"
+  "addedAt": "2026-12-23T14:19:57.454Z",
+  "post": {
+    "text": "He didn’t waste no time 😂😂 h",
+    "createdAt": "2026-12-22T04:27:34.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 324,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135230721916620800/vid/avc1/720x1280/ZDSkW67HjJVywDCk.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135230721916620800/img/dEOm1Fv5zZYavqkb.jpg",
+        "w": 720,
+        "h": 1280
+      }
+    ]
+  }
 }

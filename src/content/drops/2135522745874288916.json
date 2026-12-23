@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2135522745874288916",
-  "addedAt": "2026-12-23T14:20:01.993Z"
+  "addedAt": "2026-12-23T14:20:01.993Z",
+  "post": {
+    "text": "What is John going to do 😂",
+    "createdAt": "2026-12-22T23:47:53.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 39,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135522712055328768/vid/avc1/1080x1920/fAx5xUeWKS_SJ9r1.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135522712055328768/img/_GtDju0alSw90qDN.jpg",
+        "w": 1080,
+        "h": 1920
+      }
+    ]
+  }
 }

@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2135528174008320202",
-  "addedAt": "2026-12-23T14:20:02.443Z"
+  "addedAt": "2026-12-23T14:20:02.443Z",
+  "post": {
+    "text": "Unc couldn’t take it no more 😭✌️",
+    "createdAt": "2026-12-23T00:09:27.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 190,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135528116516786176/vid/avc1/1080x1920/ChlxEwvibtFwZYPl.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135528116516786176/img/qpbSTiKEugQKF5fi.jpg",
+        "w": 1080,
+        "h": 1920
+      }
+    ]
+  }
 }

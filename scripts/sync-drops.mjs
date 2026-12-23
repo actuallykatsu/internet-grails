@@ -5,6 +5,11 @@
  * embed widget uses, no API key) and saves the text, author and media links into the
  * file, so the site can draw the post in its own style.
  *
+ * Since 18–19 Dec 2026 that CDN answers HTTP 403 to unsigned requests. Each fetch now
+ * sends the id-derived signature and embed Origin that X's widget uses. If syndication
+ * still fails, the script falls back to FxTwitter's public API and maps the result into
+ * the same drop JSON. Age-restricted, deleted and protected posts stay unfilled.
+ *
  * If the fetch fails (deleted post, protected account, X changed something) the file
  * is left alone and the site shows X's official embed for it. Run it again later to
  * retry.
@@ -24,20 +29,161 @@ const force = args.includes('--force');
 const repairOnly = args.includes('--repair');
 const only = new Set(args.filter((a) => /^\d+$/.test(a)));
 
+const EMBED_ORIGIN = 'https://platform.twitter.com';
+const UA = 'internet-grails-drops-sync';
+
 /** The token X's embed widget sends with each request. */
 function token(id) {
   return ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
 }
 
-async function fetchPost(id) {
-  const url = `https://cdn.syndication.twimg.com/tweet-result?id=${id}&lang=en&token=${token(id)}`;
-  const res = await fetch(url, { headers: { 'User-Agent': 'internet-grails-drops-sync' } });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+/**
+ * Extra query params the syndication CDN has required since Dec 2026, derived from the
+ * post id the same way X's embed widget does.
+ */
+function signature(id) {
+  let seed = 9;
+  for (const c of id) seed = Math.imul(seed ^ c.charCodeAt(0), 9 ** 9);
+  seed ^= seed >>> 9;
+  const rand = () => {
+    let h = (seed += 0x6d2b79f5);
+    h = Math.imul(h ^ (h >>> 15), h | 1);
+    h ^= h + Math.imul(h ^ (h >>> 7), h | 61);
+    return ((h ^ (h >>> 14)) >>> 0) / 2 ** 32;
+  };
+  const byte = () => Math.floor(rand() * 256);
+  const range = (lo, hi) => Number(((byte() * (hi - lo)) / 255 + lo).toFixed(2));
+
+  const params = {};
+  for (let i = 0; i < range(4, 10); i++) {
+    const name = rand().toString(36).slice(2, 8);
+    const digits =
+      String(Number(id) * byte())
+        .slice(-range(7, 15))
+        .split('e')[0] || '-1';
+    const reversed = [...digits].reverse().join('').replace(/0/g, '');
+    params[name] = (Number(reversed) * Math.PI).toString(36).replace('.', '8');
+  }
+  return params;
+}
+
+function unavailable(message) {
+  const err = new Error(message);
+  err.unavailable = true;
+  return err;
+}
+
+async function fetchSyndication(id) {
+  const url = new URL('https://cdn.syndication.twimg.com/tweet-result');
+  url.searchParams.set('id', id);
+  url.searchParams.set('lang', 'en');
+  url.searchParams.set('token', token(id));
+  for (const [name, value] of Object.entries(signature(id))) url.searchParams.set(name, value);
+
+  const res = await fetch(url, { headers: { 'User-Agent': UA, Origin: EMBED_ORIGIN } });
   const text = await res.text();
-  if (!text) throw new Error('empty response (deleted, protected or age-restricted post?)');
+  if (res.status === 404) throw unavailable('not found');
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!text) throw unavailable('empty response (deleted, protected or age-restricted post?)');
   const json = JSON.parse(text);
-  if (json.__typename && json.__typename !== 'Tweet') throw new Error(json.__typename);
+  if (json.__typename === 'TweetTombstone') {
+    throw unavailable('TweetTombstone (deleted, protected or age-restricted post?)');
+  }
+  if (json.__typename && json.__typename !== 'Tweet') throw unavailable(json.__typename);
   return json;
+}
+
+/** Map FxTwitter's public JSON onto the syndication shape `normalize` already reads. */
+function tweetFromFx(tweet) {
+  const raw = tweet.raw_text ?? {};
+  const facets = raw.facets ?? [];
+  const mediaDetails = [];
+  for (const m of tweet.media?.all ?? []) {
+    const w = m.width;
+    const h = m.height;
+    if (!w || !h) continue;
+    if (m.type === 'photo') {
+      mediaDetails.push({
+        type: 'photo',
+        media_url_https: String(m.url ?? '').replace(/\?.*$/, ''),
+        original_info: { width: w, height: h },
+        ...(m.altText || m.alt_text ? { ext_alt_text: m.altText || m.alt_text } : {}),
+      });
+    } else if (m.type === 'video' || m.type === 'gif') {
+      const variants = (m.variants ?? m.formats ?? [])
+        .filter((v) => (v.content_type ?? v.container) === 'video/mp4' || v.container === 'mp4')
+        .map((v) => ({
+          content_type: 'video/mp4',
+          bitrate: v.bitrate ?? 0,
+          url: String(v.url ?? '').replace(/\?.*$/, ''),
+        }));
+      if (!variants.length && m.url) {
+        variants.push({
+          content_type: 'video/mp4',
+          bitrate: 0,
+          url: String(m.url).replace(/\?.*$/, ''),
+        });
+      }
+      mediaDetails.push({
+        type: m.type === 'gif' ? 'animated_gif' : 'video',
+        media_url_https: String(m.thumbnail_url ?? '').replace(/\?.*$/, ''),
+        original_info: { width: w, height: h },
+        video_info: { variants },
+      });
+    }
+  }
+
+  const createdAt = tweet.created_timestamp
+    ? new Date(tweet.created_timestamp * 1000).toISOString()
+    : new Date(tweet.created_at).toISOString();
+  const avatar = tweet.author?.avatar_url ?? '';
+
+  return {
+    text: raw.text ?? tweet.text ?? '',
+    display_text_range: raw.display_text_range,
+    entities: {
+      media: facets.filter((f) => f.type === 'media').map((f) => ({ url: f.original })),
+      urls: facets
+        .filter((f) => f.type === 'url')
+        .map((f) => ({ url: f.original, expanded_url: f.replacement ?? f.original })),
+    },
+    created_at: createdAt,
+    user: {
+      name: tweet.author?.name,
+      screen_name: tweet.author?.screen_name,
+      profile_image_url_https: avatar.replace(
+        /_(normal|bigger|mini|200x200|400x400)\./,
+        '_normal.',
+      ),
+    },
+    favorite_count: tweet.likes ?? 0,
+    mediaDetails,
+  };
+}
+
+async function fetchFxTwitter(id) {
+  const res = await fetch(`https://api.fxtwitter.com/status/${id}`, {
+    headers: { 'User-Agent': UA },
+  });
+  if (res.status === 404) throw unavailable('not found');
+  if (!res.ok) throw new Error(`FxTwitter HTTP ${res.status}`);
+  const json = await res.json();
+  if (!json.tweet) throw unavailable(json.message || 'FxTwitter returned no post');
+  return tweetFromFx(json.tweet);
+}
+
+async function fetchPost(id) {
+  try {
+    return await fetchSyndication(id);
+  } catch (err) {
+    if (err.unavailable) throw err;
+    try {
+      return await fetchFxTwitter(id);
+    } catch (fallbackErr) {
+      if (fallbackErr.unavailable) throw fallbackErr;
+      throw new Error(`${err.message}; fallback: ${fallbackErr.message}`, { cause: fallbackErr });
+    }
+  }
 }
 
 /** The post's own words: media links dropped, t.co links expanded. */

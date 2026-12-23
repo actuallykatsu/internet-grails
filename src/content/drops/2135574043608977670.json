@@ -1,4 +1,22 @@
 {
   "url": "https://x.com/i/status/2135574043608977670",
-  "addedAt": "2026-12-23T14:20:02.893Z"
+  "addedAt": "2026-12-23T14:20:02.893Z",
+  "post": {
+    "text": "we cooked",
+    "createdAt": "2026-12-23T03:11:43.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 21,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HaMVRisXsAEuml4.jpg",
+        "w": 720,
+        "h": 710
+      }
+    ]
+  }
 }

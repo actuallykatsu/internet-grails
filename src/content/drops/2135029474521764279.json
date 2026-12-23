@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2135029474521764279",
-  "addedAt": "2026-12-23T14:19:53.688Z"
+  "addedAt": "2026-12-23T14:19:53.688Z",
+  "post": {
+    "text": "I’d be pressing charges 😭",
+    "createdAt": "2026-12-21T15:07:48.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 135,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2134813294804209664/vid/avc1/1080x1920/GiEoe0NglDAaPsCH.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2134813294804209664/img/AfbK29cZ-R2zHuKS.jpg",
+        "w": 1080,
+        "h": 1920
+      }
+    ]
+  }
 }

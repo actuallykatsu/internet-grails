@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2135166664450703783",
-  "addedAt": "2026-12-23T14:19:56.546Z"
+  "addedAt": "2026-12-23T14:19:56.546Z",
+  "post": {
+    "text": "Unc really agreed to this 💀",
+    "createdAt": "2026-12-22T00:12:56.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 2882,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135162835025960960/vid/avc1/1080x1920/SVznOT0sMhd1RZGk.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135162835025960960/img/9WvRtb1G-Mh822yh.jpg",
+        "w": 1080,
+        "h": 1920
+      }
+    ]
+  }
 }
