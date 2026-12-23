@@ -9,20 +9,23 @@ import {
   formatDate,
   postWindowTitle,
   POST_TYPE_LABELS,
+  relatedPosts,
   type Post,
 } from '../../lib/posts';
 import { SECTIONS, articleJsonLd } from '../../lib/site';
+import { AUTHOR_PAGE_URL, isShareCardImage, postImagePath, postModified } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
 }
 
 interface Props {
   post: Post;
+  posts: Post[];
 }
 
-const { post } = Astro.props;
+const { post, posts } = Astro.props;
 const { data } = post;
 const { Content } = await render(post);
 const author = await getEntry(data.author);
@@ -36,14 +39,21 @@ const section = SECTIONS.find(
   (s) => s.types !== 'all' && (s.types as readonly string[]).includes(data.type),
 );
 const backHref = taggedMusic ? '/?w=music' : section ? `/?w=${section.id}` : '/';
+const image = postImagePath(post);
+const modified = postModified(post);
 const article = articleJsonLd({
   id: post.id,
-  type: data.type,
   title: data.title,
   date: data.date,
+  updated: data.updated,
   heroImage: data.heroImage,
-  authorName: author?.data.name,
+  authorName: author?.data.name ?? 'Zachary Adams',
+  authorUrl: AUTHOR_PAGE_URL,
 });
+const related = relatedPosts(post, posts);
+const byline = author
+  ? `${author.data.name}${author.data.role ? `, ${author.data.role}` : ''}`
+  : 'Zachary Adams, Founder';
 ---
 
 <WindowPage
@@ -53,18 +63,32 @@ const article = articleJsonLd({
   backHref={backHref}
   searchable
   jsonLd={[article]}
+  image={image}
+  imageAlt={data.heroAlt ?? data.title}
+  ogType="article"
+  publishedTime={data.date.toISOString()}
+  modifiedTime={modified.toISOString()}
 >
   <header class="ig-article__head">
     <p class="ig-article__kicker">{POST_TYPE_LABELS[data.type]}</p>
     <h1>{data.title}</h1>
     <p class="ig-article__meta">
       <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
-      {author && <> · by {author.data.name}</>}
+      <>
+        {' '}
+        · by <a href="/authors/zachary-adams/">{byline}</a>
+      </>
     </p>
     <p class="ig-article__dek">{data.summary}</p>
   </header>
 
-  {data.heroImage && <img class="ig-article__hero" src={data.heroImage} alt={data.heroAlt ?? ''} />}
+  <img
+    class="ig-article__hero"
+    src={image}
+    alt={data.heroAlt ?? data.title}
+    width={isShareCardImage(image) ? 1200 : undefined}
+    height={isShareCardImage(image) ? 630 : undefined}
+  />
 
   {data.type === 'interview' && (
     <section class="ig-nowshowing ig-window" data-active="true">
@@ -134,6 +158,24 @@ const article = articleJsonLd({
       </ul>
     </footer>
   )}
+
+  {related.length > 0 && (
+    <nav class="ig-article__related" aria-label="Related posts">
+      <h2>Related posts</h2>
+      <ul class="ig-filelist">
+        {related.map((item) => (
+          <li>
+            <a href={`/posts/${item.id}/`}>
+              <span class="ig-filelist__title">{item.data.title}</span>
+              <span class="ig-filelist__meta">
+                {POST_TYPE_LABELS[item.data.type]} · {formatDate(item.data.date)}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
 </WindowPage>
 
 <style>
@@ -158,7 +200,11 @@ const article = articleJsonLd({
     color: var(--ig-ink-soft);
   }
   .ig-article__hero {
+    display: block;
     width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 1rem 0 1.5rem;
     box-shadow: var(--ig-bevel-in);
   }
   .ig-nowshowing {
@@ -183,12 +229,14 @@ const article = articleJsonLd({
   .ig-roundup p {
     margin: 0.2rem 0 0;
   }
-  .ig-article__credits {
+  .ig-article__credits,
+  .ig-article__related {
     margin-top: 3rem;
     border-top: 1px dashed var(--ig-chrome-mid);
     font-size: 0.9rem;
   }
-  .ig-article__credits h2 {
+  .ig-article__credits h2,
+  .ig-article__related h2 {
     font-size: 1.4rem;
   }
 </style>

@@ -4,7 +4,7 @@ title: Kai Cenat is streaming 15 Marvel movies before Doomsday
 summary: The marathon starts December 9 on Twitch and YouTube, with no ads, and runs four days up to Avengers Doomsday on December 14.
 date: 2026-12-10T01:15:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Digiday, Alyssa Mercante, December 9, 2026

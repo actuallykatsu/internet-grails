@@ -4,7 +4,7 @@ title: Mr Eazi finally dropped Sugar Daddy
 summary: TikTok had the sound for weeks. The song is out now, built on a 1992 cumbia melody you know from Indian Flute and Que Calor.
 date: 2026-12-12T17:05:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [music, tiktok]
 credits:
   - name: Pulse Ghana, Pulse Mix, December 11, 2026

@@ -5,6 +5,7 @@
  */
 import Base from './Base.astro';
 import Taskbar from '../components/desktop/Taskbar';
+import SiteLinks from '../components/SiteLinks.astro';
 import { SECTIONS } from '../lib/site';
 import { getPublishedPosts, toSummary } from '../lib/posts';
 import { tickerItems } from '../lib/ticker';
@@ -16,12 +17,18 @@ interface Props {
   windowTitle?: string;
   description?: string;
   index?: boolean;
+  follow?: boolean;
   /** Where the phone layout's back arrow goes (D20). */
   backHref?: string;
   /** Include this page's content in site search (D24). Articles only. */
   searchable?: boolean;
   /** Extra JSON-LD blocks, rendered after the site-wide Organization. */
   jsonLd?: unknown[];
+  image?: string;
+  imageAlt?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 const {
@@ -29,9 +36,15 @@ const {
   windowTitle = title,
   description,
   index,
+  follow,
   backHref = '/',
   searchable = false,
   jsonLd,
+  image,
+  imageAlt,
+  ogType,
+  publishedTime,
+  modifiedTime,
 } = Astro.props;
 
 const startItems: StartItem[] = [
@@ -46,7 +59,18 @@ const startItems: StartItem[] = [
 const ticker = tickerItems((await getPublishedPosts()).map(toSummary), await getDrops());
 ---
 
-<Base title={title} description={description} index={index} jsonLd={jsonLd}>
+<Base
+  title={title}
+  description={description}
+  index={index}
+  follow={follow}
+  jsonLd={jsonLd}
+  image={image}
+  imageAlt={imageAlt}
+  ogType={ogType}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+>
   <div class="ig-page">
     <article class="ig-window ig-page__window" data-active="true">
       <div class="ig-titlebar">
@@ -65,6 +89,7 @@ const ticker = tickerItems((await getPublishedPosts()).map(toSummary), await get
         <main class="ig-prose" data-pagefind-body={searchable ? '' : undefined}>
           <slot />
         </main>
+        <SiteLinks compact />
       </div>
     </article>
   </div>

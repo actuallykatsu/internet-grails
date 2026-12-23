@@ -1,0 +1,69 @@
+---
+import WindowPage from '../layouts/WindowPage.astro';
+import { SITE } from '../lib/site';
+
+const mail = `mailto:${SITE.email}`;
+---
+
+<WindowPage
+  title="Press"
+  windowTitle="Press - Internet Grails"
+  description={`Press kit for ${SITE.name}: brand facts, founder availability and media contact.`}
+  backHref="/about/"
+>
+  <h1>Press &amp; media kit</h1>
+  <p>
+    {SITE.name} is a daily hub for internet culture: memes, music, trends and news, published by{' '}
+    {SITE.legalName}. Journalists covering internet culture, memes, streamers and creator stories
+    can use this page for facts, comment and assets.
+  </p>
+
+  <h2>What we are</h2>
+  <ul>
+    <li>
+      <strong>Brand:</strong> {SITE.name}
+    </li>
+    <li>
+      <strong>Legal entity:</strong> {SITE.legalName}, a Kentucky limited liability company
+    </li>
+    <li>
+      <strong>Founded:</strong> {SITE.founded}
+    </li>
+    <li>
+      <strong>Site:</strong> <a href={SITE.url}>internetgrails.com</a>
+    </li>
+    <li>
+      <strong>Official X:</strong> <a href={SITE.x.url}>{SITE.x.handle}</a>
+    </li>
+  </ul>
+
+  <h2>Founder comment</h2>
+  <p>
+    <a href="/authors/zachary-adams/">Zachary Adams</a>, founder of {SITE.legalName}, is available
+    for comment on internet culture, memes, streamers and how stories travel online. Requests go
+    through the press contact below.
+  </p>
+
+  <h2>Brand facts</h2>
+  <ul>
+    <li>Daily coverage of memes, music, trends, streamers and creator news</li>
+    <li>Credited meme and video drops from the official X account</li>
+    <li>Trend Checks written as a late-90s buddy list of what is rising or dying</li>
+  </ul>
+
+  <h2>Logo and media</h2>
+  <p>
+    Use the {SITE.name} name and wordmark only to identify the brand in coverage. Do not alter the
+    logo, imply a partnership, or use the marks as your own. For a specific asset, email us.
+  </p>
+  <p>
+    Logo: <a href="/logo.png">/logo.png</a> · Square mark:{' '}
+    <a href="/favicon-512x512.png">512×512 PNG</a>
+  </p>
+
+  <h2>Press contact</h2>
+  <p>
+    Email <a href={mail}>{SITE.email}</a>. That is the only public inbox for business and press.
+    Please do not send requests to personal addresses.
+  </p>
+</WindowPage>

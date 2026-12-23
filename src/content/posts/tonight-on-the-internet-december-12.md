@@ -4,7 +4,7 @@ title: 'Tonight on the Internet: December 12'
 summary: The nightly recap. Six from Saturday, buddy-list style.
 date: 2026-12-13T02:45:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends, creators]
 credits:
   - name: Times of India, Global Sports Desk, MrBeast launches food channel Tastebuds, December 13, 2026

@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Trend Check: December 7'
 summary: Four from the last day or so, buddy-list style.
 date: 2026-12-07T14:30:00.000Z
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: Virlo TikTok trends, updated December 7, 2026

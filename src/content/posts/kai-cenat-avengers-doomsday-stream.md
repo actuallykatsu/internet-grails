@@ -4,7 +4,7 @@ title: The Avengers took over Kai Cenat's stream
 summary: 'About 45 minutes with the Doomsday cast at the LA junket, nearly 500,000 watching, and Robert Downey Jr. ending it by mashing the keyboard.'
 date: 2026-12-12T22:15:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: ComicBook.com, Ben Kendrick, Doomsday cast assembled for Kai Cenat's livestream, December 12, 2026

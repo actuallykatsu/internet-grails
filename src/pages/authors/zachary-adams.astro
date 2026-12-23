@@ -1,0 +1,43 @@
+---
+import { getEntry } from 'astro:content';
+import WindowPage from '../../layouts/WindowPage.astro';
+import { getPublishedPosts, formatDate, POST_TYPE_LABELS } from '../../lib/posts';
+import { personJsonLd, SITE } from '../../lib/site';
+
+const author = await getEntry('authors', 'zachary-adams');
+if (!author) throw new Error('Missing author zachary-adams');
+const posts = await getPublishedPosts();
+---
+
+<WindowPage
+  title={author.data.name}
+  windowTitle={`${author.data.name} - ${SITE.name}`}
+  description={`${author.data.name}, ${author.data.role ?? 'Founder'} of ${SITE.legalName}. ${author.data.bio ?? ''}`}
+  jsonLd={[personJsonLd(author.data)]}
+  backHref="/about/"
+>
+  <h1>{author.data.name}</h1>
+  <p class="ig-article__kicker">
+    {author.data.role ?? 'Founder'}, {SITE.legalName}
+  </p>
+  {author.data.bio && <p>{author.data.bio}</p>}
+  <p>
+    {SITE.name} is operated by {SITE.legalName}. Official X:{' '}
+    <a href={SITE.x.url}>{SITE.x.handle}</a>. Press: <a href="/press/">press kit</a>. Standards:{' '}
+    <a href="/editorial/">editorial policy</a>.
+  </p>
+
+  <h2>Recent posts</h2>
+  <ul class="ig-filelist">
+    {posts.map((post) => (
+      <li>
+        <a href={`/posts/${post.id}/`}>
+          <span class="ig-filelist__title">{post.data.title}</span>
+          <span class="ig-filelist__meta">
+            {POST_TYPE_LABELS[post.data.type]} · {formatDate(post.data.date)}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</WindowPage>

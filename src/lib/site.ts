@@ -90,27 +90,58 @@ export function websiteJsonLd() {
   };
 }
 
-const NEWS_ARTICLE_TYPES = new Set(['news', 'daily-roundup', 'interview']);
+export const ORGANIZATION_LOGO_SIZE = 512;
 
-/** Article (or NewsArticle) for a post page. Image falls back to that post's share card. */
+/** NewsArticle for every post, including Trend Checks, music picks and galleries. */
 export function articleJsonLd(post: {
   id: string;
-  type: string;
   title: string;
   date: Date;
+  updated?: Date;
   heroImage?: string;
-  authorName?: string;
+  authorName: string;
+  authorUrl: string;
 }) {
   const pageUrl = new URL(`/posts/${post.id}/`, SITE.url).href;
+  const image = new URL(post.heroImage ?? `/og/posts/${post.id}.png`, SITE.url).href;
   return {
     '@context': 'https://schema.org',
-    '@type': NEWS_ARTICLE_TYPES.has(post.type) ? 'NewsArticle' : 'Article',
+    '@type': 'NewsArticle',
     headline: post.title,
     datePublished: post.date.toISOString(),
-    image: new URL(post.heroImage ?? `/og/posts/${post.id}.png`, SITE.url).href,
-    ...(post.authorName ? { author: { '@type': 'Person', name: post.authorName } } : {}),
-    publisher: { '@id': ORGANIZATION_ID },
+    dateModified: (post.updated ?? post.date).toISOString(),
+    image,
+    author: {
+      '@type': 'Person',
+      name: post.authorName,
+      url: post.authorUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
+      name: SITE.legalName,
+      logo: {
+        '@type': 'ImageObject',
+        url: ORGANIZATION_LOGO,
+        width: ORGANIZATION_LOGO_SIZE,
+        height: ORGANIZATION_LOGO_SIZE,
+      },
+    },
     mainEntityOfPage: pageUrl,
+  };
+}
+
+export function personJsonLd(author: { name: string; role?: string; bio?: string; x?: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE.url}/authors/zachary-adams/#person`,
+    name: author.name,
+    jobTitle: author.role,
+    description: author.bio,
+    url: `${SITE.url}/authors/zachary-adams/`,
+    worksFor: { '@id': ORGANIZATION_ID },
+    ...(author.x ? { sameAs: [author.x] } : {}),
   };
 }
 

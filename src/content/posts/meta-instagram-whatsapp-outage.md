@@ -4,7 +4,7 @@ title: Meta's apps went dark on a Sunday night
 summary: 'Instagram, Facebook and WhatsApp broke for tens of thousands of US users late December 13. Meta blamed "a technical issue." Azure had a rough weekend too.'
 date: 2026-12-14T17:00:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [platforms, news]
 credits:
   - name: CNN, Stephanie Yang and Hanna Ziady, Microsoft and Meta products, including Instagram and WhatsApp, suffer outages, December 14, 2026

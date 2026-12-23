@@ -4,7 +4,7 @@ title: Twitch Recap 2026 is live
 summary: Viewer, streamer, and community recaps are up, with a Bye2026 emote if you share yours. Rewards run through January 8.
 date: 2026-12-09T20:00:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Twitch Blog, December 8, 2026

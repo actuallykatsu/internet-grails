@@ -14,25 +14,53 @@ import GrailPlayer from '../components/player/GrailPlayer';
 import CarolBed from '../components/player/CarolBed';
 import { TRACKS } from '../lib/tracks';
 import { SHARE_IMAGE_SIZE } from '../lib/shareCards';
+import { isShareCardImage } from '../lib/seo';
 
 interface Props {
   title?: string;
   description?: string;
   /** Pass false for pages that shouldn't be indexed (e.g. mockups). */
   index?: boolean;
+  /** When a page is noindex, still let crawlers follow its links. */
+  follow?: boolean;
   /** Extra JSON-LD blocks (WebSite on the homepage, Article on a post). */
   jsonLd?: unknown[];
+  /** Absolute or site-relative share image. Posts pass their own card. */
+  image?: string;
+  imageAlt?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
-const { title, description = SITE.tagline, index = true, jsonLd = [] } = Astro.props;
+const {
+  title,
+  description = SITE.tagline,
+  index = true,
+  follow = false,
+  jsonLd = [],
+  image,
+  imageAlt,
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+} = Astro.props;
 const festive = holidayActive();
 const fullTitle = title ? `${title} · ${SITE.name}` : HOME_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // A build for any address other than https://internetgrails.com stays out of search results.
 const preview = Astro.site?.origin !== new URL(SITE.url).origin;
-// One branded card for every link preview. Absolute, on the live site.
-const shareImage = new URL('/og.png', Astro.site);
-const shareAlt = `${SITE.name} wordmark`;
+const sharePath = image ?? '/og.png';
+const shareImage = new URL(sharePath, Astro.site);
+const shareAlt = imageAlt ?? (image ? (title ?? SITE.name) : `${SITE.name} wordmark`);
+const sized = !image || isShareCardImage(sharePath) || sharePath === '/og.png';
+const robots = preview
+  ? 'noindex'
+  : !index
+    ? follow
+      ? 'noindex, follow'
+      : 'noindex'
+    : 'max-image-preview:large';
 ---
 
 <!doctype html>
@@ -56,8 +84,8 @@ const shareAlt = `${SITE.name} wordmark`;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:image" content={shareImage} />
-    <meta property="og:image:width" content={String(SHARE_IMAGE_SIZE.width)} />
-    <meta property="og:image:height" content={String(SHARE_IMAGE_SIZE.height)} />
+    {sized && <meta property="og:image:width" content={String(SHARE_IMAGE_SIZE.width)} />}
+    {sized && <meta property="og:image:height" content={String(SHARE_IMAGE_SIZE.height)} />}
     <meta property="og:image:alt" content={shareAlt} />
     <meta name="twitter:image" content={shareImage} />
     <meta name="twitter:image:alt" content={shareAlt} />
@@ -69,11 +97,14 @@ const shareAlt = `${SITE.name} wordmark`;
       title={`${SITE.name}: drops`}
       href="/drops.xml"
     />
-    {(!index || preview) && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={robots} />
     <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title ?? SITE.name} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={SITE.x.handle} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd())} />

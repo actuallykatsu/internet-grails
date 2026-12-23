@@ -4,7 +4,7 @@ title: Lacy wanted a nicer Twitch Recap moment from Kai
 summary: 'Lacy made Kai Cenat''s top five most-watched list. Kai''s reaction on stream: "Lacy, I''m so sorry, bro. I do not watch you."'
 date: 2026-12-13T17:25:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: NDTV US Sports, Lacy calls out Kai Cenat after he admits he doesn't watch his content, December 13, 2026

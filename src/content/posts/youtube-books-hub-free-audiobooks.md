@@ -4,7 +4,7 @@ title: YouTube opened a books section, with free audiobooks
 summary: youtube.com/books went live in the US on December 10. Audiobooks, BookTube and TBR lists, all in one tab.
 date: 2026-12-10T17:30:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [platforms, news]
 credits:
   - name: YouTube Official Blog, "Starting a new chapter for books on YouTube" by Steve McLendon, December 10, 2026

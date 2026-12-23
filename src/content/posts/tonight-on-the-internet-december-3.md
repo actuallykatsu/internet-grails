@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Tonight on the Internet: December 3'
 summary: The nightly recap. Four streamer stories from Thursday, buddy-list style.
 date: 2026-12-03T23:59:00.000Z
-author: staff
+author: zachary-adams
 tags: [trends, creators]
 credits:
   - name: Los Angeles Times on SolJakey, December 3, 2026

@@ -4,7 +4,7 @@ title: Neal Mohan wants creator studios in the film and TV tax bill
 summary: YouTube's CEO says creator businesses should get the same production incentives as film and TV. He cites $60 billion in US GDP and 540,000 jobs.
 date: 2026-12-09T18:30:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [youtube, news]
 credits:
   - name: YouTube Insider, Neal Mohan, December 8, 2026

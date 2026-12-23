@@ -4,7 +4,7 @@ title: Roc Marciano dropped Mount Marci II, with a Q-Tip verse
 summary: The sequel to 2020's Mt. Marci arrived Saturday on streaming, with Action Bronson, Errol Holden and Q-Tip.
 date: 2026-12-07T15:20:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [music, news]
 credits:
   - name: Stereogum, Tom Breihan, December 7, 2026

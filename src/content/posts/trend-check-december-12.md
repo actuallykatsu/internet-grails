@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Trend Check: December 12'
 summary: Six from the last day or so, buddy-list style.
 date: 2026-12-12T14:30:00.000Z
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: Al Jazeera (AP), Mourners pay tribute to Punch the lonely monkey in Japan, December 12, 2026

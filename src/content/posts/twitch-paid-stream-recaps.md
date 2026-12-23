@@ -4,7 +4,7 @@ title: Twitch will now pay some streamers to curate their Stream Recaps
 summary: A small test group can earn cash for tidying up the clip shelf on their channel page. Check your Sponsorship Dashboard.
 date: 2026-12-15T17:20:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: Twitch Support on X, December 14, 2026

@@ -4,7 +4,7 @@ title: 'Tonight on the Internet: December 11'
 summary: The nightly recap. Six from Friday, buddy-list style.
 date: 2026-12-12T02:45:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends, creators]
 credits:
   - name: NDTV US Sports on Cinna, Bonnie and Emiru leaving their streamer house

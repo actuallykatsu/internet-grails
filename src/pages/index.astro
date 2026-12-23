@@ -6,6 +6,7 @@ import Desktop from '../components/desktop/Desktop';
 import { getPublishedPosts, toSummary } from '../lib/posts';
 import { getDrops } from '../lib/drops';
 import { POLICIES, SITE, websiteJsonLd } from '../lib/site';
+import { EDITORIAL_LINKS, TOPIC_HUBS } from '../lib/seo';
 
 const posts = (await getPublishedPosts()).map(toSummary);
 // Only the latest few of each kind ride along in the page; the rest live on /today/.
@@ -41,6 +42,16 @@ const drops = [
       <li>
         <a href="/today/">Today's Grails</a>
       </li>
+      {TOPIC_HUBS.map(({ href, label }) => (
+        <li>
+          <a href={href}>{label}</a>
+        </li>
+      ))}
+      {EDITORIAL_LINKS.map(({ href, label }) => (
+        <li>
+          <a href={href}>{label}</a>
+        </li>
+      ))}
       {posts.map((p) => (
         <li>
           <a href={`/posts/${p.slug}/`}>{p.title}</a>

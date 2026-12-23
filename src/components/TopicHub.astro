@@ -1,0 +1,66 @@
+---
+import WindowPage from '../layouts/WindowPage.astro';
+import { getPublishedPosts, formatDate, POST_TYPE_LABELS, type PostType } from '../lib/posts';
+import { getDrops } from '../lib/drops';
+import { dropHeadline, dropHref, dropKindLabel, formatDay, isThinDrop } from '../lib/drop';
+
+interface Props {
+  title: string;
+  windowTitle: string;
+  description: string;
+  heading: string;
+  intro: string;
+  types: readonly PostType[];
+  drops?: 'meme' | 'video';
+}
+
+const { title, windowTitle, description, heading, intro, types, drops } = Astro.props;
+const posts = (await getPublishedPosts()).filter((post) => types.includes(post.data.type));
+const dropItems = drops
+  ? (await getDrops()).filter((drop) => drop.kind === drops && !isThinDrop(drop)).slice(0, 40)
+  : [];
+---
+
+<WindowPage title={title} windowTitle={windowTitle} description={description} searchable>
+  <h1>{heading}</h1>
+  <p>{intro}</p>
+
+  {posts.length > 0 && (
+    <>
+      <h2>Posts</h2>
+      <ul class="ig-filelist">
+        {posts.map((post) => (
+          <li>
+            <a href={`/posts/${post.id}/`}>
+              <span class="ig-filelist__title">{post.data.title}</span>
+              <span class="ig-filelist__meta">
+                {POST_TYPE_LABELS[post.data.type]} · {formatDate(post.data.date)}
+              </span>
+              <span class="ig-filelist__summary">{post.data.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {dropItems.length > 0 && (
+    <>
+      <h2>Drops</h2>
+      <ul class="ig-filelist">
+        {dropItems.map((drop) => (
+          <li>
+            <a href={dropHref(drop)}>
+              <span class="ig-filelist__title">{dropHeadline(drop)}</span>
+              <span class="ig-filelist__meta">
+                {dropKindLabel(drop)} · {formatDay(drop.day)}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {posts.length === 0 && dropItems.length === 0 && <p>Nothing here yet. Check back tomorrow.</p>}
+</WindowPage>

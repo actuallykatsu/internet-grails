@@ -4,7 +4,7 @@ title: IShowSpeed is back in China, speaking Mandarin
 summary: A 13-country Asian tour started in Shanghai on December 7. BALUN opened a Douyin store the same week.
 date: 2026-12-09T21:30:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: South China Morning Post, December 8, 2026

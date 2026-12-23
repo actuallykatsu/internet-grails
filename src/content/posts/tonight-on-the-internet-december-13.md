@@ -4,7 +4,7 @@ title: 'Tonight on the Internet: December 13'
 summary: The nightly recap. Six from Sunday, buddy-list style.
 date: 2026-12-14T02:45:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends, creators]
 credits:
   - name: Dexerto, Joe Pring, Fortnite criticizes Ali-A over a misleading Infinite Pirate Token video, December 13, 2026

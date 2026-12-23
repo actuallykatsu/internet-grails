@@ -4,7 +4,7 @@ title: WrestlingBios says WWE strikes could end his channel
 summary: The wrestling history YouTuber says strikes are landing over as little as three seconds of old WCW footage.
 date: 2026-12-03T22:31:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [creators, news]
 credits:
   - name: Dexerto, December 3, 2026

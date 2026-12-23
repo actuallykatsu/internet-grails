@@ -4,7 +4,7 @@ title: 'Tonight on the Internet: December 14'
 summary: The nightly recap. Six from Monday, buddy-list style.
 date: 2026-12-15T02:45:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends, creators]
 credits:
   - name: Dexerto, Cande Maldonado, YouTube sued over claims creators get less than half of Super Chat money, December 14, 2026

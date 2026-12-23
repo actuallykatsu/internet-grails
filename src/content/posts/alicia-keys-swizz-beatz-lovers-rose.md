@@ -4,7 +4,7 @@ title: Alicia Keys and Swizz Beatz announce a joint album, Lovers Rose
 summary: The married pair's first album together comes out February 5, 2027, nine days before Keys opens the Super Bowl.
 date: 2026-12-03T10:20:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [music, news]
 credits:
   - name: Variety, December 2, 2026

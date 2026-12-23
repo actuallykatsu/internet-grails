@@ -4,7 +4,7 @@ title: Warren Buffett has died at 96
 summary: Berkshire Hathaway said its Chairman Emeritus died peacefully on December 1. No cause was given.
 date: 2026-12-01T23:59:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [news]
 credits:
   - name: Berkshire Hathaway announcement, December 1, 2026

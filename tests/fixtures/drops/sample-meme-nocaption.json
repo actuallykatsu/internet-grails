@@ -1,0 +1,23 @@
+{
+  "url": "https://x.com/internetgrails",
+  "addedAt": "2026-11-22T18:00:00Z",
+  "post": {
+    "text": "",
+    "createdAt": "2026-11-22T17:55:00Z",
+    "author": {
+      "name": "Internet Grails",
+      "handle": "@internetgrails",
+      "avatar": "/samples/avatar.svg"
+    },
+    "likes": 12,
+    "media": [
+      {
+        "type": "photo",
+        "url": "/samples/meme-4.svg",
+        "w": 400,
+        "h": 400,
+        "alt": "Placeholder meme with no caption"
+      }
+    ]
+  }
+}

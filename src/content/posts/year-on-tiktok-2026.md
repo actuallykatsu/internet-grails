@@ -4,7 +4,7 @@ title: TikTok wrapped 2026, and the most-liked video is a rocket seen from a pla
 summary: Artemis II from a passenger seat beat everything in the US. Ariana Grande has the song of the year, CORTIS the artist, and 2016 the vibe.
 date: 2026-12-04T17:30:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [tiktok, news]
 credits:
   - name: 'TikTok Newsroom, "The Year on TikTok 2026: The Moments We Already Miss", December 2026'

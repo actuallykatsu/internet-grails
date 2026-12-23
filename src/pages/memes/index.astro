@@ -1,0 +1,16 @@
+---
+import TopicHub from '../../components/TopicHub.astro';
+import { TOPIC_HUBS } from '../../lib/seo';
+
+const hub = TOPIC_HUBS[2];
+---
+
+<TopicHub
+  title={hub.title}
+  windowTitle="Memes - Internet Grails"
+  description={hub.description}
+  heading="Memes"
+  intro="Credited meme drops and galleries. Each drop links to its own page."
+  types={['meme-gallery']}
+  drops="meme"
+/>

@@ -4,7 +4,7 @@ title: 'Tonight on the Internet: December 15'
 summary: The nightly recap. Five from Tuesday, buddy-list style.
 date: 2026-12-16T02:45:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [trends, creators]
 credits:
   - name: Dexerto, Zackerie Fairfax, Ethan Klein says he wasted "so much money" on lawsuits, December 15, 2026

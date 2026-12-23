@@ -4,7 +4,7 @@ title: YouTube went back to its 2005 font
 summary: A thinner, condensed face called YouTube Marquee is replacing YouTube Sans on video titles and channel banners. Desktop has it first.
 date: 2026-12-10T22:20:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [youtube, platforms, news]
 credits:
   - name: 9to5Google, Damien Wilde, December 10, 2026

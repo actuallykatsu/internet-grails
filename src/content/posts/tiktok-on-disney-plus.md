@@ -4,7 +4,7 @@ title: TikToks are moving into Disney+, starting with Avengers edits
 summary: TikTok on Disney+ launches this week. Curated fan videos will show up in the app's Verts feed, starting with Avengers Doomsday content.
 date: 2026-12-15T17:25:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [tiktok, news]
 credits:
   - name: The Walt Disney Company, TikTok on Disney+ Launches With Creator Content Inspired by Marvel Studios' 'Avengers Doomsday', December 14, 2026

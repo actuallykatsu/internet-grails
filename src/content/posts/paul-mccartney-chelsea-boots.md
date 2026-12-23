@@ -4,7 +4,7 @@ title: Paul McCartney put out a Chelsea Boots video
 summary: The clip is on a new special edition of The Boys of Dungeon Lane, which adds four unreleased songs, including a flipped duet with Ringo Starr.
 date: 2026-12-09T16:10:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [music, news]
 credits:
   - name: Rolling Stone, Kory Grow, December 9, 2026

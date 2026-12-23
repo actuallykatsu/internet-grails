@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Trend Check: December 10'
 summary: Six from the last day or so, buddy-list style.
 date: 2026-12-10T14:15:00.000Z
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: Kai Cenat on X, December 9, 2026

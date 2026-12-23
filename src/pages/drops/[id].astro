@@ -9,6 +9,7 @@ import {
   dropHeadline,
   dropKindLabel,
   formatDay,
+  isThinDrop,
   type Drop,
 } from '../../lib/drop';
 import { SITE } from '../../lib/site';
@@ -29,6 +30,7 @@ const by = drop.post ? ` by ${drop.post.author.handle}` : '';
 const description = drop.post?.text
   ? dropHeadline(drop, 200)
   : `A ${kind.toLowerCase()}${by} on ${SITE.name}, dropped ${formatDay(drop.day)}.`;
+const thin = isThinDrop(drop);
 ---
 
 <WindowPage
@@ -36,6 +38,8 @@ const description = drop.post?.text
   windowTitle={`${kind} - ${drop.day}`}
   description={description}
   backHref="/"
+  index={!thin}
+  follow={thin}
 >
   <header class="ig-drop__head">
     <p class="ig-drop__kicker">

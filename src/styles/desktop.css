@@ -199,6 +199,9 @@
   color: var(--ig-ink);
   flex: 0 0 auto;
 }
+.ig-legal a {
+  color: inherit;
+}
 
 .ig-taskbar__main {
   display: flex;

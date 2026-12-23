@@ -4,7 +4,7 @@ title: The Flaming Lips released Every Teardrop Cried
 summary: The new single is from The Teardrop Throbs, out January 22 on Third Man. It is their first album without Steven Drozd since 1992.
 date: 2026-12-09T16:20:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [music, news]
 credits:
   - name: Stereogum, Chris DeVille, December 9, 2026

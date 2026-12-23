@@ -4,7 +4,7 @@ title: Don Toliver's NITROUS is out, with SZA, Usher, Ye and FKA twigs
 summary: His sixth album landed Friday. He played SNL on December 5 and a free Forum show on December 6. Porsche built the packaging.
 date: 2026-12-07T15:30:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [music, news]
 credits:
   - name: Pitchfork, December 7, 2026

@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Trend Check: December 1'
 summary: Seven real ones from the last two days, sorted like a buddy list.
 date: 2026-12-01
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: TechCrunch on YouTube Recap, December 1, 2026

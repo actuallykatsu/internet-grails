@@ -4,7 +4,7 @@ title: Choosin' Texas is still No. 1, now for 30 weeks
 summary: Ella Langley holds off the Christmas songs, passes Drake's single-year record, and sits at 51 weeks on top of Hot Country Songs.
 date: 2026-12-03T10:21:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [music, news]
 credits:
   - name: Billboard, November 30, 2026

@@ -132,7 +132,13 @@ function AboutBody() {
         never left 1999.
       </p>
       <p>
+        Founded by <a href="/authors/zachary-adams/">Zachary Adams</a>.{' '}
         <a href="/about/">Read the full About page →</a>
+      </p>
+      <p>
+        <a href="/editorial/">Editorial standards</a>
+        {' · '}
+        <a href="/press/">Press</a>
       </p>
       <p>
         {POLICIES.pages.map(({ href, label }, i) => (

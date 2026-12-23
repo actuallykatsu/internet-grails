@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Trend Check: December 13'
 summary: Six for your Sunday morning, buddy-list style.
 date: 2026-12-13T14:30:00.000Z
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: Fast Company, What is the 'about to lose my tempura' meme?, December 10, 2026

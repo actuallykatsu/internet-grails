@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Trend Check: November 30'
 summary: Seven real ones from the last week of November, sorted like a buddy list.
 date: 2026-11-30
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: TikTok trends, week of November 24 (TikAccs, updated November 29)

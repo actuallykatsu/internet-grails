@@ -4,7 +4,7 @@ title: MrBeast is building a whole channel universe now
 summary: 'Beast Industries launched WatchTime Studios. Its first channel, Tastebuds, is a cooking challenge show, and the CEO is comparing MrBeast to Mickey Mouse.'
 date: 2026-12-14T22:10:00.000Z
 breaking: true
-author: staff
+author: zachary-adams
 tags: [creators, news]
 credits:
   - name: Variety, Cynthia Littleton, MrBeast's WatchTime Studios Launches Tastebuds Channel as It Builds Original Content Portfolio, December 2026

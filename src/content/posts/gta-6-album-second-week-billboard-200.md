@@ -4,7 +4,7 @@ title: GTA VI's album spends a second week at No. 1
 summary: The soundtrack held the Billboard 200 for the chart dated December 12, with 109,000 units. Holiday albums took half the top 10.
 date: 2026-12-07T15:10:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [music, news]
 credits:
   - name: Billboard, Keith Caulfield, December 6, 2026

@@ -3,7 +3,7 @@ type: trend-roundup
 title: 'Trend Check: December 2'
 summary: Six from the last 48 hours, buddy-list style.
 date: 2026-12-02T14:15:00.000Z
-author: staff
+author: zachary-adams
 tags: [trends]
 credits:
   - name: Know Your Meme, November 2026 Meme of the Month, December 1, 2026

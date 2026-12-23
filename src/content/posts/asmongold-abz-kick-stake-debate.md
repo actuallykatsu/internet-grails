@@ -4,7 +4,7 @@ title: Asmongold and ABZ disagree on Kick and Stake
 summary: 'Asmongold says Kick needs Stake as a loss leader. Former Kick employee ABZ says that mixes up Stake.us with Stake.com, and that Kick is not going anywhere.'
 date: 2026-12-13T22:21:00.000Z
 breaking: false
-author: staff
+author: zachary-adams
 tags: [streamers, news]
 credits:
   - name: 'Times of India, "Kick is not going anywhere": ABZ rejects Asmongold''s claim that platform needs Stake to survive, December 12, 2026'

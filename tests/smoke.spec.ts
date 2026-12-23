@@ -240,7 +240,7 @@ test('christmas carols play faintly and can be paused or turned down', async ({
 
 test('pages share one branded card', async ({ page, request }) => {
   const card = 'https://internetgrails.com/og.png';
-  for (const url of ['/', '/about/', '/today/', '/posts/trend-check-november-30/']) {
+  for (const url of ['/', '/about/', '/today/']) {
     await page.goto(url);
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
       'content',
@@ -249,6 +249,10 @@ test('pages share one branded card', async ({ page, request }) => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', card);
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', card);
   }
+  await page.goto('/posts/trend-check-november-30/');
+  const postCard = 'https://internetgrails.com/og/posts/trend-check-november-30.png';
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', postCard);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', postCard);
   const res = await request.get('/og.png');
   expect(res.ok()).toBe(true);
   expect(res.headers()['content-type']).toContain('image/png');
@@ -449,7 +453,7 @@ test('policy pages are linked from About and link to each other', async ({ page 
     await expect(nav.getByRole('link')).toHaveCount(policies.length - 1);
   }
   await page.goto('/contact/');
-  await expect(page.getByRole('link', { name: 'privacy policy' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'privacy policy', exact: true })).toHaveAttribute(
     'href',
     '/privacy/',
   );
@@ -458,7 +462,10 @@ test('policy pages are linked from About and link to each other', async ({ page 
 test('the live site is indexable at internetgrails.com', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('Internet Grails | Internet Culture News, Memes, Music & Trends');
-  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'max-image-preview:large',
+  );
   await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute(
     'content',
     'H34kNyLt7HNUwqfoQy127rWcBVLDzlxCeEO6A3UUO1Q',
@@ -552,7 +559,13 @@ test('icons, robots and the sitemap are crawlable', async ({ request }) => {
   expect(xml).toContain('/drops/sample-meme-1/');
   expect(xml).toContain('/about/');
   expect(xml).toContain('/today/');
+  expect(xml).toContain('/news/');
+  expect(xml).toContain('/press/');
+  expect(xml).toContain('<lastmod>');
   expect(xml).not.toContain('/mod/');
+  expect(xml).not.toContain('/drops/20/');
+  const sitemapXml = await request.get('/sitemap.xml');
+  expect(sitemapXml.ok()).toBe(true);
 
   const news = await (await request.get('/posts/twitch-ceo-dan-clancy-steps-down/')).text();
   expect(news).toContain('content="H34kNyLt7HNUwqfoQy127rWcBVLDzlxCeEO6A3UUO1Q"');
@@ -600,12 +613,22 @@ test('a trend roundup renders its buddy list', async ({ page }) => {
     'https://internetgrails.com/posts/trend-check-november-30/',
   );
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
-  const article = blocks.map((text) => JSON.parse(text)).find((b) => b['@type'] === 'Article');
+  const article = blocks.map((text) => JSON.parse(text)).find((b) => b['@type'] === 'NewsArticle');
   expect(article).toMatchObject({
     headline: 'Trend Check: November 30',
     datePublished: '2026-11-30T00:00:00.000Z',
+    dateModified: '2026-11-30T00:00:00.000Z',
     image: 'https://internetgrails.com/og/posts/trend-check-november-30.png',
-    publisher: { '@id': 'https://internetgrails.com/#organization' },
+    author: {
+      '@type': 'Person',
+      name: 'Zachary Adams',
+      url: 'https://internetgrails.com/authors/zachary-adams/',
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': 'https://internetgrails.com/#organization',
+      name: 'Internet Grails LLC',
+    },
   });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trend Check: November 30');
   await expect(page.getByText('Flower in a Hurricane')).toBeVisible();
@@ -690,6 +713,9 @@ test('RSS feed lists published posts', async ({ request }) => {
   const xml = await res.text();
   expect(xml).toContain('<title>Internet Grails</title>');
   expect(xml).toContain('/posts/christmas-music-is-allowed/');
+  expect(xml).toContain('<enclosure ');
+  expect(xml).toContain('<media:content ');
+  expect(xml).toContain('/og/posts/christmas-music-is-allowed.png');
 });
 
 // D34: every drop has its own page to share; its card links there and copies the link.
@@ -1057,6 +1083,8 @@ test('drops feed lists drops, newest first, linking to their day', async ({ requ
   expect(titles[1]).toBe('Sample meme drop: one image.');
   expect(xml).toContain('/drops/sample-meme-1/</link>');
   expect(xml).not.toContain('/posts/christmas-music-is-allowed/');
+  expect(xml).toContain('<enclosure ');
+  expect(xml).toContain('<media:content ');
   const rssXml = await (await request.get('/rss.xml')).text();
   expect(rssXml).not.toContain('#drop-');
 });
