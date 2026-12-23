@@ -49,7 +49,8 @@ The player plays two public-domain tracks in `public/audio/` (recompressed to 96
 | Cyber Haze (from Faded Memory) | Joseph Sacco | CC0 1.0 | https://archive.org/details/faded-memory-joseph-sacco |
 - `src/components/icons/pixelIcons.ts`: the pixel icons, one text grid per icon (D16).
 - `src/components/Logo.astro`: the logo (`full` wordmark or compact `mark`). Its paths come from `nostalgia_logo_v1.png`; after changing the artwork, run `node scripts/trace-logo.mjs` (and update `SPARKLE_HINTS` / `FOREGROUND_HINTS` there if sparkles or the pieces in front of the globe move). The spinning globe lives in `src/components/logo/globe.ts`; set `LOGO_VARIANT = 'classic'` in `src/lib/site.ts` to go back to the flat logo.
-- `src/lib/holiday.ts`: the seasonal snow theme (falling snow, taskbar lights, window snow caps, a hat on the desktop wordmark). Set `enabled` to `false` to turn it off. It also turns itself off after January 6, 2027 (Eastern Time), including on a copy of the site that was built earlier.
+- `src/lib/holiday.ts`: the seasonal snow theme (falling snow, taskbar lights, window snow caps). Set `enabled` to `false` to turn it off. It also turns itself off after January 6, 2027 (Eastern Time), including on a copy of the site that was built earlier.
+- `src/lib/nye.ts` and `src/components/desktop/NewYearCountdown.tsx`: the New Year's 2027 countdown on the desktop. Hidden until December 26, 2026 at midnight Eastern, counts down to January 1, 2027 midnight Eastern, shows Happy New Year 2027 through January 1, then hides. Add `?now=` with an ISO timestamp to preview a moment (the clock then ticks forward from that instant).
 
 ## Supabase ("Grail it" likes and comments)
 

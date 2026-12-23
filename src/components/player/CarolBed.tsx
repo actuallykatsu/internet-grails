@@ -21,8 +21,6 @@ import { playerStore } from '../../lib/player';
 function otherAudible(self: HTMLAudioElement) {
   for (const node of document.querySelectorAll('audio, video')) {
     if (node === self || !(node instanceof HTMLMediaElement)) continue;
-    // The Santa greeting ducks this bed instead of taking it over.
-    if (node.dataset.igAudio === 'santa') continue;
     if (!node.paused && !node.muted && node.volume > 0) return true;
   }
   return false;
@@ -79,7 +77,7 @@ export default function CarolBed() {
     el.loop = true;
     el.muted = false;
     el.volume = carolLevel(player.muted);
-  }, [player.muted, ui.volume, ui.duck]);
+  }, [player.muted, ui.volume]);
 
   useEffect(() => {
     const node = audio.current;
@@ -133,7 +131,6 @@ export default function CarolBed() {
     const onOther = (e: Event) => {
       const target = e.target;
       if (!(target instanceof HTMLMediaElement) || target === audio.current) return;
-      if (target.dataset.igAudio === 'santa') return;
       if (e.type === 'play') {
         if (!target.paused && !target.muted && target.volume > 0) pause();
         return;
