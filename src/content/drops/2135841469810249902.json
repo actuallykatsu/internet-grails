@@ -1,0 +1,23 @@
+{
+  "url": "https://x.com/i/status/2135841469810249902",
+  "addedAt": "2026-12-23T21:24:30.000Z",
+  "post": {
+    "text": "Buzz farts",
+    "createdAt": "2026-12-23T20:54:23.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 4,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135841453343404032/vid/avc1/480x270/2NP4TnuGkX7QHSXF.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135841453343404032/img/-sGO4O8d0Evv6Ki5.jpg",
+        "w": 480,
+        "h": 270
+      }
+    ]
+  }
+}
