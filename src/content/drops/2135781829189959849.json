@@ -1,0 +1,23 @@
+{
+  "url": "https://x.com/i/status/2135781829189959849",
+  "addedAt": "2026-12-23T17:20:42.474Z",
+  "post": {
+    "text": "Bro came out of nowhere 😭✌️",
+    "createdAt": "2026-12-23T16:57:23.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 1,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135780904920367104/vid/avc1/1080x1920/TdUswihb8ZcebHVE.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135780904920367104/img/0FbYZgnYpQcf_SQU.jpg",
+        "w": 1080,
+        "h": 1920
+      }
+    ]
+  }
+}
