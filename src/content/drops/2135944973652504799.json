@@ -1,0 +1,23 @@
+{
+  "url": "https://x.com/i/status/2135944973652504799",
+  "addedAt": "2026-12-24T03:52:08.000Z",
+  "post": {
+    "text": "He couldn’t help him 😔🥀🙏",
+    "createdAt": "2026-12-24T03:45:40.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 4,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135944950218887168/vid/avc1/716x954/GEXwu29wzUjABbeb.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135944950218887168/img/XoseqUiqQU4tHq0o.jpg",
+        "w": 716,
+        "h": 954
+      }
+    ]
+  }
+}
