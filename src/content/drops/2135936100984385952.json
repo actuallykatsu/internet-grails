@@ -1,0 +1,23 @@
+{
+  "url": "https://x.com/i/status/2135936100984385952",
+  "addedAt": "2026-12-24T03:23:46.000Z",
+  "post": {
+    "text": "bro really said that's MY chair now 😭 what are you even supposed to do here",
+    "createdAt": "2026-12-24T03:10:24.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 3,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135936029215395840/vid/avc1/1080x1920/gyNkqQlQUi9JHBtG.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135936029215395840/img/cQiUzzuHJVZtNHJ7.jpg",
+        "w": 1080,
+        "h": 1920
+      }
+    ]
+  }
+}
