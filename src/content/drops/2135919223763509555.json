@@ -1,0 +1,23 @@
+{
+  "url": "https://x.com/i/status/2135919223763509555",
+  "addedAt": "2026-12-24T02:16:42.000Z",
+  "post": {
+    "text": "how it feels to go christmas shopping last minute",
+    "createdAt": "2026-12-24T02:03:21.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 4,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2135919207095148544/vid/avc1/462x674/XjsDho3uAb1XS6qo.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2135919207095148544/img/Bj-SsCxkxSFOnGqU.jpg",
+        "w": 462,
+        "h": 674
+      }
+    ]
+  }
+}

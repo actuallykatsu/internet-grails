@@ -1,0 +1,22 @@
+{
+  "url": "https://x.com/i/status/2135919907481284830",
+  "addedAt": "2026-12-24T02:16:42.000Z",
+  "post": {
+    "text": "Drop a like to see if your account got the new Christmas reindeer animation yet 🦌❤️",
+    "createdAt": "2026-12-24T02:06:04.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 2,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HaRP1dkXsAAFRrC.jpg",
+        "w": 2048,
+        "h": 1152
+      }
+    ]
+  }
+}
