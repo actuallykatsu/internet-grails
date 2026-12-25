@@ -1,0 +1,23 @@
+{
+  "url": "https://x.com/i/status/2136590797185433838",
+  "addedAt": "2026-12-25T22:46:57.000Z",
+  "post": {
+    "text": "$150 boot turned into $2k in damages 😬 Would you have just paid the $150?",
+    "createdAt": "2026-12-25T22:31:56.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 1,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2136590771553710080/vid/avc1/720x1280/0vfr9mp6f2cdcGAk.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2136590771553710080/img/D3075jcnDaGyqfX1.jpg",
+        "w": 720,
+        "h": 1280
+      }
+    ]
+  }
+}
