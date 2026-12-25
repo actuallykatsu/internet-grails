@@ -1,7 +1,110 @@
 /*
- * New Year's 2027 countdown. A small chrome widget on the desktop, independent
- * of the snow theme. Clicks pass through so it never covers an icon.
+ * New Year's 2027 countdown and desktop decorations. Independent of the snow
+ * theme. Clicks pass through so they never cover an icon.
  */
+
+.ig-nye-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.ig-nye-fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  opacity: 0.58;
+  pointer-events: none;
+}
+
+.ig-nye-balloons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ig-nye-balloon {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 0 rgb(0 0 0 / 0.28));
+  animation: ig-nye-bob 7.4s ease-in-out infinite;
+}
+
+.ig-nye-balloon--gold {
+  color: #e6b325;
+}
+
+.ig-nye-balloon--silver {
+  color: #d5dbe3;
+}
+
+.ig-nye-balloon--champagne {
+  color: #ead7a4;
+}
+
+.ig-nye-balloon--pink {
+  color: #ff3ea5;
+}
+
+.ig-nye-balloon--cyan {
+  color: #33e1ff;
+}
+
+.ig-nye-spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  background:
+    linear-gradient(#f2d56b, #f2d56b) 3px 0 / 2px 8px no-repeat,
+    linear-gradient(#f2d56b, #f2d56b) 0 3px / 8px 2px no-repeat;
+  opacity: 0.7;
+  animation: ig-nye-twinkle 2.8s ease-in-out infinite;
+}
+
+.ig-nye-spark--a {
+  top: 22px;
+  right: 252px;
+}
+
+.ig-nye-spark--b {
+  top: 78px;
+  right: 28px;
+  animation-delay: 0.9s;
+}
+
+.ig-nye-spark--c {
+  top: 48%;
+  right: 18%;
+  animation-delay: 1.6s;
+}
+
+@keyframes ig-nye-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(4px, -10px, 0);
+  }
+}
+
+@keyframes ig-nye-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
 
 .ig-nye {
   position: absolute;
@@ -18,14 +121,15 @@
   user-select: none;
   box-shadow:
     var(--ig-bevel-out),
-    3px 4px 14px rgb(0 0 0 / 0.28);
+    3px 4px 14px rgb(0 0 0 / 0.28),
+    0 0 0 1px rgb(230 179 37 / 0.45);
 }
 
 .ig-nye__title {
   margin: 0;
   padding: 3px 8px 4px;
-  background: linear-gradient(90deg, var(--ig-title-active-a), var(--ig-title-active-b));
-  color: #fff;
+  background: linear-gradient(90deg, #6a4a08, #c9a227 55%, #f2d56b);
+  color: #1a1406;
   font-size: 18px;
   letter-spacing: 0.02em;
 }
@@ -72,7 +176,8 @@
 }
 
 .ig-nye[data-kind='celebrate'] .ig-nye__title {
-  background: linear-gradient(90deg, #7a1048, var(--ig-accent));
+  background: linear-gradient(90deg, #7a1048, #c9a227 70%, var(--ig-accent));
+  color: #fff;
 }
 
 @media (max-width: 700px) {
@@ -85,10 +190,63 @@
   .ig-nye__num {
     font-size: 26px;
   }
+
+  .ig-nye-balloon--cyan,
+  .ig-nye-balloon--pink,
+  .ig-nye-spark--c {
+    display: none;
+  }
+
+  .ig-nye-balloon--gold {
+    left: auto !important;
+    right: 6px;
+    top: 92px !important;
+    width: 28px !important;
+    height: 48px !important;
+  }
+
+  .ig-nye-balloon--silver {
+    left: 4px !important;
+    top: 46% !important;
+    width: 26px !important;
+    height: 44px !important;
+  }
+
+  .ig-nye-balloon--champagne {
+    left: auto !important;
+    right: 8px;
+    top: auto !important;
+    bottom: calc(var(--ig-taskbar-h) + 72px);
+    width: 24px !important;
+    height: 42px !important;
+  }
+
+  .ig-nye-spark--a {
+    top: 86px;
+    right: 40px;
+  }
+
+  .ig-nye-spark--b {
+    top: auto;
+    bottom: calc(var(--ig-taskbar-h) + 88px);
+    right: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-nye-fireworks {
+    display: none;
+  }
+
+  .ig-nye-balloon,
+  .ig-nye-spark {
+    animation: none;
+  }
 }
 
 @media print {
-  .ig-nye {
+  .ig-nye,
+  .ig-nye-decor {
     display: none !important;
   }
 }

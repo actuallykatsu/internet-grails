@@ -2,6 +2,7 @@ import { useCallback, useState, type ReactNode } from 'react';
 import Window from './Window';
 import PixelIcon from '../icons/PixelIcon';
 import NewYearCountdown from './NewYearCountdown';
+import NewYearDecor from './NewYearDecor';
 import Taskbar, { PLAYER_START_ITEM, type StartItem } from './Taskbar';
 import { openPlayer } from '../../lib/player';
 import { useWindowManager, type WinSpec } from './useWindowManager';
@@ -191,6 +192,7 @@ export default function Desktop({ posts, drops = [], children }: Props) {
 
   return (
     <div className="ig-desktop">
+      <NewYearDecor />
       <div className="ig-desktop__wordmark" aria-hidden="true">
         {children}
       </div>

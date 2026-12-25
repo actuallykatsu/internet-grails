@@ -1,16 +1,16 @@
 /**
  * New Year's 2027 countdown.
  *
- * Visible from December 26, 2026 00:00 America/New_York until January 2, 2027
+ * Visible from December 25, 2026 00:00 America/New_York until January 2, 2027
  * 00:00 in that zone. Counts down to January 1, 2027 00:00 Eastern, then shows
  * a Happy New Year state for the rest of January 1.
  *
  * `?now=` (ISO-8601) freezes the start instant and then ticks forward with
- * real elapsed time, so Playwright can open the widget before December 26.
+ * real elapsed time, so Playwright can open the widget before December 25.
  */
 export const NYE = {
   timeZone: 'America/New_York',
-  starts: '2026-12-26T00:00:00',
+  starts: '2026-12-25T00:00:00',
   midnight: '2027-01-01T00:00:00',
   hides: '2027-01-02T00:00:00',
 } as const;
@@ -104,9 +104,14 @@ export function nyeState(now: Date = new Date()): NyeState {
   return { kind: 'countdown', remaining: splitRemaining(MIDNIGHT_MS - t) };
 }
 
+/** True while the countdown, celebration, fireworks, and balloons should show. */
+export function nyeDecorActive(now: Date = new Date()): boolean {
+  return nyeState(now).kind !== 'hidden';
+}
+
 /**
  * Clock used by the widget. Honors `?now=` so tests (and a preview) can open
- * the countdown before December 26 without waiting.
+ * the countdown before December 25 without waiting.
  */
 export function nyeNow(): Date {
   if (typeof window === 'undefined') return new Date();
