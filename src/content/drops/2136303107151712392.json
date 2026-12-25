@@ -1,0 +1,22 @@
+{
+  "url": "https://x.com/i/status/2136303107151712392",
+  "addedAt": "2026-12-25T03:53:57.000Z",
+  "post": {
+    "text": "merry frickin christmas 🎅🏼",
+    "createdAt": "2026-12-25T03:28:45.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 3,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HaWsWqwX0AACwi2.jpg",
+        "w": 1080,
+        "h": 1076
+      }
+    ]
+  }
+}
