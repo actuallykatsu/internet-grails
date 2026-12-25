@@ -201,6 +201,7 @@ export default function Desktop({ posts, drops = [], children }: Props) {
           Follow {SITE.x.handle} on X
         </a>
       </p>
+      <NewYearCountdown />
       <ul className="ig-icons" aria-label="Desktop">
         {ICONS.map((icon) => (
           <li key={icon.id}>
@@ -261,7 +262,6 @@ export default function Desktop({ posts, drops = [], children }: Props) {
         </Window>
       ))}
 
-      <NewYearCountdown />
       <Taskbar
         ticker={tickerItems(posts, drops)}
         startItems={START_ITEMS}

@@ -311,6 +311,46 @@ test('new year countdown renders and ticks from December 25, 2026 Eastern', asyn
   await expect(countdown).toHaveCSS('pointer-events', 'none');
 });
 
+test('new year countdown stays above the fold on a phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone layout only');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?now=2026-12-25T17:00:00.000Z');
+  await hydrated(page);
+  const countdown = page.locator('.ig-nye');
+  await expect(countdown).toBeVisible();
+  await expect(countdown).toHaveCSS('position', 'relative');
+  await expect(countdown).toHaveCSS('z-index', '3');
+
+  const box = await countdown.boundingBox();
+  const follow = await page.locator('.ig-landing-follow .ig-follow').boundingBox();
+  const memes = await page.getByRole('button', { name: 'Memes' }).boundingBox();
+  const taskbar = await page.locator('.ig-taskbar').boundingBox();
+  expect(box).toBeTruthy();
+  expect(follow).toBeTruthy();
+  expect(memes).toBeTruthy();
+  expect(taskbar).toBeTruthy();
+  expect(box!.y).toBeGreaterThan(follow!.y + follow!.height - 1);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(memes!.y + 1);
+  expect(box!.y).toBeGreaterThanOrEqual(0);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(844);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(taskbar!.y + 1);
+
+  const coveredByIcon = await countdown.evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    const top = document.elementFromPoint(rect.x + rect.width / 2, rect.y + 8);
+    return Boolean(top?.closest('.ig-icon, .ig-taskbar, .ig-phone-status'));
+  });
+  expect(coveredByIcon).toBe(false);
+
+  const icon = page.getByRole('button', { name: 'Memes' });
+  const hitsIcon = await icon.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    return el.contains(top);
+  });
+  expect(hitsIcon).toBe(true);
+});
+
 test('new year fireworks and balloons decorate the desktop without blocking clicks', async ({
   page,
 }) => {
