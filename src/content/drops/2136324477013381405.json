@@ -1,0 +1,23 @@
+{
+  "url": "https://x.com/i/status/2136324477013381405",
+  "addedAt": "2026-12-25T14:26:56.000Z",
+  "post": {
+    "text": "Bro was traumatized by 2 Santas 😭🎅🏻",
+    "createdAt": "2026-12-25T04:53:40.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 66,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2136324437364371456/vid/avc1/720x920/oFiCInEWNyMWS9lr.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2136324437364371456/img/Xsa8f6ksY7s4rikf.jpg",
+        "w": 720,
+        "h": 920
+      }
+    ]
+  }
+}
