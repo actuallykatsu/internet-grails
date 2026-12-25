@@ -182,13 +182,19 @@
 
 @media (max-width: 700px) {
   .ig-nye {
-    position: static;
+    position: relative;
+    z-index: 3;
     width: min(280px, calc(100% - 24px));
-    margin: 0 auto 12px;
+    margin: 0 auto 8px;
   }
 
   .ig-nye__num {
-    font-size: 26px;
+    font-size: 24px;
+  }
+
+  .ig-nye__face {
+    margin: 4px 4px 3px;
+    padding: 6px 4px 5px;
   }
 
   .ig-nye-balloon--cyan,
@@ -200,7 +206,7 @@
   .ig-nye-balloon--gold {
     left: auto !important;
     right: 6px;
-    top: 92px !important;
+    top: 48px !important;
     width: 28px !important;
     height: 48px !important;
   }

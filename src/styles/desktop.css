@@ -786,7 +786,7 @@ html[data-holiday='on'] .ig-carol {
     transform: none;
     display: flex;
     justify-content: center;
-    margin: 0 12px 10px;
+    margin: 0 12px 8px;
   }
 
   /* Home screen: logo on top, three-column app grid. */
@@ -797,7 +797,7 @@ html[data-holiday='on'] .ig-carol {
   .ig-desktop__wordmark {
     position: static;
     width: min(80vw, 330px);
-    margin: 16px auto 6px;
+    margin: 10px auto 4px;
   }
   .ig-icons {
     grid-auto-flow: row;
