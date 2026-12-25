@@ -1,0 +1,23 @@
+{
+  "url": "https://x.com/i/status/2136286830295203934",
+  "addedAt": "2026-12-25T02:45:30.000Z",
+  "post": {
+    "text": "MERRY CHRISTMAS 🎅🏼🎄",
+    "createdAt": "2026-12-25T02:24:05.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 4,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2136286814935625728/vid/avc1/640x480/usGO2R6r-J0Hvh46.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2136286814935625728/img/wPJL2aBfWjmzF34w.jpg",
+        "w": 640,
+        "h": 480
+      }
+    ]
+  }
+}
