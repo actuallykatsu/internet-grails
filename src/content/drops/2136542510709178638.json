@@ -1,0 +1,23 @@
+{
+  "url": "https://x.com/i/status/2136542510709178638",
+  "addedAt": "2026-12-25T19:23:52.224Z",
+  "post": {
+    "text": "Why is Santa so mean 😭",
+    "createdAt": "2026-12-25T19:20:04.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 3,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2136542469655257088/vid/avc1/720x1280/Fq7B2LWEFAbb3xOO.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2136542469655257088/img/DgKF3fWOGl3U8Ecq.jpg",
+        "w": 720,
+        "h": 1280
+      }
+    ]
+  }
+}
