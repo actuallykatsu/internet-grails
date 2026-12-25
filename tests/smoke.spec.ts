@@ -923,7 +923,7 @@ test('ticker scrolls, pauses and links to a headline', async ({ page, browser })
   await hydrated(still);
   const stillTicker = still.getByRole('region', { name: 'Breaking news' });
   await expect(stillTicker.locator('.ig-ticker__still')).toHaveText(
-    "Jake Paul KO'd, KSI Face-Off & Hasan Piker Stream Hacked (Dec 24)",
+    "TheBurntPeanut ICE Edit, Togi's GoPro Bid & Fortnite LOTR (Dec 25)",
   );
   await expect(stillTicker.locator('.ig-ticker__track')).toHaveCount(0);
   await context.close();
@@ -1317,146 +1317,153 @@ test('ticker keeps the latest drops and adds headlines', async ({ page }) => {
   await hydrated(page);
   const ticker = page.getByRole('region', { name: 'Breaking news' });
   const links = ticker.locator('.ig-ticker__run:not([aria-hidden]) a');
-  await expect(links).toHaveCount(35);
+  await expect(links).toHaveCount(36);
   await expect(links.nth(0)).toHaveText(
-    "Jake Paul KO'd, KSI Face-Off & Hasan Piker Stream Hacked (Dec 24)",
+    "TheBurntPeanut ICE Edit, Togi's GoPro Bid & Fortnite LOTR (Dec 25)",
   );
   await expect(links.nth(0)).toHaveAttribute(
     'href',
-    '/posts/jake-paul-ksi-hasan-piker-hacked-december-24/',
+    '/posts/theburntpeanut-ice-edit-togi-gopro-fortnite-lotr-december-25/',
   );
   await expect(links.nth(1)).toHaveText(
-    "BenDaDonnn Retires His Mom, and Drake's Gift Wasn't a House",
+    "Jake Paul KO'd, KSI Face-Off & Hasan Piker Stream Hacked (Dec 24)",
   );
   await expect(links.nth(1)).toHaveAttribute(
     'href',
-    '/posts/bendadonnn-retires-mom-drake-range-rover/',
+    '/posts/jake-paul-ksi-hasan-piker-hacked-december-24/',
   );
   await expect(links.nth(2)).toHaveText(
-    'Angry Ginge Gives Away PS5s and iPhones on His Childhood Estate',
+    "BenDaDonnn Retires His Mom, and Drake's Gift Wasn't a House",
   );
   await expect(links.nth(2)).toHaveAttribute(
     'href',
-    '/posts/angry-ginge-christmas-giveaway-salford/',
+    '/posts/bendadonnn-retires-mom-drake-range-rover/',
   );
   await expect(links.nth(3)).toHaveText(
+    'Angry Ginge Gives Away PS5s and iPhones on His Childhood Estate',
+  );
+  await expect(links.nth(3)).toHaveAttribute(
+    'href',
+    '/posts/angry-ginge-christmas-giveaway-salford/',
+  );
+  await expect(links.nth(4)).toHaveText(
     "PewDiePie's Odysseus AI Could Be Hijacked by One News Headline",
   );
-  await expect(links.nth(3)).toHaveAttribute('href', '/posts/pewdiepie-odysseus-ai-security-flaw/');
-  await expect(links.nth(4)).toHaveText(
+  await expect(links.nth(4)).toHaveAttribute('href', '/posts/pewdiepie-odysseus-ai-security-flaw/');
+  await expect(links.nth(5)).toHaveText(
     "YouTube Collabs Will Show on Every Collaborator's Channel in 2027",
   );
-  await expect(links.nth(4)).toHaveAttribute('href', '/posts/youtube-collabs-channel-tabs-2027/');
-  await expect(links.nth(5)).toHaveText(
-    "Pekora's Coca-Cola Gift, Typical Gamer Baby & AMP's Party (Dec 24)",
-  );
-  await expect(links.nth(5)).toHaveAttribute(
-    'href',
-    '/posts/pekora-coca-cola-typical-gamer-amp-christmas-december-24/',
-  );
+  await expect(links.nth(5)).toHaveAttribute('href', '/posts/youtube-collabs-channel-tabs-2027/');
   await expect(links.nth(6)).toHaveText(
-    "Kai Cenat Silly String Prank, xQc's AI Game & Viral Memes (Dec 23)",
+    "Pekora's Coca-Cola Gift, Typical Gamer Baby & AMP's Party (Dec 24)",
   );
   await expect(links.nth(6)).toHaveAttribute(
     'href',
-    '/posts/kai-cenat-silly-string-xqc-ai-game-december-23/',
+    '/posts/pekora-coca-cola-typical-gamer-amp-christmas-december-24/',
   );
   await expect(links.nth(7)).toHaveText(
-    "Why Turabi Quit MrBeast's Beast Games Over a 'Turkey' Shirt",
+    "Kai Cenat Silly String Prank, xQc's AI Game & Viral Memes (Dec 23)",
   );
   await expect(links.nth(7)).toHaveAttribute(
     'href',
-    '/posts/turabi-quits-beast-games-turkey-shirt/',
+    '/posts/kai-cenat-silly-string-xqc-ai-game-december-23/',
   );
   await expect(links.nth(8)).toHaveText(
+    "Why Turabi Quit MrBeast's Beast Games Over a 'Turkey' Shirt",
+  );
+  await expect(links.nth(8)).toHaveAttribute(
+    'href',
+    '/posts/turabi-quits-beast-games-turkey-shirt/',
+  );
+  await expect(links.nth(9)).toHaveText(
     'Zoella Returns to YouTube: Zoe Sugg Explains Her Year-Long Hiatus',
   );
-  await expect(links.nth(8)).toHaveAttribute('href', '/posts/zoella-zoe-sugg-youtube-return/');
-  await expect(links.nth(9)).toHaveText(
+  await expect(links.nth(9)).toHaveAttribute('href', '/posts/zoella-zoe-sugg-youtube-return/');
+  await expect(links.nth(10)).toHaveText(
     "IShowSpeed and BTS Dance to 'Hooligan' Backstage in Singapore",
   );
-  await expect(links.nth(9)).toHaveAttribute('href', '/posts/ishowspeed-bts-hooligan-singapore/');
-  await expect(links.nth(10)).toHaveText("Vimm's Lair Hacked: ROM Downloads Swapped for Malware");
-  await expect(links.nth(10)).toHaveAttribute('href', '/posts/vimms-lair-hacked-rom-malware/');
-  await expect(links.nth(11)).toHaveText('Trend Check: December 23');
-  await expect(links.nth(11)).toHaveAttribute('href', '/posts/trend-check-december-23/');
-  await expect(links.nth(12)).toHaveText('Trend Check: December 17');
-  await expect(links.nth(12)).toHaveAttribute('href', '/posts/trend-check-december-17/');
-  await expect(links.nth(13)).toHaveText('Tonight on the Internet: December 16');
-  await expect(links.nth(13)).toHaveAttribute(
+  await expect(links.nth(10)).toHaveAttribute('href', '/posts/ishowspeed-bts-hooligan-singapore/');
+  await expect(links.nth(11)).toHaveText("Vimm's Lair Hacked: ROM Downloads Swapped for Malware");
+  await expect(links.nth(11)).toHaveAttribute('href', '/posts/vimms-lair-hacked-rom-malware/');
+  await expect(links.nth(12)).toHaveText('Trend Check: December 23');
+  await expect(links.nth(12)).toHaveAttribute('href', '/posts/trend-check-december-23/');
+  await expect(links.nth(13)).toHaveText('Trend Check: December 17');
+  await expect(links.nth(13)).toHaveAttribute('href', '/posts/trend-check-december-17/');
+  await expect(links.nth(14)).toHaveText('Tonight on the Internet: December 16');
+  await expect(links.nth(14)).toHaveAttribute(
     'href',
     '/posts/tonight-on-the-internet-december-16/',
   );
-  await expect(links.nth(14)).toHaveText('Tonight on the Internet: December 15');
-  await expect(links.nth(14)).toHaveAttribute(
+  await expect(links.nth(15)).toHaveText('Tonight on the Internet: December 15');
+  await expect(links.nth(15)).toHaveAttribute(
     'href',
     '/posts/tonight-on-the-internet-december-15/',
   );
-  await expect(links.nth(15)).toHaveText(
+  await expect(links.nth(16)).toHaveText(
     'Twitch Bonus Round makes every community Gift Sub 35% off',
   );
-  await expect(links.nth(15)).toHaveAttribute('href', '/posts/twitch-bonus-round-2026/');
-  await expect(links.nth(16)).toHaveText(
+  await expect(links.nth(16)).toHaveAttribute('href', '/posts/twitch-bonus-round-2026/');
+  await expect(links.nth(17)).toHaveText(
     'YouTube has to refund Premium subscribers in Poland for a 2023 price hike',
   );
-  await expect(links.nth(16)).toHaveAttribute('href', '/posts/youtube-premium-refunds-poland/');
-  await expect(links.nth(17)).toHaveText(
+  await expect(links.nth(17)).toHaveAttribute('href', '/posts/youtube-premium-refunds-poland/');
+  await expect(links.nth(18)).toHaveText(
     'TikToks are moving into Disney+, starting with Avengers edits',
   );
-  await expect(links.nth(17)).toHaveAttribute('href', '/posts/tiktok-on-disney-plus/');
-  await expect(links.nth(18)).toHaveText(
+  await expect(links.nth(18)).toHaveAttribute('href', '/posts/tiktok-on-disney-plus/');
+  await expect(links.nth(19)).toHaveText(
     'Twitch will now pay some streamers to curate their Stream Recaps',
   );
-  await expect(links.nth(18)).toHaveAttribute('href', '/posts/twitch-paid-stream-recaps/');
-  await expect(links.nth(19)).toHaveText('Trend Check: December 15');
-  await expect(links.nth(19)).toHaveAttribute('href', '/posts/trend-check-december-15/');
-  await expect(links.nth(20)).toHaveText('Tonight on the Internet: December 14');
-  await expect(links.nth(20)).toHaveAttribute(
+  await expect(links.nth(19)).toHaveAttribute('href', '/posts/twitch-paid-stream-recaps/');
+  await expect(links.nth(20)).toHaveText('Trend Check: December 15');
+  await expect(links.nth(20)).toHaveAttribute('href', '/posts/trend-check-december-15/');
+  await expect(links.nth(21)).toHaveText('Tonight on the Internet: December 14');
+  await expect(links.nth(21)).toHaveAttribute(
     'href',
     '/posts/tonight-on-the-internet-december-14/',
   );
-  await expect(links.nth(21)).toHaveText('xQc fired his AI agents and deleted the game');
-  await expect(links.nth(21)).toHaveAttribute('href', '/posts/xqc-deletes-ai-snowboarding-game/');
-  await expect(links.nth(22)).toHaveText('MrBeast is building a whole channel universe now');
-  await expect(links.nth(22)).toHaveAttribute(
+  await expect(links.nth(22)).toHaveText('xQc fired his AI agents and deleted the game');
+  await expect(links.nth(22)).toHaveAttribute('href', '/posts/xqc-deletes-ai-snowboarding-game/');
+  await expect(links.nth(23)).toHaveText('MrBeast is building a whole channel universe now');
+  await expect(links.nth(23)).toHaveAttribute(
     'href',
     '/posts/mrbeast-watchtime-studios-tastebuds/',
   );
-  await expect(links.nth(23)).toHaveText(
+  await expect(links.nth(24)).toHaveText(
     'Kai Cenat told the Avengers to be quiet. The internet did not',
   );
-  await expect(links.nth(23)).toHaveAttribute('href', '/posts/kai-cenat-avengers-backlash/');
-  await expect(links.nth(24)).toHaveText("Meta's apps went dark on a Sunday night");
-  await expect(links.nth(24)).toHaveAttribute('href', '/posts/meta-instagram-whatsapp-outage/');
-  await expect(links.nth(25)).toHaveText('Trend Check: December 14');
-  await expect(links.nth(25)).toHaveAttribute('href', '/posts/trend-check-december-14/');
-  await expect(links.nth(26)).toHaveText('Tonight on the Internet: December 13');
-  await expect(links.nth(26)).toHaveAttribute(
+  await expect(links.nth(24)).toHaveAttribute('href', '/posts/kai-cenat-avengers-backlash/');
+  await expect(links.nth(25)).toHaveText("Meta's apps went dark on a Sunday night");
+  await expect(links.nth(25)).toHaveAttribute('href', '/posts/meta-instagram-whatsapp-outage/');
+  await expect(links.nth(26)).toHaveText('Trend Check: December 14');
+  await expect(links.nth(26)).toHaveAttribute('href', '/posts/trend-check-december-14/');
+  await expect(links.nth(27)).toHaveText('Tonight on the Internet: December 13');
+  await expect(links.nth(27)).toHaveAttribute(
     'href',
     '/posts/tonight-on-the-internet-december-13/',
   );
-  await expect(links.nth(27)).toHaveText('Tonight on the Internet: December 12');
-  await expect(links.nth(27)).toHaveAttribute(
+  await expect(links.nth(28)).toHaveText('Tonight on the Internet: December 12');
+  await expect(links.nth(28)).toHaveAttribute(
     'href',
     '/posts/tonight-on-the-internet-december-12/',
   );
-  await expect(links.nth(28)).toHaveText('Tonight on the Internet: December 11');
-  await expect(links.nth(28)).toHaveAttribute(
+  await expect(links.nth(29)).toHaveText('Tonight on the Internet: December 11');
+  await expect(links.nth(29)).toHaveAttribute(
     'href',
     '/posts/tonight-on-the-internet-december-11/',
   );
-  await expect(links.nth(29)).toHaveText('Tonight on the Internet: December 10');
-  await expect(links.nth(29)).toHaveAttribute(
+  await expect(links.nth(30)).toHaveText('Tonight on the Internet: December 10');
+  await expect(links.nth(30)).toHaveAttribute(
     'href',
     '/posts/tonight-on-the-internet-december-10/',
   );
-  await expect(links.nth(30)).toHaveText('Tonight on the Internet: December 9');
-  await expect(links.nth(30)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-9/');
-  await expect(links.nth(31)).toHaveText('Kai Cenat is streaming 15 Marvel movies before Doomsday');
-  await expect(links.nth(31)).toHaveAttribute('href', '/posts/kai-cenat-marvel-movie-marathon/');
-  await expect(links.nth(32)).toHaveText('Twitch launched collectible Legendary Emotes');
-  await expect(links.nth(32)).toHaveAttribute('href', '/posts/twitch-legendary-emotes/');
-  await expect(links.nth(33)).toHaveText(/New drop: Sample video drop/);
+  await expect(links.nth(31)).toHaveText('Tonight on the Internet: December 9');
+  await expect(links.nth(31)).toHaveAttribute('href', '/posts/tonight-on-the-internet-december-9/');
+  await expect(links.nth(32)).toHaveText('Kai Cenat is streaming 15 Marvel movies before Doomsday');
+  await expect(links.nth(32)).toHaveAttribute('href', '/posts/kai-cenat-marvel-movie-marathon/');
+  await expect(links.nth(33)).toHaveText('Twitch launched collectible Legendary Emotes');
+  await expect(links.nth(33)).toHaveAttribute('href', '/posts/twitch-legendary-emotes/');
+  await expect(links.nth(34)).toHaveText(/New drop: Sample video drop/);
   const meme = ticker.getByRole('link', { name: 'New drop: Sample meme drop: one image.' }).first();
   await expect(meme).toHaveAttribute('href', '/drops/sample-meme-1/');
 });
