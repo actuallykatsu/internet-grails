@@ -264,10 +264,10 @@ test('santa greeting is gone from the desktop', async ({ page, request }) => {
   await expect(page.getByRole('img', { name: 'Pixel art Santa waving' })).toHaveCount(0);
 });
 
-test('new year countdown stays hidden before December 26, 2026 Eastern', async ({ page }) => {
+test('new year countdown stays hidden before December 25, 2026 Eastern', async ({ page }) => {
   expect(nyeState(new Date('2026-12-23T14:00:00Z')).kind).toBe('hidden');
-  expect(nyeState(new Date('2026-12-26T04:59:59Z')).kind).toBe('hidden');
-  expect(nyeState(new Date('2026-12-26T05:00:00Z')).kind).toBe('countdown');
+  expect(nyeState(new Date('2026-12-25T04:59:59Z')).kind).toBe('hidden');
+  expect(nyeState(new Date('2026-12-25T05:00:00Z')).kind).toBe('countdown');
   expect(nyeState(new Date('2027-01-01T04:59:59Z')).kind).toBe('countdown');
   expect(nyeState(new Date('2027-01-01T05:00:00Z')).kind).toBe('celebrate');
   expect(nyeState(new Date('2027-01-02T04:59:59Z')).kind).toBe('celebrate');
@@ -276,15 +276,17 @@ test('new year countdown stays hidden before December 26, 2026 Eastern', async (
   await page.goto('/?now=2026-12-23T14:34:00.000Z');
   await hydrated(page);
   await expect(page.locator('.ig-nye')).toHaveCount(0);
+  await expect(page.locator('.ig-nye-decor')).toHaveCount(0);
   await expect(page.getByText('New Year 2027')).toHaveCount(0);
 
-  await page.goto('/?now=2026-12-25T17:00:00.000Z');
+  await page.goto('/?now=2026-12-25T04:59:59.000Z');
   await hydrated(page);
   await expect(page.locator('.ig-nye')).toHaveCount(0);
+  await expect(page.locator('.ig-nye-decor')).toHaveCount(0);
 });
 
-test('new year countdown renders and ticks from December 26, 2026 Eastern', async ({ page }) => {
-  await page.goto('/?now=2026-12-26T05:00:00.000Z');
+test('new year countdown renders and ticks from December 25, 2026 Eastern', async ({ page }) => {
+  await page.goto('/?now=2026-12-25T05:00:00.000Z');
   await hydrated(page);
   const countdown = page.locator('.ig-nye');
   await expect(countdown).toBeVisible();
@@ -307,6 +309,38 @@ test('new year countdown renders and ticks from December 26, 2026 Eastern', asyn
     box!.y + box!.height > memes!.y;
   expect(overlapsMemes).toBe(false);
   await expect(countdown).toHaveCSS('pointer-events', 'none');
+});
+
+test('new year fireworks and balloons decorate the desktop without blocking clicks', async ({
+  page,
+}) => {
+  await page.goto('/?now=2026-12-25T17:00:00.000Z');
+  await hydrated(page);
+  const decor = page.locator('.ig-nye-decor');
+  await expect(decor).toBeVisible();
+  await expect(decor).toHaveCSS('pointer-events', 'none');
+  await expect(page.locator('.ig-nye-fireworks')).toBeVisible();
+  await expect(page.locator('.ig-nye-fireworks')).toHaveCSS('pointer-events', 'none');
+  await expect(page.locator('.ig-nye-balloon')).toHaveCount(5);
+  await expect(page.locator('.ig-nye-balloon').first()).toHaveCSS('pointer-events', 'none');
+
+  const icon = page.getByRole('button', { name: 'Memes' });
+  const hitsIcon = await icon.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    return el.contains(top);
+  });
+  expect(hitsIcon).toBe(true);
+});
+
+test('new year fireworks stay off when motion is reduced', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?now=2026-12-25T17:00:00.000Z');
+  await hydrated(page);
+  await expect(page.locator('.ig-nye-decor')).toBeVisible();
+  await expect(page.locator('.ig-nye-fireworks')).toBeHidden();
+  await expect(page.locator('.ig-nye-balloon').first()).toBeVisible();
+  await expect(page.locator('.ig-nye-balloon').first()).toHaveCSS('animation-name', 'none');
 });
 
 test('new year countdown shows Happy New Year 2027 at midnight Eastern', async ({ page }) => {

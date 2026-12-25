@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { formatUnit, nyeNow, nyeState, type NyeState } from '../../lib/nye';
 
 /**
- * Compact New Year's 2027 widget for the desktop. Hidden until December 26
+ * Compact New Year's 2027 widget for the desktop. Hidden until December 25
  * Eastern, counts down live, then a one-day Happy New Year state.
  */
 export default function NewYearCountdown() {
