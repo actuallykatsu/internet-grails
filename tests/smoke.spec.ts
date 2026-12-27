@@ -279,7 +279,8 @@ test('new year countdown stays hidden before December 25, 2026 Eastern', async (
   await expect(page.locator('.ig-nye-decor')).toHaveCount(0);
   await expect(page.getByText('New Year 2027')).toHaveCount(0);
 
-  await page.goto('/?now=2026-12-25T04:59:59.000Z');
+  // `?now=` ticks forward with real time, so leave enough margin for hydration.
+  await page.goto('/?now=2026-12-25T04:50:00.000Z');
   await hydrated(page);
   await expect(page.locator('.ig-nye')).toHaveCount(0);
   await expect(page.locator('.ig-nye-decor')).toHaveCount(0);
