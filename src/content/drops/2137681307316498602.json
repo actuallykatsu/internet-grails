@@ -1,4 +1,22 @@
 {
   "url": "https://x.com/i/status/2137681307316498602",
-  "addedAt": "2026-12-28T22:46:16.000Z"
+  "addedAt": "2026-12-28T22:46:16.000Z",
+  "post": {
+    "text": "I LOVE MCCHICKENS",
+    "createdAt": "2026-12-28T22:45:14.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 1,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HaqR0c0WMAAZmu2.jpg",
+        "w": 1008,
+        "h": 608
+      }
+    ]
+  }
 }
