@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2137389390829867147",
-  "addedAt": "2026-12-28T03:51:53.000Z"
+  "addedAt": "2026-12-28T03:51:53.000Z",
+  "post": {
+    "text": "I think he wants to donate to him",
+    "createdAt": "2026-12-28T03:25:16.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 2,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2137388597636386816/vid/avc1/1080x1920/K_DFw77Ey3nZ4OFL.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2137388597636386816/img/Jh4rz68r5JKIXYMp.jpg",
+        "w": 1080,
+        "h": 1920
+      }
+    ]
+  }
 }
