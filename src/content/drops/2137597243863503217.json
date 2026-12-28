@@ -1,4 +1,22 @@
 {
   "url": "https://x.com/i/status/2137597243863503217",
-  "addedAt": "2026-12-28T17:22:23.000Z"
+  "addedAt": "2026-12-28T17:22:23.000Z",
+  "post": {
+    "text": "This how my dashers be fr",
+    "createdAt": "2026-12-28T17:11:12.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 2,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HapFXTGWkAAkXk6.jpg",
+        "w": 1296,
+        "h": 1232
+      }
+    ]
+  }
 }
