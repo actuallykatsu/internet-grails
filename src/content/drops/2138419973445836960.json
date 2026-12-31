@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2138419973445836960",
-  "addedAt": "2026-12-31T01:50:11.397Z"
+  "addedAt": "2026-12-31T01:50:11.397Z",
+  "post": {
+    "text": "Bro was so mad over a cigarette 🚬😂 h",
+    "createdAt": "2026-12-30T23:40:26.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 14,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2138419936896655360/vid/avc1/1080x1426/KncPVmxCgaTsNXuo.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2138419936896655360/img/mqxRjpoadB4nv6gT.jpg",
+        "w": 1080,
+        "h": 1426
+      }
+    ]
+  }
 }
