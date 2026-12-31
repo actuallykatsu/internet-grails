@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { nyeDecorActive, nyeNow } from '../../lib/nye';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { nyeDecorActive, nyeNow, nyePhaseStore } from '../../lib/nye';
 
 const PIXEL = 4;
 const COLORS = ['#f2d56b', '#e8eef6', '#f3e0b5', '#33e1ff', '#ff3ea5', '#e6b325'];
@@ -11,6 +11,9 @@ type Particle = {
   vy: number;
   life: number;
   color: string;
+  w: number;
+  h: number;
+  confetti: boolean;
 };
 
 const BALLOONS = [
@@ -28,6 +31,16 @@ const BALLOONS = [
 export default function NewYearDecor() {
   const [on, setOn] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const phase = useSyncExternalStore(
+    nyePhaseStore.subscribe,
+    nyePhaseStore.get,
+    nyePhaseStore.getServer,
+  );
+  const phaseRef = useRef(phase);
+
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
 
   useEffect(() => {
     const tick = () => setOn(nyeDecorActive(nyeNow()));
@@ -53,6 +66,13 @@ export default function NewYearDecor() {
     let spawnTimer = 0;
     let running = true;
 
+    const phone = () => window.matchMedia('(max-width: 700px)').matches;
+    const cap = () => {
+      const burst = phaseRef.current === 'burst';
+      if (burst) return phone() ? 220 : 320;
+      return 160;
+    };
+
     const resize = () => {
       const box = canvas.getBoundingClientRect();
       cols = Math.ceil(Math.max(1, Math.floor(box.width)) / PIXEL);
@@ -62,15 +82,16 @@ export default function NewYearDecor() {
       ctx.imageSmoothingEnabled = false;
     };
 
-    const burst = () => {
+    const burstAt = (intense: boolean) => {
       const cx = 6 + Math.random() * Math.max(1, cols - 12);
-      const cy = 4 + Math.random() * Math.max(1, rows * 0.5);
-      const rays = 8;
+      const cy = 4 + Math.random() * Math.max(1, rows * (intense ? 0.62 : 0.5));
+      const rays = intense ? 12 : 8;
+      const reach = intense ? 8 : 5;
       const color = COLORS[Math.floor(Math.random() * COLORS.length)]!;
       for (let r = 0; r < rays; r++) {
         const angle = (Math.PI * 2 * r) / rays + Math.random() * 0.12;
-        for (let d = 1; d <= 5; d++) {
-          const speed = 0.22 * d + Math.random() * 0.08;
+        for (let d = 1; d <= reach; d++) {
+          const speed = (intense ? 0.28 : 0.22) * d + Math.random() * 0.08;
           particles.push({
             x: cx,
             y: cy,
@@ -79,26 +100,54 @@ export default function NewYearDecor() {
             life: 1,
             color:
               Math.random() < 0.28 ? COLORS[Math.floor(Math.random() * COLORS.length)]! : color,
+            w: 2,
+            h: 2,
+            confetti: false,
           });
         }
       }
-      if (particles.length > 160) particles = particles.slice(-160);
+    };
+
+    const confettiDrop = (count: number) => {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * Math.max(1, cols),
+          y: -2 - Math.random() * 8,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: 0.18 + Math.random() * 0.28,
+          life: 1,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)]!,
+          w: Math.random() < 0.5 ? 2 : 3,
+          h: Math.random() < 0.5 ? 2 : 1,
+          confetti: true,
+        });
+      }
+    };
+
+    const trim = () => {
+      const limit = cap();
+      if (particles.length > limit) particles = particles.slice(-limit);
     };
 
     const schedule = () => {
       window.clearTimeout(spawnTimer);
-      spawnTimer = window.setTimeout(
-        () => {
-          if (!running || document.hidden) {
-            schedule();
-            return;
-          }
-          burst();
-          if (Math.random() < 0.35) burst();
+      const burst = phaseRef.current === 'burst';
+      const wait = burst ? 160 + Math.random() * 180 : 1800 + Math.random() * 2200;
+      spawnTimer = window.setTimeout(() => {
+        if (!running || document.hidden) {
           schedule();
-        },
-        1800 + Math.random() * 2200,
-      );
+          return;
+        }
+        const intense = phaseRef.current === 'burst';
+        burstAt(intense);
+        if (intense || Math.random() < 0.35) burstAt(intense);
+        if (intense) {
+          burstAt(true);
+          confettiDrop(phone() ? 10 : 16);
+        }
+        trim();
+        schedule();
+      }, wait);
     };
 
     const draw = () => {
@@ -108,12 +157,13 @@ export default function NewYearDecor() {
       for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.01;
-        p.life -= 0.012;
-        if (p.life <= 0) continue;
+        p.vy += p.confetti ? 0.006 : 0.01;
+        if (p.confetti) p.vx += (Math.random() - 0.5) * 0.02;
+        p.life -= p.confetti ? 0.008 : 0.012;
+        if (p.life <= 0 || p.y > rows + 2) continue;
         ctx.globalAlpha = Math.max(0, p.life) * 0.9;
         ctx.fillStyle = p.color;
-        ctx.fillRect(Math.round(p.x), Math.round(p.y), 2, 2);
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.w, p.h);
         next.push(p);
       }
       particles = next;
@@ -126,12 +176,21 @@ export default function NewYearDecor() {
       else if (running) raf = window.requestAnimationFrame(draw);
     };
 
+    const onPhase = () => {
+      if (phaseRef.current !== 'burst') return;
+      const waves = phone() ? 4 : 6;
+      for (let i = 0; i < waves; i++) burstAt(true);
+      confettiDrop(phone() ? 24 : 40);
+      trim();
+    };
+
     resize();
-    burst();
+    burstAt(false);
     schedule();
     raf = window.requestAnimationFrame(draw);
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('ig:nye-midnight', onPhase);
 
     return () => {
       running = false;
@@ -139,14 +198,16 @@ export default function NewYearDecor() {
       window.clearTimeout(spawnTimer);
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('ig:nye-midnight', onPhase);
     };
   }, [on]);
 
   if (!on) return null;
 
   return (
-    <div className="ig-nye-decor" aria-hidden="true">
+    <div className="ig-nye-decor" aria-hidden="true" data-phase={phase}>
       <canvas ref={canvasRef} className="ig-nye-fireworks" />
+      <div className="ig-nye-flash" />
       <div className="ig-nye-balloons">
         {BALLOONS.map((balloon) => (
           <span

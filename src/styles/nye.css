@@ -23,6 +23,18 @@
   pointer-events: none;
 }
 
+.ig-nye-decor[data-phase='burst'] .ig-nye-fireworks {
+  opacity: 0.92;
+}
+
+.ig-nye-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #fff4c4;
+  opacity: 0;
+}
+
 .ig-nye-balloons {
   position: absolute;
   inset: 0;
@@ -164,20 +176,85 @@
   color: #9ad7e0;
 }
 
-.ig-nye__cheer {
+.ig-nye__party {
   margin: 6px 4px 4px;
-  padding: 12px 8px;
+  padding: 8px 6px 6px;
   background: var(--ig-ink);
   color: var(--ig-accent-2);
   box-shadow: var(--ig-bevel-in);
-  font-size: 22px;
-  line-height: 1.1;
   text-align: center;
+}
+
+.ig-nye__happy {
+  margin: 0;
+  color: #f2d56b;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.ig-nye__year {
+  margin: 2px 0 0;
+  color: #fff;
+  font-size: 42px;
+  letter-spacing: 0.08em;
+  line-height: 0.95;
+}
+
+.ig-nye__cheer {
+  margin: 4px 0 0;
+  color: var(--ig-accent-2);
+  font-size: 16px;
+  line-height: 1.1;
+}
+
+.ig-nye[data-kind='celebrate'] {
+  width: min(260px, calc(100vw - 32px));
 }
 
 .ig-nye[data-kind='celebrate'] .ig-nye__title {
   background: linear-gradient(90deg, #7a1048, #c9a227 70%, var(--ig-accent));
   color: #fff;
+}
+
+.ig-nye[data-burst='on'] .ig-nye__year {
+  font-size: 52px;
+}
+
+html[data-nye='burst'] .ig-desktop {
+  animation: ig-nye-shake 0.7s steps(2, end);
+}
+
+html[data-nye='burst'] .ig-nye-flash {
+  animation: ig-nye-flash 0.55s ease-out;
+}
+
+@keyframes ig-nye-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-3px, 2px, 0);
+  }
+  40% {
+    transform: translate3d(3px, -2px, 0);
+  }
+  60% {
+    transform: translate3d(-2px, -1px, 0);
+  }
+  80% {
+    transform: translate3d(2px, 1px, 0);
+  }
+}
+
+@keyframes ig-nye-flash {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 700px) {
@@ -188,6 +265,18 @@
     z-index: 3;
     width: min(280px, calc(100% - 24px));
     margin: 0 auto 8px;
+  }
+
+  .ig-nye[data-kind='celebrate'] {
+    width: min(300px, calc(100% - 24px));
+  }
+
+  .ig-nye__year {
+    font-size: 40px;
+  }
+
+  .ig-nye[data-burst='on'] .ig-nye__year {
+    font-size: 46px;
   }
 
   .ig-nye__num {
@@ -242,12 +331,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ig-nye-fireworks {
+  .ig-nye-fireworks,
+  .ig-nye-flash {
     display: none;
   }
 
   .ig-nye-balloon,
   .ig-nye-spark {
+    animation: none;
+  }
+
+  html[data-nye='burst'] .ig-desktop,
+  html[data-nye='burst'] .ig-nye-flash {
     animation: none;
   }
 }

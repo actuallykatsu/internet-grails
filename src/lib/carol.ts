@@ -1,10 +1,14 @@
 /**
- * Faint holiday bed (Christmas Hearth). The audio element lives in CarolBed,
+ * Faint New Year bed (Auld Lang Syne). The audio element lives in CarolBed,
  * which persists across pages; the taskbar only talks to this store.
  * `playing` follows the element's play/pause events, so the tray never says
- * the carols are on when the browser has blocked them.
+ * the song is on when the browser has blocked it.
+ *
+ * Audio: original chiptune arrangement of the traditional public-domain
+ * melody, rendered by scripts/render-auld-lang-syne.py. The recording is
+ * dedicated to the public domain under CC0 1.0.
  */
-export const CAROL_SRC = '/audio/christmas-hearth.mp3';
+export const CAROL_SRC = '/audio/auld-lang-syne.mp3';
 /** Percent. 18% is the faint default. */
 export const CAROL_VOLUME = 18;
 
@@ -71,6 +75,7 @@ export function carolLevel(muted: boolean): number {
 interface CarolApi {
   play: () => void;
   pause: () => void;
+  swell: () => void;
 }
 
 let carolApi: CarolApi | null = null;
@@ -84,6 +89,11 @@ export function requestCarol(want: boolean) {
   setCarolWanted(want);
   if (want) carolApi?.play();
   else carolApi?.pause();
+}
+
+/** Midnight: restart and lift the bed if it is already playing. */
+export function swellCarol() {
+  carolApi?.swell();
 }
 
 export function readCarolPrefs(): { wanted: boolean; volume: number } | null {

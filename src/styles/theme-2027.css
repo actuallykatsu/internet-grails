@@ -1,0 +1,384 @@
+/*
+ * 2027 theme layer. Inactive unless html[data-theme="2027"].
+ * Same layout and features as the retro desktop; type, color, and chrome change.
+ */
+
+html[data-theme='2027'] {
+  --ig-desktop: #07161a;
+  --ig-desktop-deep: #041014;
+  --ig-chrome: rgb(14 28 34 / 0.78);
+  --ig-chrome-light: rgb(255 255 255 / 0.16);
+  --ig-chrome-mid: rgb(255 255 255 / 0.08);
+  --ig-chrome-dark: rgb(0 0 0 / 0.35);
+  --ig-paper: #f4f7f8;
+  --ig-ink: #102026;
+  --ig-ink-soft: #4d646c;
+  --ig-title-active-a: #0c2c34;
+  --ig-title-active-b: #134854;
+  --ig-title-inactive-a: #1a3036;
+  --ig-title-inactive-b: #243e46;
+  --ig-accent: #ff4fad;
+  --ig-accent-2: #5ce7ff;
+  --ig-font-chrome: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ig-bevel-out: 0 0 0 1px rgb(255 255 255 / 0.1);
+  --ig-bevel-in: 0 0 0 1px rgb(16 32 38 / 0.08);
+  --ig-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ig-dur: 220ms;
+  --ig-radius: 16px;
+  color-scheme: dark;
+}
+
+html[data-theme='2027'] body {
+  background: var(--ig-desktop);
+  color: #e8f4f6;
+}
+
+html[data-theme='2027'] a {
+  color: #7ad7ff;
+}
+
+html[data-theme='2027'] :focus-visible {
+  outline: 2px solid var(--ig-accent-2);
+  outline-offset: 3px;
+}
+
+html[data-theme='2027'] .ig-desktop {
+  background:
+    radial-gradient(ellipse at 78% 12%, rgb(92 231 255 / 0.16), transparent 42%),
+    radial-gradient(ellipse at 12% 88%, rgb(255 79 173 / 0.14), transparent 46%),
+    linear-gradient(165deg, #0b242b 0%, #07161a 52%, #041014 100%);
+}
+
+html[data-theme='2027'] .ig-window,
+html[data-theme='2027'] .ig-desk-window,
+html[data-theme='2027'] .ig-page__window {
+  background: rgb(10 24 30 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--ig-radius);
+  box-shadow:
+    0 18px 50px rgb(0 0 0 / 0.38),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+  padding: 0;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+}
+
+html[data-theme='2027'] .ig-titlebar {
+  height: 40px;
+  padding: 0 10px 0 14px;
+  font-family: var(--ig-font-chrome);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02));
+  border-bottom: 1px solid rgb(92 231 255 / 0.18);
+}
+
+html[data-theme='2027'] .ig-window[data-active='false'] .ig-titlebar {
+  background: rgb(255 255 255 / 0.03);
+  color: rgb(232 244 246 / 0.72);
+}
+
+html[data-theme='2027'] .ig-titlebar__btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: none;
+  color: #e8f4f6;
+  font-family: var(--ig-font-chrome);
+  font-size: 14px;
+}
+
+html[data-theme='2027'] .ig-window__body {
+  margin-top: 0;
+  background: var(--ig-paper);
+  box-shadow: none;
+  color: var(--ig-ink);
+}
+
+html[data-theme='2027'] .ig-btn {
+  font-family: var(--ig-font-chrome);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  color: #e8f4f6;
+}
+
+html[data-theme='2027'] .ig-btn--aqua,
+html[data-theme='2027'] .ig-follow {
+  color: #041014;
+  background: linear-gradient(180deg, #9af3ff 0%, #3ad4f0 100%);
+  box-shadow: 0 8px 20px rgb(58 212 240 / 0.28);
+}
+
+html[data-theme='2027'] .ig-icon {
+  color: #e8f4f6;
+  border-radius: 14px;
+}
+
+html[data-theme='2027'] .ig-icon__label {
+  font-family: var(--ig-font-chrome);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: none;
+  padding: 3px 6px;
+  border-radius: 999px;
+}
+
+html[data-theme='2027'] .ig-icon[aria-pressed='true'] .ig-icon__label,
+html[data-theme='2027'] .ig-icon[aria-current='true'] .ig-icon__label {
+  background: rgb(92 231 255 / 0.18);
+  color: #fff;
+}
+
+html[data-theme='2027'] .ig-icon__img {
+  filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.35));
+}
+
+html[data-theme='2027'] .ig-taskbar,
+html[data-theme='2027'] .ig-phone-status {
+  background: rgb(8 20 24 / 0.78);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(18px);
+  color: #e8f4f6;
+}
+
+html[data-theme='2027'] .ig-legal,
+html[data-theme='2027'] .ig-tray__clock,
+html[data-theme='2027'] .ig-phone-status,
+html[data-theme='2027'] .ig-start,
+html[data-theme='2027'] .ig-taskbar__win {
+  font-family: var(--ig-font-chrome);
+  color: #e8f4f6;
+}
+
+html[data-theme='2027'] .ig-legal {
+  font-size: 11px;
+}
+
+html[data-theme='2027'] .ig-tray__clock {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html[data-theme='2027'] .ig-carol {
+  background: rgb(255 255 255 / 0.06);
+  color: #d7f6fb;
+  box-shadow: none;
+  border-radius: 999px;
+  font-family: var(--ig-font-chrome);
+  font-size: 12px;
+}
+
+html[data-theme='2027'] .ig-nye {
+  background: rgb(10 24 30 / 0.78);
+  color: #e8f4f6;
+  border-radius: 16px;
+  box-shadow:
+    0 12px 30px rgb(0 0 0 / 0.28),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(16px);
+}
+
+html[data-theme='2027'] .ig-nye__title {
+  background: transparent;
+  color: #9af3ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-theme='2027'] .ig-nye__face,
+html[data-theme='2027'] .ig-nye__party {
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: none;
+  border-radius: 12px;
+}
+
+html[data-theme='2027'] .ig-topnav {
+  background: rgb(8 20 24 / 0.55);
+  backdrop-filter: blur(16px);
+}
+
+html[data-theme='2027'] .ig-start__menu {
+  background: rgb(10 24 30 / 0.94);
+  color: #e8f4f6;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.4);
+}
+
+html[data-theme='2027'] .ig-start__menu [role='menuitem'] {
+  color: #e8f4f6;
+  font-size: 14px;
+}
+
+html[data-theme='2027'] .ig-phone-menu__panel {
+  background: rgb(10 24 30 / 0.94);
+  color: #e8f4f6;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.4);
+}
+
+html[data-theme='2027'] .ig-phone-menu__panel li a,
+html[data-theme='2027'] .ig-phone-menu__panel li button,
+html[data-theme='2027'] .ig-phone-menu__sponsor,
+html[data-theme='2027'] .ig-phone-menu__grail-tv {
+  color: #e8f4f6;
+  font-family: var(--ig-font-chrome);
+  font-size: 15px;
+}
+
+html[data-theme='2027'] .ig-player {
+  border-radius: 20px;
+  background: rgb(10 24 30 / 0.86);
+  box-shadow:
+    0 18px 40px rgb(0 0 0 / 0.4),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  font-family: var(--ig-font-chrome);
+  color: #e8f4f6;
+}
+
+/* Upgrade reveal */
+.ig-upgrade {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: grid;
+  place-items: center;
+  background: #02080a;
+  color: #e8f4f6;
+  font-family: 'Inter Variable', system-ui, sans-serif;
+}
+
+.ig-upgrade[hidden] {
+  display: none;
+}
+
+.ig-upgrade__glitch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 3px);
+  mix-blend-mode: screen;
+  animation: ig-upgrade-glitch 0.7s steps(2, end);
+}
+
+.ig-upgrade__panel {
+  position: relative;
+  width: min(360px, calc(100vw - 40px));
+  padding: 22px 20px 18px;
+  border-radius: 18px;
+  background: rgb(10 24 30 / 0.9);
+  box-shadow:
+    0 20px 50px rgb(0 0 0 / 0.45),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+.ig-upgrade__kicker {
+  margin: 0 0 6px;
+  color: #5ce7ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ig-upgrade__title {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.ig-upgrade__bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.ig-upgrade__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #5ce7ff, #ff4fad);
+}
+
+.ig-upgrade__pct {
+  margin: 10px 0 0;
+  color: #9af3ff;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ig-upgrade--out {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+html[data-upgrade='play'] .ig-desktop {
+  animation: ig-upgrade-shake 0.7s steps(2, end);
+}
+
+@keyframes ig-upgrade-glitch {
+  0% {
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
+  25% {
+    transform: translate3d(-4px, 1px, 0);
+    filter: hue-rotate(40deg);
+  }
+  50% {
+    transform: translate3d(3px, -2px, 0);
+  }
+  75% {
+    transform: translate3d(-2px, 0, 0);
+    filter: hue-rotate(-30deg);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes ig-upgrade-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translate3d(-3px, 1px, 0);
+  }
+  60% {
+    transform: translate3d(3px, -1px, 0);
+  }
+}
+
+@media (max-width: 700px) {
+  html[data-theme='2027'] .ig-window,
+  html[data-theme='2027'] .ig-desk-window {
+    border-radius: 0;
+  }
+
+  html[data-theme='2027'] .ig-icon__label {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-upgrade__glitch,
+  html[data-upgrade='play'] .ig-desktop {
+    animation: none;
+  }
+
+  .ig-upgrade--out {
+    transition: none;
+  }
+}
