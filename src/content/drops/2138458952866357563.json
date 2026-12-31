@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2138458952866357563",
-  "addedAt": "2026-12-31T02:17:51.000Z"
+  "addedAt": "2026-12-31T02:17:51.000Z",
+  "post": {
+    "text": "X just added a new like animation for New Year's 🎆 like this post to see it!",
+    "createdAt": "2026-12-31T02:15:19.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 1,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2138455352064774144/vid/avc1/1080x1080/700h2Ung-2GP2Yyr.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2138455352064774144/img/YdF7LMYNEMHLcQNC.jpg",
+        "w": 1080,
+        "h": 1080
+      }
+    ]
+  }
 }
