@@ -271,7 +271,8 @@ test('new year countdown stays hidden before December 25, 2026 Eastern', async (
   expect(nyeState(new Date('2027-01-01T04:59:59Z')).kind).toBe('countdown');
   expect(nyeState(new Date('2027-01-01T05:00:00Z')).kind).toBe('celebrate');
   expect(nyeState(new Date('2027-01-02T04:59:59Z')).kind).toBe('celebrate');
-  expect(nyeState(new Date('2027-01-02T05:00:00Z')).kind).toBe('hidden');
+  expect(nyeState(new Date('2027-01-03T04:59:59Z')).kind).toBe('celebrate');
+  expect(nyeState(new Date('2027-01-03T05:00:00Z')).kind).toBe('hidden');
 
   await page.goto('/?now=2026-12-23T14:34:00.000Z');
   await hydrated(page);
@@ -390,23 +391,170 @@ test('new year countdown shows Happy New Year 2027 at midnight Eastern', async (
   const countdown = page.locator('.ig-nye');
   await expect(countdown).toBeVisible();
   await expect(countdown).toHaveAttribute('data-kind', 'celebrate');
+  await expect(countdown).toContainText('HAPPY NEW YEAR');
+  await expect(countdown).toContainText('2027');
   await expect(countdown).toContainText('Happy New Year 2027!');
+  await expect(countdown).not.toHaveAttribute('data-burst', 'on');
 
-  await page.goto('/?now=2027-01-02T05:00:00.000Z');
+  await page.goto('/?now=2027-01-02T17:00:00.000Z');
+  await hydrated(page);
+  await expect(page.locator('.ig-nye')).toHaveAttribute('data-kind', 'celebrate');
+
+  await page.goto('/?now=2027-01-03T05:00:00.000Z');
   await hydrated(page);
   await expect(page.locator('.ig-nye')).toHaveCount(0);
 });
 
-test('christmas carols play faintly and can be paused or turned down', async ({
-  page,
-  request,
-}) => {
-  test.skip(!holidayActive(), 'carols play while the holiday theme is on');
+test('new year countdown turns into the takeover when it hits 0', async ({ page }) => {
+  await page.goto('/?now=2027-01-01T04:59:40.000Z');
+  await hydrated(page);
+  const countdown = page.locator('.ig-nye');
+  await expect(countdown).toHaveAttribute('data-kind', 'countdown');
+  await expect(countdown).toHaveAttribute('data-kind', 'celebrate', { timeout: 25_000 });
+  await expect(countdown).toHaveAttribute('data-burst', 'on');
+  await expect(countdown.locator('.ig-nye__happy')).toHaveText('HAPPY NEW YEAR');
+  await expect(countdown.locator('.ig-nye__year')).toHaveText('2027');
+  await expect(page.locator('html')).toHaveAttribute('data-nye', 'burst');
+  await expect(page.locator('.ig-nye-decor')).toHaveAttribute('data-phase', 'burst');
+});
+
+test('nye preview parameters do not change a normal visit', async ({ page }) => {
+  await page.goto('/?now=2026-12-31T17:00:00.000Z');
+  await hydrated(page);
+  await expect(page.locator('.ig-nye')).toHaveAttribute('data-kind', 'countdown');
+  await expect(page.locator('.ig-nye')).not.toHaveAttribute('data-preview');
+});
+
+test('nye preview counts down ten seconds into the takeover', async ({ page }) => {
+  await page.goto('/?nye=preview');
+  await hydrated(page);
+  const countdown = page.locator('.ig-nye');
+  await expect(countdown).toHaveAttribute('data-preview', 'preview');
+  await expect(countdown).toHaveAttribute('data-kind', 'countdown');
+  await expect(countdown).toHaveAttribute('data-kind', 'celebrate', { timeout: 20_000 });
+  await expect(countdown).toHaveAttribute('data-burst', 'on');
+  await expect(countdown).toContainText('HAPPY NEW YEAR');
+});
+
+test('nye after preview shows the post-midnight state', async ({ page }) => {
+  await page.goto('/?nye=after');
+  await hydrated(page);
+  const countdown = page.locator('.ig-nye');
+  await expect(countdown).toHaveAttribute('data-preview', 'after');
+  await expect(countdown).toHaveAttribute('data-kind', 'celebrate');
+  await expect(countdown).not.toHaveAttribute('data-burst', 'on');
+  await expect(countdown).toContainText('HAPPY NEW YEAR');
+  await expect(countdown).toContainText('2027');
+});
+
+test('new year celebration stays above the fold on a phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone layout only');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?nye=after');
+  await hydrated(page);
+  const countdown = page.locator('.ig-nye');
+  const wordmark = page.locator('.ig-desktop__wordmark');
+  await expect(countdown).toBeVisible();
+  await expect(wordmark).toBeVisible();
+  await expect(countdown).toHaveCSS('position', 'relative');
+
+  const box = await countdown.boundingBox();
+  const mark = await wordmark.boundingBox();
+  const follow = await page.locator('.ig-landing-follow .ig-follow').boundingBox();
+  const memes = await page.getByRole('button', { name: 'Memes' }).boundingBox();
+  const taskbar = await page.locator('.ig-taskbar').boundingBox();
+  expect(box).toBeTruthy();
+  expect(mark).toBeTruthy();
+  expect(follow).toBeTruthy();
+  expect(memes).toBeTruthy();
+  expect(taskbar).toBeTruthy();
+  expect(mark!.y).toBeGreaterThanOrEqual(0);
+  expect(mark!.y + mark!.height).toBeLessThanOrEqual(844);
+  expect(box!.y).toBeGreaterThan(follow!.y + follow!.height - 1);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(memes!.y + 1);
+  expect(box!.y).toBeGreaterThanOrEqual(0);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(844);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(taskbar!.y + 1);
+
+  const icon = page.getByRole('button', { name: 'Memes' });
+  const hitsIcon = await icon.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    return el.contains(top);
+  });
+  expect(hitsIcon).toBe(true);
+  const followHit = await page.locator('.ig-landing-follow .ig-follow').evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    return el.contains(top);
+  });
+  expect(followHit).toBe(true);
+});
+
+test('2027 theme stays off for a normal visit and at midnight', async ({ page }) => {
+  await page.goto('/');
+  await hydrated(page);
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme', '2027');
+  await expect(page.locator('#ig-upgrade')).toBeHidden();
+
+  await page.goto('/?now=2027-01-01T05:00:00.000Z');
+  await hydrated(page);
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme', '2027');
+});
+
+test('nye modern preview applies the 2027 theme', async ({ page }) => {
+  await page.goto('/?nye=modern');
+  await hydrated(page);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', '2027');
+  await expect(page.locator('#ig-upgrade')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Memes' })).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Follow @internetgrails on X' }).first(),
+  ).toBeVisible();
+});
+
+test('nye upgrade preview plays the reveal and then the 2027 theme', async ({ page }) => {
+  await page.goto('/?nye=upgrade');
+  const reveal = page.locator('#ig-upgrade');
+  await expect(reveal).toBeVisible();
+  await expect(reveal).toContainText('Installing Internet Grails 2027');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', '2027', { timeout: 8_000 });
+  await expect(page.getByRole('button', { name: 'Memes' })).toBeVisible();
+});
+
+test('2027 theme stays readable on a phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone layout only');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?nye=modern');
+  await hydrated(page);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', '2027');
+  const follow = page.locator('.ig-landing-follow .ig-follow');
+  const memes = page.getByRole('button', { name: 'Memes' });
+  await expect(follow).toBeVisible();
+  await expect(memes).toBeVisible();
+  const followBox = await follow.boundingBox();
+  const iconBox = await memes.boundingBox();
+  expect(followBox).toBeTruthy();
+  expect(iconBox).toBeTruthy();
+  expect(followBox!.y).toBeGreaterThanOrEqual(0);
+  expect(iconBox!.y + iconBox!.height).toBeLessThanOrEqual(844);
+  const hitsIcon = await memes.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    return el.contains(top);
+  });
+  expect(hitsIcon).toBe(true);
+});
+
+test('auld lang syne plays faintly and can be paused or turned down', async ({ page, request }) => {
+  test.skip(!holidayActive(), 'the New Year bed plays while the holiday theme is on');
+  const gone = await request.get('/audio/christmas-hearth.mp3');
+  expect(gone.ok()).toBe(false);
   await page.goto('/');
   await hydrated(page);
   const audio = page.locator('audio[data-ig-audio="carol"]');
   const src = await audio.getAttribute('src');
-  expect(src).toMatch(/\/audio\/christmas-hearth\.mp3$/);
+  expect(src).toMatch(/\/audio\/auld-lang-syne\.mp3$/);
   const res = await request.get(src!);
   expect(res.ok(), src ?? '').toBe(true);
   expect(res.headers()['content-type'] ?? '').toMatch(/audio|mpeg/);
@@ -416,13 +564,13 @@ test('christmas carols play faintly and can be paused or turned down', async ({
   expect(await audio.evaluate((el: HTMLAudioElement) => el.muted)).toBe(false);
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.volume)).toBeCloseTo(0.18, 2);
 
-  const controls = page.getByRole('group', { name: 'Christmas music' });
+  const controls = page.getByRole('group', { name: 'Auld Lang Syne' });
   await expect(controls).toBeVisible();
   const toggle = controls.getByRole('button');
   const paused = await audio.evaluate((el: HTMLAudioElement) => el.paused);
   await expect(toggle).toHaveAttribute(
     'aria-label',
-    paused ? 'Play Christmas music' : 'Pause Christmas music',
+    paused ? 'Play Auld Lang Syne' : 'Pause Auld Lang Syne',
   );
   await expect(toggle).toHaveAttribute('aria-pressed', paused ? 'false' : 'true');
 
@@ -432,23 +580,23 @@ test('christmas carols play faintly and can be paused or turned down', async ({
     await page.keyboard.press('a');
     await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(false);
   }
-  await expect(controls.getByRole('button', { name: 'Pause Christmas music' })).toBeVisible();
+  await expect(controls.getByRole('button', { name: 'Pause Auld Lang Syne' })).toBeVisible();
 
-  await controls.getByRole('button', { name: 'Pause Christmas music' }).click();
+  await controls.getByRole('button', { name: 'Pause Auld Lang Syne' }).click();
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
-  await expect(controls.getByRole('button', { name: 'Play Christmas music' })).toBeVisible();
+  await expect(controls.getByRole('button', { name: 'Play Auld Lang Syne' })).toBeVisible();
   await page.keyboard.press('a');
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
 
-  const slider = controls.getByRole('slider', { name: 'Christmas music volume' });
+  const slider = controls.getByRole('slider', { name: 'Auld Lang Syne volume' });
   await expect(slider).toHaveValue('18');
   await slider.fill('6');
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.volume)).toBeCloseTo(0.06, 2);
 
-  await controls.getByRole('button', { name: 'Play Christmas music' }).click();
+  await controls.getByRole('button', { name: 'Play Auld Lang Syne' }).click();
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(false);
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.volume)).toBeCloseTo(0.06, 2);
-  await expect(controls.getByRole('button', { name: 'Pause Christmas music' })).toHaveAttribute(
+  await expect(controls.getByRole('button', { name: 'Pause Auld Lang Syne' })).toHaveAttribute(
     'aria-pressed',
     'true',
   );

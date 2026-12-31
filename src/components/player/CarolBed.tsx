@@ -13,7 +13,7 @@ import {
 import { playerStore } from '../../lib/player';
 
 /**
- * Holiday background bed. Plays on load once the desktop is up, or on the first
+ * New Year background bed. Plays on load once the desktop is up, or on the first
  * click/key if the browser blocked that. The tray mirrors the element, so a
  * rejected play() stays on the Play button.
  */
@@ -33,22 +33,22 @@ function holidayOn() {
 export function CarolControls() {
   const ui = useSyncExternalStore(carolStore.subscribe, carolStore.get, carolStore.getServer);
   return (
-    <div className="ig-carol" role="group" aria-label="Christmas music">
+    <div className="ig-carol" role="group" aria-label="Auld Lang Syne">
       <button
         type="button"
         className="ig-carol__btn"
         aria-pressed={ui.playing}
-        aria-label={ui.playing ? 'Pause Christmas music' : 'Play Christmas music'}
+        aria-label={ui.playing ? 'Pause Auld Lang Syne' : 'Play Auld Lang Syne'}
         onClick={() => requestCarol(!carolStore.get().playing)}
       >
         <span className="ig-carol__led" data-on={ui.playing} aria-hidden="true" />
         <span aria-hidden="true">{ui.playing ? '⏸' : '▶'}</span>
       </button>
       <span className="ig-carol__name" aria-hidden="true">
-        Carols
+        Auld Lang
       </span>
       <label className="ig-carol__vol">
-        <span className="sr-only">Christmas music volume</span>
+        <span className="sr-only">Auld Lang Syne volume</span>
         <input
           type="range"
           min={0}
@@ -64,6 +64,7 @@ export function CarolControls() {
 
 export default function CarolBed() {
   const audio = useRef<HTMLAudioElement>(null);
+  const swellTimer = useRef<number | undefined>(undefined);
   const player = useSyncExternalStore(
     playerStore.subscribe,
     playerStore.get,
@@ -103,8 +104,21 @@ export default function CarolBed() {
       });
     };
     const pause = () => audio.current?.pause();
+    const swell = () => {
+      const el = audio.current;
+      if (!el || el.paused || !carolStore.get().wanted || !holidayOn()) return;
+      el.currentTime = 0;
+      const base = carolLevel(playerStore.get().muted);
+      el.volume = Math.min(1, Math.max(base, base * 2.2 + 0.08));
+      window.clearTimeout(swellTimer.current);
+      swellTimer.current = window.setTimeout(() => {
+        const node = audio.current;
+        if (!node) return;
+        node.volume = carolLevel(playerStore.get().muted);
+      }, 4000);
+    };
     // The tray button calls play() inside the click, so it still counts as a gesture.
-    bindCarol({ play: () => play(true), pause });
+    bindCarol({ play: () => play(true), pause, swell });
 
     // The Grail Player hydrates on idle. Starting this file immediately keeps the
     // browser busy long enough that the idle island never finishes in CI.
@@ -139,6 +153,7 @@ export default function CarolBed() {
       if (!el || otherAudible(el) || !carolStore.get().wanted || !holidayOn()) return;
       play();
     };
+    const onMidnight = () => swell();
 
     document.addEventListener('click', nudge, true);
     document.addEventListener('keydown', onKey, true);
@@ -146,6 +161,7 @@ export default function CarolBed() {
     document.addEventListener('pause', onOther, true);
     document.addEventListener('ended', onOther, true);
     document.addEventListener('ig:booted', nudge);
+    window.addEventListener('ig:nye-midnight', onMidnight);
     const obs = new MutationObserver(() => {
       if (!holidayOn()) pause();
     });
@@ -157,6 +173,7 @@ export default function CarolBed() {
     return () => {
       if (idleId != null) window.cancelIdleCallback(idleId);
       if (kickTimer != null) window.clearTimeout(kickTimer);
+      window.clearTimeout(swellTimer.current);
       bindCarol(null);
       document.removeEventListener('click', nudge, true);
       document.removeEventListener('keydown', onKey, true);
@@ -164,6 +181,7 @@ export default function CarolBed() {
       document.removeEventListener('pause', onOther, true);
       document.removeEventListener('ended', onOther, true);
       document.removeEventListener('ig:booted', nudge);
+      window.removeEventListener('ig:nye-midnight', onMidnight);
       obs.disconnect();
     };
   }, []);

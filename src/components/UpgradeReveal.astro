@@ -1,0 +1,59 @@
+---
+/**
+ * Preview-only midnight "upgrade" reveal. Runs only for `?nye=upgrade`.
+ * Normal visits and midnight itself leave this hidden.
+ */
+---
+
+<div id="ig-upgrade" class="ig-upgrade" hidden>
+  <div class="ig-upgrade__glitch" aria-hidden="true"></div>
+  <div class="ig-upgrade__panel" role="status" aria-live="polite">
+    <p class="ig-upgrade__kicker">Internet Grails</p>
+    <p class="ig-upgrade__title">Installing Internet Grails 2027…</p>
+    <div class="ig-upgrade__bar" aria-hidden="true">
+      <span class="ig-upgrade__fill"></span>
+    </div>
+    <p class="ig-upgrade__pct">0%</p>
+  </div>
+</div>
+
+<script>
+  import { applyTheme2027, rememberTheme2027, theme2027Preview } from '../lib/theme2027';
+
+  const root = document.getElementById('ig-upgrade');
+  if (root && theme2027Preview(location.search) === 'upgrade') {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fill = root.querySelector<HTMLElement>('.ig-upgrade__fill');
+    const pct = root.querySelector<HTMLElement>('.ig-upgrade__pct');
+    const boot = document.getElementById('ig-boot');
+    if (boot) boot.hidden = true;
+    document.documentElement.dataset.upgrade = 'play';
+    root.hidden = false;
+
+    const finish = () => {
+      rememberTheme2027('upgrade');
+      applyTheme2027(true);
+      document.documentElement.dataset.upgrade = 'done';
+      root.classList.add('ig-upgrade--out');
+      window.setTimeout(() => root.remove(), reduce ? 0 : 420);
+    };
+
+    if (reduce) {
+      if (pct) pct.textContent = '100%';
+      if (fill) fill.style.width = '100%';
+      window.setTimeout(finish, 280);
+    } else {
+      const started = performance.now();
+      const duration = 3200;
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - started) / duration);
+        const value = Math.round(t * 100);
+        if (fill) fill.style.width = `${value}%`;
+        if (pct) pct.textContent = `${value}%`;
+        if (t < 1) requestAnimationFrame(tick);
+        else finish();
+      };
+      window.setTimeout(() => requestAnimationFrame(tick), 700);
+    }
+  }
+</script>
