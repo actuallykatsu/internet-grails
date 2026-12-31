@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test",
+    "test:unit": "node --test tests/unit/*.test.mjs",
     "drops:sync": "node scripts/sync-drops.mjs"
   },
   "dependencies": {

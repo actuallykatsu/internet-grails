@@ -23,6 +23,7 @@ jobs:
           restore-keys: share-pictures-
       - run: npm run lint
       - run: npm run format:check
+      - run: npm run test:unit
       # Repair drop files the way "Sync drops" will (D27), so a phone slip it can fix
       # doesn't fail CI; a file it can't fix fails here.
       - run: node scripts/sync-drops.mjs --repair
