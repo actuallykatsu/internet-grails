@@ -1,4 +1,22 @@
 {
   "url": "https://x.com/i/status/2138700524870631531",
-  "addedAt": "2026-12-31T18:17:00.000Z"
+  "addedAt": "2026-12-31T18:17:00.000Z",
+  "post": {
+    "text": "was 2016 good to you?",
+    "createdAt": "2026-12-31T18:15:14.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 1,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/Ha4wypIWIAAUNCf.jpg",
+        "w": 797,
+        "h": 957
+      }
+    ]
+  }
 }
