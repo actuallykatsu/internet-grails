@@ -1,5 +1,6 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { HOLIDAY, holidayActive } from '../src/lib/holiday';
+import { copyrightYear } from '../src/lib/copyright';
 import { nyeState } from '../src/lib/nye';
 
 // Islands ignore clicks until React hydrates; Astro removes the `ssr` attribute when done.
@@ -849,7 +850,9 @@ test('contact page shows official details without the desktop', async ({ page })
   await expect(page.getByRole('main')).toContainText('Internet Grails LLC');
   await expect(page.getByRole('main')).toContainText('marketing@internetgrails.com');
   await expect(page.getByRole('main')).toContainText('@internetgrails');
-  await expect(page.getByRole('contentinfo')).toContainText('© 2026 Internet Grails LLC');
+  await expect(page.getByRole('contentinfo')).toContainText(
+    `© ${copyrightYear()} Internet Grails LLC`,
+  );
 });
 
 test('policy pages are linked from About and link to each other', async ({ page }) => {
@@ -1041,7 +1044,7 @@ test('every page carries Organization structured data', async ({ page }) => {
     page.getByRole('main').getByRole('link', { name: '@internetgrails' }).first(),
   ).toHaveAttribute('href', 'https://x.com/internetgrails');
   const footer = page.getByRole('contentinfo');
-  await expect(footer).toContainText('© 2026 Internet Grails LLC');
+  await expect(footer).toContainText(`© ${copyrightYear()} Internet Grails LLC`);
   await expect(footer.getByRole('link', { name: 'Follow @internetgrails on X' })).toHaveAttribute(
     'href',
     'https://x.com/internetgrails',

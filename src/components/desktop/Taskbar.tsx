@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { CarolControls } from '../player/CarolBed';
 import { openPlayer, playerStore, togglePlayerMinimized, toggleMuted } from '../../lib/player';
 import { SITE } from '../../lib/site';
+import { copyrightYear } from '../../lib/copyright';
 import PixelIcon from '../icons/PixelIcon';
 import { GrailTvLink, PhoneMenu, SupportButton, SponsorLink } from './SupportNav';
 import Ticker from './Ticker';
@@ -48,6 +49,35 @@ function Clock({ className = 'ig-tray__clock' }: { className?: string }) {
     <time className={className} dateTime={now?.toISOString()}>
       {now ? now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '--:--'}
     </time>
+  );
+}
+
+function CopyrightYear() {
+  // Static HTML carries the build-time year; the inline script in Base.astro
+  // corrects it for visitors, and this effect keeps it current after hydration.
+  const ref = useRef<HTMLSpanElement>(null);
+  const [initial] = useState(() => copyrightYear());
+
+  useEffect(() => {
+    const update = () => {
+      const year = copyrightYear();
+      if (ref.current && ref.current.textContent !== year) ref.current.textContent = year;
+    };
+    update();
+    const id = window.setInterval(update, 60_000);
+    document.addEventListener('visibilitychange', update);
+    window.addEventListener('pageshow', update);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', update);
+      window.removeEventListener('pageshow', update);
+    };
+  }, []);
+
+  return (
+    <span ref={ref} data-copyright-year suppressHydrationWarning>
+      {initial}
+    </span>
   );
 }
 
@@ -104,7 +134,7 @@ export default function Taskbar({
       </div>
       <footer className="ig-taskbar">
         <p className="ig-legal">
-          {`© ${SITE.founded} ${SITE.legalName}`}
+          © <CopyrightYear /> {SITE.legalName}
           {' · '}
           <a href="/about/">About</a>
           {' · '}
