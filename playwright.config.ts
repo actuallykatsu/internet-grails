@@ -9,6 +9,7 @@ const DROPS_DIR = 'tests/fixtures/drops';
 
 export default defineConfig({
   testDir: './tests',
+  testIgnore: ['**/unit/**'],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

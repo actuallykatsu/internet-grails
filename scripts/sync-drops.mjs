@@ -22,6 +22,7 @@
  */
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const DIR = path.resolve(import.meta.dirname, '../src/content/drops');
 const args = process.argv.slice(2);
@@ -93,10 +94,21 @@ async function fetchSyndication(id) {
   return json;
 }
 
+/**
+ * FxTwitter's display_text_range counts Unicode code points. X's syndication API
+ * (and JavaScript string indices) count UTF-16 code units, so convert before cleanText.
+ */
+function codePointRangeToUtf16(text, range) {
+  if (!Array.isArray(range) || range.length < 2) return range;
+  const chars = [...text];
+  return [chars.slice(0, range[0]).join('').length, chars.slice(0, range[1]).join('').length];
+}
+
 /** Map FxTwitter's public JSON onto the syndication shape `normalize` already reads. */
-function tweetFromFx(tweet) {
+export function tweetFromFx(tweet) {
   const raw = tweet.raw_text ?? {};
   const facets = raw.facets ?? [];
+  const text = raw.text ?? tweet.text ?? '';
   const mediaDetails = [];
   for (const m of tweet.media?.all ?? []) {
     const w = m.width;
@@ -139,8 +151,8 @@ function tweetFromFx(tweet) {
   const avatar = tweet.author?.avatar_url ?? '';
 
   return {
-    text: raw.text ?? tweet.text ?? '',
-    display_text_range: raw.display_text_range,
+    text,
+    display_text_range: codePointRangeToUtf16(text, raw.display_text_range),
     entities: {
       media: facets.filter((f) => f.type === 'media').map((f) => ({ url: f.original })),
       urls: facets
@@ -186,11 +198,17 @@ async function fetchPost(id) {
   }
 }
 
-/** The post's own words: media links dropped, t.co links expanded. */
-function cleanText(tweet) {
-  const chars = [...(tweet.text ?? '')];
-  const [start, end] = tweet.display_text_range ?? [0, chars.length];
-  let text = chars.slice(start, end).join('');
+/**
+ * The post's own words: media links dropped, t.co links expanded.
+ * display_text_range uses UTF-16 offsets (same as JavaScript string indices). Slicing
+ * by Unicode code points instead leaves a prefix of the trailing t.co media URL on
+ * captions that contain emoji, because each supplementary-plane emoji is two UTF-16
+ * units and one code point.
+ */
+export function cleanText(tweet) {
+  const raw = tweet.text ?? '';
+  const [start, end] = tweet.display_text_range ?? [0, raw.length];
+  let text = raw.slice(start, end);
   for (const m of tweet.entities?.media ?? []) text = text.replaceAll(m.url, '');
   for (const u of tweet.entities?.urls ?? []) text = text.replaceAll(u.url, u.expanded_url);
   return text.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
@@ -269,46 +287,52 @@ function fixAddedAt(drop) {
 
 const save = (full, drop) => writeFile(full, JSON.stringify(drop, null, 2) + '\n');
 
-const files = (await readdir(DIR)).filter((f) => f.endsWith('.json')).sort();
-let filled = 0;
-let failed = 0;
-let broken = 0;
-for (const file of files) {
-  const id = path.basename(file, '.json');
-  if (only.size && !only.has(id)) continue;
-  const full = path.join(DIR, file);
-  let drop;
-  try {
-    const read = readDrop(await readFile(full, 'utf8'));
-    drop = read.drop;
-    const dated = fixAddedAt(drop);
-    if (dated || read.repaired) {
-      await save(full, drop);
-      const what = read.repaired ? 'repaired the file the Shortcut wrote' : 'set addedAt';
-      console.log(`fix  ${id}  ${what}`);
+async function main() {
+  const files = (await readdir(DIR)).filter((f) => f.endsWith('.json')).sort();
+  let filled = 0;
+  let failed = 0;
+  let broken = 0;
+  for (const file of files) {
+    const id = path.basename(file, '.json');
+    if (only.size && !only.has(id)) continue;
+    const full = path.join(DIR, file);
+    let drop;
+    try {
+      const read = readDrop(await readFile(full, 'utf8'));
+      drop = read.drop;
+      const dated = fixAddedAt(drop);
+      if (dated || read.repaired) {
+        await save(full, drop);
+        const what = read.repaired ? 'repaired the file the Shortcut wrote' : 'set addedAt';
+        console.log(`fix  ${id}  ${what}`);
+      }
+    } catch (err) {
+      broken++;
+      console.warn(`fail ${file}  not valid JSON, fix it by hand: ${err.message}`);
+      continue;
     }
-  } catch (err) {
-    broken++;
-    console.warn(`fail ${file}  not valid JSON, fix it by hand: ${err.message}`);
-    continue;
+    if (repairOnly) continue;
+    if (drop.embedOnly || (drop.post && !force)) continue;
+    if (!/^\d+$/.test(id)) {
+      console.warn(`skip ${file}: name it after the post id`);
+      continue;
+    }
+    try {
+      drop.post = normalize(await fetchPost(id));
+      await save(full, drop);
+      filled++;
+      console.log(`ok   ${id}  ${drop.post.media.map((m) => m.type).join(',') || 'text'}`);
+    } catch (err) {
+      failed++;
+      console.warn(`fail ${id}  ${err.message}  (will show X's embed)`);
+    }
+    await new Promise((r) => setTimeout(r, 300));
   }
-  if (repairOnly) continue;
-  if (drop.embedOnly || (drop.post && !force)) continue;
-  if (!/^\d+$/.test(id)) {
-    console.warn(`skip ${file}: name it after the post id`);
-    continue;
-  }
-  try {
-    drop.post = normalize(await fetchPost(id));
-    await save(full, drop);
-    filled++;
-    console.log(`ok   ${id}  ${drop.post.media.map((m) => m.type).join(',') || 'text'}`);
-  } catch (err) {
-    failed++;
-    console.warn(`fail ${id}  ${err.message}  (will show X's embed)`);
-  }
-  await new Promise((r) => setTimeout(r, 300));
+  console.log(`${filled} filled, ${failed} failed, ${broken} unreadable, ${files.length} drops`);
+  // A post X won't share still works (it shows X's embed); only an unreadable file fails the run.
+  if (broken) process.exitCode = 1;
 }
-console.log(`${filled} filled, ${failed} failed, ${broken} unreadable, ${files.length} drops`);
-// A post X won't share still works (it shows X's embed); only an unreadable file fails the run.
-if (broken) process.exitCode = 1;
+
+const invokedDirectly =
+  Boolean(process.argv[1]) && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+if (invokedDirectly) await main();
