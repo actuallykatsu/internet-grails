@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { formatDateTime } from '../lib/dates';
 import { dropHref } from '../lib/drop';
 import { hasStoredSession, supabase, supabaseEnabled } from '../lib/supabase';
 
@@ -110,12 +111,7 @@ export default function ModQueue() {
               <p className="ig-mod__meta">
                 <strong>{r.display_name}</strong>
                 {r.banned && <span>Banned</span>}
-                <time dateTime={r.created_at}>
-                  {new Date(r.created_at).toLocaleString('en-US', {
-                    dateStyle: 'medium',
-                    timeStyle: 'short',
-                  })}
-                </time>
+                <time dateTime={r.created_at}>{formatDateTime(r.created_at)}</time>
                 <a href={`${targetHref(r.target)}#comments`}>
                   {r.parent_id ? 'Reply on' : 'On'} {r.target}
                 </a>

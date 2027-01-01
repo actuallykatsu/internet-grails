@@ -1,4 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { formatDate } from './dates';
+
+export { formatDate };
 
 export type Post = CollectionEntry<'posts'>;
 export type PostType = Post['data']['type'];
@@ -42,19 +45,10 @@ export function toSummary(post: Post): PostSummary {
     summary: post.data.summary,
     type: post.data.type,
     typeLabel: POST_TYPE_LABELS[post.data.type],
-    date: post.data.date.toISOString().slice(0, 10),
+    date: formatDate(post.data.date),
     breaking: post.data.breaking,
     tags: post.data.tags,
   };
-}
-
-export function formatDate(d: Date): string {
-  return d.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
 }
 
 /** Nearby posts for the internal-linking block: same type and shared tags first. */

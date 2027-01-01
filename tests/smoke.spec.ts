@@ -1161,6 +1161,45 @@ test('RSS feed lists published posts', async ({ request }) => {
   expect(xml).toContain('<enclosure ');
   expect(xml).toContain('<media:content ');
   expect(xml).toContain('/og/posts/christmas-music-is-allowed.png');
+  expect(xml).toContain(
+    '/posts/ishowspeed-dubai-burj-khalifa-pokimane-twitch-ceo-nye-december-31/',
+  );
+  expect(xml).toMatch(/Fri, 01 Jan 2027 02:20:00 GMT/);
+});
+
+test('visible post dates use Eastern time and machine timestamps stay UTC', async ({ page }) => {
+  await page.goto('/posts/ishowspeed-dubai-burj-khalifa-pokimane-twitch-ceo-nye-december-31/');
+  const stamp = page.locator('.ig-article__meta time');
+  await expect(stamp).toHaveText('Dec 31, 2026');
+  await expect(stamp).toHaveAttribute('datetime', '2027-01-01T02:20:00.000Z');
+  await expect(page.locator('meta[property="article:published_time"]')).toHaveAttribute(
+    'content',
+    '2027-01-01T02:20:00.000Z',
+  );
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const article = blocks.map((text) => JSON.parse(text)).find((b) => b['@type'] === 'NewsArticle');
+  expect(article.datePublished).toBe('2027-01-01T02:20:00.000Z');
+
+  await page.goto('/news/');
+  await expect(
+    page.locator(
+      '.ig-filelist a[href="/posts/ishowspeed-dubai-burj-khalifa-pokimane-twitch-ceo-nye-december-31/"]',
+    ),
+  ).toContainText('News · Dec 31, 2026');
+
+  await page.goto('/posts/pokimane-returns-kittens-ps5-box-jynxzi-december-26/');
+  await expect(page.locator('.ig-article__meta time')).toHaveText('Dec 26, 2026');
+  await expect(page.locator('.ig-article__meta time')).toHaveAttribute(
+    'datetime',
+    '2026-12-27T02:20:00.000Z',
+  );
+
+  await page.goto('/posts/trend-check-november-30/');
+  await expect(page.locator('.ig-article__meta time')).toHaveText('Nov 30, 2026');
+  await expect(page.locator('.ig-article__meta time')).toHaveAttribute(
+    'datetime',
+    '2026-11-30T00:00:00.000Z',
+  );
 });
 
 // D34: every drop has its own page to share; its card links there and copies the link.
