@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2139043906100584601",
-  "addedAt": "2027-01-01T17:21:50.000Z"
+  "addedAt": "2027-01-01T17:21:50.000Z",
+  "post": {
+    "text": "i still have no clue what it means 🫩",
+    "createdAt": "2027-01-01T16:59:43.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 7,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2139043876501430272/vid/avc1/1080x1024/jf6ommM87PAMEKB7.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2139043876501430272/img/xASF0IDr5mAnipTl.jpg",
+        "w": 1080,
+        "h": 1024
+      }
+    ]
+  }
 }
