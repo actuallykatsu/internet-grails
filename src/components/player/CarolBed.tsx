@@ -11,6 +11,7 @@ import {
   setCarolWanted,
 } from '../../lib/carol';
 import { playerStore } from '../../lib/player';
+import { holidayActive } from '../../lib/holiday';
 
 /**
  * New Year background bed. Plays on load once the desktop is up, or on the first
@@ -27,7 +28,7 @@ function otherAudible(self: HTMLAudioElement) {
 }
 
 function holidayOn() {
-  return document.documentElement.dataset.holiday === 'on';
+  return document.documentElement.dataset.holiday === 'on' && holidayActive();
 }
 
 export function CarolControls() {
@@ -193,7 +194,14 @@ export default function CarolBed() {
       src={CAROL_SRC}
       loop
       preload="none"
-      onPlay={(e) => setCarolPlaying(!e.currentTarget.paused)}
+      onPlay={(e) => {
+        if (!holidayOn()) {
+          e.currentTarget.pause();
+          setCarolPlaying(false);
+          return;
+        }
+        setCarolPlaying(!e.currentTarget.paused);
+      }}
       onPause={(e) => setCarolPlaying(!e.currentTarget.paused)}
     />
   );

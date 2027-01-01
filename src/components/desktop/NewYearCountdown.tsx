@@ -13,7 +13,7 @@ import {
 /**
  * Compact New Year's 2027 widget for the desktop. Hidden until December 25
  * Eastern, counts down live, then a Happy New Year takeover at midnight and a
- * lasting Happy New Year 2027 state through January 2.
+ * lasting Happy New Year 2027 state until 11:00 AM Eastern on January 1.
  */
 export default function NewYearCountdown() {
   const [state, setState] = useState<NyeState | null>(null);
