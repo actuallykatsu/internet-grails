@@ -16,6 +16,7 @@ import {
   supabase,
   supabaseEnabled,
 } from '../lib/supabase';
+import { formatCommentStamp as stamp } from '../lib/dates';
 
 /**
  * Comments (D37), drawn as an old instant-messenger chat window. Anyone can read them.
@@ -529,15 +530,4 @@ async function fetchComments(target: CommentTarget): Promise<Comment[] | 'error'
     console.warn('comments: load failed', err);
     return 'error';
   }
-}
-
-/** "3:42 PM" today, "Nov 3, 3:42 PM" this year, "Nov 3, 2025" before. */
-function stamp(iso: string) {
-  const d = new Date(iso);
-  const now = new Date();
-  const time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  if (d.toDateString() === now.toDateString()) return time;
-  if (d.getFullYear() === now.getFullYear())
-    return `${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${time}`;
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }

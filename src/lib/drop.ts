@@ -2,6 +2,7 @@
  * Drops (D25) as the browser sees them: plain, serializable data with no astro:content
  * import, so React islands can use it. Loading lives in drops.ts (server only).
  */
+import { SITE_TIMEZONE } from './dates';
 
 export type DropKind = 'meme' | 'video';
 
@@ -31,7 +32,7 @@ export interface Drop {
 }
 
 /** Days roll over at midnight here. */
-export const DROPS_TIMEZONE = 'America/New_York';
+export const DROPS_TIMEZONE = SITE_TIMEZONE;
 
 export function dayOf(date: Date): string {
   // en-CA formats as YYYY-MM-DD.
