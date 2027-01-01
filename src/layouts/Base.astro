@@ -10,6 +10,7 @@ import '../styles/theme-2027.css';
 import { ClientRouter } from 'astro:transitions';
 import { ADSENSE_PUBLISHER_ID, HOME_TITLE, SITE, organizationJsonLd } from '../lib/site';
 import { holidayActive, holidayCutoffScript } from '../lib/holiday';
+import { copyrightScript } from '../lib/copyright';
 import { theme2027BootScript } from '../lib/theme2027';
 import Holiday from '../components/Holiday.astro';
 import UpgradeReveal from '../components/UpgradeReveal.astro';
@@ -135,5 +136,6 @@ const adsenseId = ADSENSE_PUBLISHER_ID.trim();
     {/* Persists across page changes so music keeps playing (D19). */}
     <GrailPlayer client:idle transition:persist="ig-player" tracks={TRACKS} />
     {festive && <CarolBed client:load transition:persist="ig-carol" />}
+    <script is:inline set:html={copyrightScript()} />
   </body>
 </html>
