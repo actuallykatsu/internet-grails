@@ -1,4 +1,23 @@
 {
   "url": "https://x.com/i/status/2139139879732944930",
-  "addedAt": "2027-01-01T23:50:40.000Z"
+  "addedAt": "2027-01-01T23:50:40.000Z",
+  "post": {
+    "text": "Gym session got a lil personal 💀",
+    "createdAt": "2027-01-01T23:21:05.000Z",
+    "author": {
+      "name": "internet grails",
+      "handle": "@internetgrails",
+      "avatar": "https://pbs.twimg.com/profile_images/2130361253470101504/C4XaBGGb_bigger.jpg"
+    },
+    "likes": 1,
+    "media": [
+      {
+        "type": "video",
+        "src": "https://video.twimg.com/amplify_video/2139139849156239360/vid/avc1/720x712/rpraMC4KP6Bzx4pL.mp4",
+        "poster": "https://pbs.twimg.com/amplify_video_thumb/2139139849156239360/img/HYbsUtlk7pHFshix.jpg",
+        "w": 720,
+        "h": 712
+      }
+    ]
+  }
 }
