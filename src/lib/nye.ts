@@ -1,9 +1,9 @@
 /**
  * New Year's 2027 countdown.
  *
- * Visible from December 25, 2026 00:00 America/New_York until January 3, 2027
- * 00:00 in that zone. Counts down to January 1, 2027 00:00 Eastern, then shows
- * a Happy New Year state through January 2.
+ * Visible from December 25, 2026 00:00 America/New_York until January 1, 2027
+ * 11:00 in that zone. Counts down to January 1, 2027 00:00 Eastern, then shows
+ * a Happy New Year state until 11:00 AM Eastern.
  *
  * `?now=` (ISO-8601) freezes the start instant and then ticks forward with
  * real elapsed time, so Playwright can open the widget before December 25.
@@ -17,7 +17,7 @@ export const NYE = {
   timeZone: 'America/New_York',
   starts: '2026-12-25T00:00:00',
   midnight: '2027-01-01T00:00:00',
-  hides: '2027-01-03T00:00:00',
+  hides: '2027-01-01T11:00:00',
 } as const;
 
 /** How long the midnight fireworks burst lasts after the countdown hits 0. */

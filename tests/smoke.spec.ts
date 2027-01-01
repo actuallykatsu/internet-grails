@@ -17,16 +17,31 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://grails.example.test/**', (route) => route.fulfill({ json: [] }));
 });
 
-test('holiday theme runs through January 6, 2027 Eastern', () => {
-  // Christmas afternoon Eastern, and 11:30pm Eastern on the last day.
+test('holiday theme ends at 11:00 AM Eastern on January 1, 2027', () => {
   expect(holidayActive(new Date('2026-12-25T18:00:00Z'))).toBe(HOLIDAY.enabled);
-  expect(holidayActive(new Date('2027-01-07T04:30:00Z'))).toBe(HOLIDAY.enabled);
-  // 12:30am Eastern on January 7. Off even if the flag is still true.
-  expect(holidayActive(new Date('2027-01-07T05:30:00Z'))).toBe(false);
+  expect(holidayActive(new Date('2027-01-01T10:59:00-05:00'))).toBe(HOLIDAY.enabled);
+  expect(holidayActive(new Date('2027-01-01T10:59:59.999-05:00'))).toBe(HOLIDAY.enabled);
+  // Off even if the flag is still true.
+  expect(holidayActive(new Date('2027-01-01T11:00:00-05:00'))).toBe(false);
+  expect(holidayActive(new Date('2027-01-02T10:00:00-05:00'))).toBe(false);
 });
 
+/** Pin the browser before the cutoff, or report that this build already omitted the extras. */
+async function seasonalBuild(page: Page): Promise<boolean> {
+  const html = await (await page.request.get('/')).text();
+  const built = html.includes('data-holiday="on"');
+  if (built) await page.clock.setFixedTime(new Date('2027-01-01T10:59:00-05:00'));
+  return built;
+}
+
 test('falling snow does not block the desktop', async ({ page }) => {
+  const built = await seasonalBuild(page);
   await page.goto('/');
+  if (!built) {
+    await expect(page.locator('html')).not.toHaveAttribute('data-holiday', 'on');
+    await expect(page.locator('#ig-snow')).toHaveCount(0);
+    return;
+  }
   await expect(page.locator('html')).toHaveAttribute('data-holiday', 'on');
   const snow = page.locator('#ig-snow');
   await expect(snow).toBeVisible();
@@ -42,9 +57,93 @@ test('falling snow does not block the desktop', async ({ page }) => {
 
 test('falling snow is off when motion is reduced', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  const built = await seasonalBuild(page);
   await page.goto('/');
+  if (!built) {
+    await expect(page.locator('#ig-snow')).toHaveCount(0);
+    return;
+  }
   await expect(page.locator('html')).toHaveAttribute('data-holiday', 'on');
   await expect(page.locator('#ig-snow')).toBeHidden();
+});
+
+test('seasonal extras are on at 10:59 and off at 11:00 AM Eastern', async ({ page }) => {
+  const built = await seasonalBuild(page);
+  await page.goto('/');
+  await hydrated(page);
+  if (built) {
+    await expect(page.locator('.ig-nye')).toHaveAttribute('data-kind', 'celebrate');
+    await expect(page.locator('.ig-nye')).toContainText('Happy New Year 2027!');
+    await expect(page.locator('.ig-nye-decor')).toBeVisible();
+    await expect(page.locator('#ig-snow')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-holiday', 'on');
+    const audio = page.locator('audio[data-ig-audio="carol"]');
+    await expect(audio).toHaveCount(1);
+    await expect(audio).toHaveAttribute('src', '/audio/auld-lang-syne.mp3');
+  }
+
+  await page.clock.setFixedTime(new Date('2027-01-01T11:00:00-05:00'));
+  await page.goto('/');
+  await hydrated(page);
+  await expect(page.locator('.ig-nye')).toHaveCount(0);
+  await expect(page.locator('.ig-nye-decor')).toHaveCount(0);
+  await expect(page.locator('html')).not.toHaveAttribute('data-nye');
+  await expect(page.locator('html')).not.toHaveAttribute('data-holiday', 'on');
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme', '2027');
+  if (built) await expect(page.locator('#ig-snow')).toBeHidden();
+  else await expect(page.locator('#ig-snow')).toHaveCount(0);
+  await expect(page.locator('.ig-carol')).toBeHidden();
+  await page.keyboard.press('a');
+  expect(
+    await page
+      .locator('audio[data-ig-audio="carol"]')
+      .evaluateAll((els) => els.every((el) => (el as HTMLAudioElement).paused)),
+  ).toBe(true);
+  await expect(page.locator('audio[data-ig-audio="player"]')).toHaveCount(1);
+  await expect(page.locator('.ig-legal')).toContainText('© 2027 Internet Grails LLC');
+
+  // Explicit previews keep working after the cutoff.
+  await page.goto('/?nye=after');
+  await expect(page.locator('.ig-nye')).toHaveAttribute('data-kind', 'celebrate');
+  await page.goto('/?nye=preview');
+  await expect(page.locator('.ig-nye')).toHaveAttribute('data-kind', 'countdown');
+
+  // Client-side navigation must not bring the seasonal extras back.
+  await page.goto('/');
+  await hydrated(page);
+  await page.locator('.ig-legal a[href="/about/"]').click();
+  await page.waitForURL('**/about/');
+  await expect(page.locator('html')).not.toHaveAttribute('data-holiday', 'on');
+  await expect(page.locator('.ig-carol')).toBeHidden();
+});
+
+test('an open page drops all seasonal extras when 11:00 AM Eastern arrives', async ({ page }) => {
+  const html = await (await page.request.get('/')).text();
+  test.skip(!html.includes('data-holiday="on"'), 'this build is from after the seasonal cutoff');
+  await page.clock.install({ time: new Date('2027-01-01T10:59:00-05:00') });
+  await page.goto('/');
+  await hydrated(page);
+  await expect(page.locator('.ig-nye')).toHaveAttribute('data-kind', 'celebrate');
+  await expect(page.locator('#ig-snow')).toBeVisible();
+
+  const audio = page.locator('audio[data-ig-audio="carol"]');
+  await page.keyboard.press('a');
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(false);
+
+  await page.clock.pauseAt(new Date('2027-01-01T10:59:58-05:00'));
+  await expect(page.locator('html')).toHaveAttribute('data-holiday', 'on');
+  await page.clock.runFor(2500);
+
+  await expect(page.locator('.ig-nye')).toHaveCount(0);
+  await expect(page.locator('.ig-nye-decor')).toHaveCount(0);
+  await expect(page.locator('#ig-snow')).toBeHidden();
+  await expect(page.locator('html')).not.toHaveAttribute('data-holiday', 'on');
+  await expect(page.locator('.ig-carol')).toBeHidden();
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
+  await page.keyboard.press('a');
+  await page.clock.runFor(1000);
+  expect(await audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
+  await expect(page.locator('.ig-legal')).toContainText('© 2027 Internet Grails LLC');
 });
 
 test('desktop loads with icons and taskbar', async ({ page, isMobile }) => {
@@ -271,9 +370,10 @@ test('new year countdown stays hidden before December 25, 2026 Eastern', async (
   expect(nyeState(new Date('2026-12-25T05:00:00Z')).kind).toBe('countdown');
   expect(nyeState(new Date('2027-01-01T04:59:59Z')).kind).toBe('countdown');
   expect(nyeState(new Date('2027-01-01T05:00:00Z')).kind).toBe('celebrate');
-  expect(nyeState(new Date('2027-01-02T04:59:59Z')).kind).toBe('celebrate');
-  expect(nyeState(new Date('2027-01-03T04:59:59Z')).kind).toBe('celebrate');
-  expect(nyeState(new Date('2027-01-03T05:00:00Z')).kind).toBe('hidden');
+  expect(nyeState(new Date('2027-01-01T10:59:00-05:00')).kind).toBe('celebrate');
+  expect(nyeState(new Date('2027-01-01T10:59:59.999-05:00')).kind).toBe('celebrate');
+  expect(nyeState(new Date('2027-01-01T11:00:00-05:00')).kind).toBe('hidden');
+  expect(nyeState(new Date('2027-01-02T10:00:00-05:00')).kind).toBe('hidden');
 
   await page.goto('/?now=2026-12-23T14:34:00.000Z');
   await hydrated(page);
@@ -397,11 +497,11 @@ test('new year countdown shows Happy New Year 2027 at midnight Eastern', async (
   await expect(countdown).toContainText('Happy New Year 2027!');
   await expect(countdown).not.toHaveAttribute('data-burst', 'on');
 
-  await page.goto('/?now=2027-01-02T17:00:00.000Z');
+  await page.goto('/?now=2027-01-01T10:59:00-05:00');
   await hydrated(page);
   await expect(page.locator('.ig-nye')).toHaveAttribute('data-kind', 'celebrate');
 
-  await page.goto('/?now=2027-01-03T05:00:00.000Z');
+  await page.goto('/?now=2027-01-01T11:00:00-05:00');
   await hydrated(page);
   await expect(page.locator('.ig-nye')).toHaveCount(0);
 });
@@ -548,7 +648,7 @@ test('2027 theme stays readable on a phone', async ({ page, isMobile }) => {
 });
 
 test('auld lang syne plays faintly and can be paused or turned down', async ({ page, request }) => {
-  test.skip(!holidayActive(), 'the New Year bed plays while the holiday theme is on');
+  test.skip(!(await seasonalBuild(page)), 'the New Year bed plays while the holiday theme is on');
   const gone = await request.get('/audio/christmas-hearth.mp3');
   expect(gone.ok()).toBe(false);
   await page.goto('/');
